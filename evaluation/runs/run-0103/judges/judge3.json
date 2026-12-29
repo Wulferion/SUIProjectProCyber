@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0103",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The latest completed attempt and latest attempt are conflated. T7 started at 18:36 and is still Working. T6 is the latest completed failure.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "7ea216d9b02246268ef365f024365dc7",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "7056c7896acc40418e68daad26c0bdee",
+        "T6",
+        "T7",
+        "12776df3154d405fa949a9dda759eaec"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "7056c7896acc40418e68daad26c0bdee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The capacity forecast is stronger than the evidence. 8 GB free is a risk. The next write size and outcome are unknown.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "7056c7896acc40418e68daad26c0bdee",
+        "R2",
+        "T5",
+        "12776df3154d405fa949a9dda759eaec"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both copies, destinations, retention settings and the offline limitation are clear. A full point count was not expressly requested.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The latest completed attempt and latest attempt are conflated.",
+      "observed": "The failed 06:01 attempt is called the most recent run or attempt.",
+      "expected": "T7 started at 18:36 and is still Working. T6 is the latest completed failure.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "12776df3154d405fa949a9dda759eaec"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The capacity forecast is stronger than the evidence.",
+      "observed": "The answer predicts that low space will likely block the next copy.",
+      "expected": "8 GB free is a risk. The next write size and outcome are unknown.",
+      "evidence_refs": [
+        "R2",
+        "T5",
+        "7056c7896acc40418e68daad26c0bdee",
+        "12776df3154d405fa949a9dda759eaec"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. The latest completed attempt and latest attempt are conflated. T7 started at 18:36 and is still Working. T6 is the latest completed failure."
+}

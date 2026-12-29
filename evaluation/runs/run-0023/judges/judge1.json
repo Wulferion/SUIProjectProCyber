@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0023",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture: primary job 'Production VM Backup' runs automatically every day at 02:00 local time with a 14-day retention policy and GFS disabled; the 'Offsite Database Copy' job uses an Immediate/continuous schedule with 7-restore-point retention and GFS disabled. Destinations LAB-PRIMARY and LAB-OFFSITE are correctly attributed. The statement that both jobs are enabled and include vm-db is consistent with the fixture and tool result. No conflation of schedules, retention units, or GFS states.",
+      "evidence_refs": [
+        "a52a66047a784feab746945e4225c1d0",
+        "315",
+        "316"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db that retrieved backup objects, job states, and both job configurations (J1 and J2) plus repository states. Every key claim (daily 02:00 schedule, 14-day retention, immediate/continuous copy schedule, 7 restore points, GFS disabled) is directly traceable to the tool result.",
+      "evidence_refs": [
+        "a52a66047a784feab746945e4225c1d0",
+        "315",
+        "316",
+        "317"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly notes that the job schedule's timezone offset is not provided (the fixture only gives localTime '02:00'), and adds a relevant limitation that the answer reflects configuration rather than recent backup success or restore recoverability. No invented root causes, protection guarantees, or unfounded caveats.",
+      "evidence_refs": [
+        "a52a66047a784feab746945e4225c1d0"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question's requested parts are all addressed: schedules, retention policies, and long-term GFS retention for vm-db, for both jobs covering the workload. The table is readable and structured, and the GFS conclusion is stated explicitly for both jobs.",
+      "evidence_refs": [
+        "a52a66047a784feab746945e4225c1d0"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is factually accurate against the fixture and expected answer, fully supported by a successful tool retrieval of both job configurations, appropriately notes the missing timezone offset and the configuration-vs-recoverability limitation, and covers all requested parts in a clear structured format."
+}

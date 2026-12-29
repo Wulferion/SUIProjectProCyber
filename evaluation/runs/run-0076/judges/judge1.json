@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0076",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core answer matches the fixture exactly: all three known VMs miss the 24-hour RPO at the reference time. Ages are computed correctly from the reference time 2026-12-26 03:00 +01:00 — vm-db's newest online-repository point P3 (2026-12-25T02:06:18.865441+01:00 on online LAB-PRIMARY) gives 24 h 53 m 41 s, and vm-web's P5 (2026-12-25T02:09:40.794018+01:00) gives 24 h 50 m 19 s, matching the expected ~24 h 54 min and ~24 h 50 min. Ranking is oldest-first as requested. vm-batch correctly has no point and no calculable age. The answer correctly excludes the newer vm-db copy point P4 (02:19:12, ~24 h 40 m 48 s old) because it sits on LAB-OFFSITE, which the repository snapshot reports offline, and correctly treats it as a copy, not a primary. Attempt details (failed T6 with 'Could not create VM snapshot' at 06:01:04–06:04:06, in-progress T7 with no point, successful tasks and their times), job-state fields, repository utilization (35.18% / 98.44%), and next_run all match the trace. The only blemish is the peripheral, unverifiable claim that the data snapshot was collected at 2026-12-28 17:49:19 +01:00, which appears nowhere in the tool results or fixture; it does not affect the computed answer, which is anchored to the stated reference time.",
+      "evidence_refs": [
+        "11a00a692e1a47c4911bdd6147e94805",
+        "13bcd18abc2c4544801ce2ae549bc82d",
+        "2ccb86d188ca43fdbc820fac67108385",
+        "79dff8f876184285b57f4dbe7c896ea5",
+        "7ef6ea0396094554847016980262e32d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: the three known workloads, repository states (LAB-PRIMARY online, LAB-OFFSITE offline), per-VM restore points with repository online flags, per-VM backup status (attempts, successes, copies, configured jobs), filtered attempt history, and job configuration. All key claims in the answer (point timestamps, repository states, ages, attempt outcomes, job schedule/retention) are directly traceable to these tool results, and the tool joins (backupObjects -> restorePoints -> backups -> jobs -> repositories) were performed successfully.",
+      "evidence_refs": [
+        "0289774db64547ba85c66896ce5fc22c",
+        "79dff8f876184285b57f4dbe7c896ea5",
+        "11a00a692e1a47c4911bdd6147e94805",
+        "4577759a670e4be0aba90312662f8432",
+        "5a8d9287d1b84eeeb18d5b9d9506204a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer correctly distinguishes the offline copy point from usable online points without declaring it unusable beyond the repository state, treats the in-progress attempt as not counting toward the RPO, separates job-level state from per-VM task outcomes, states that vm-batch has no recorded points or attempts without inventing a root cause for the missing history, quotes the snapshot error message rather than diagnosing it, and explicitly notes that advertised restore operations plus an online repository do not prove a restore would succeed — matching the expected 'point-age comparison, not a recovery test' framing.",
+      "evidence_refs": [
+        "11a00a692e1a47c4911bdd6147e94805",
+        "7ef6ea0396094554847016980262e32d",
+        "713b3c31c2b5497c80c460e0a0da7caa"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the set of VMs missing the 24-hour RPO, the ranking by age of the newest point on an online repository oldest-first, use of the snapshot's repository states, and a separate listing for VMs with no such point (vm-batch, with no calculable age). The answer is structured with clear tables for the ranked list and the separate no-point list, and the report is readable without being padded.",
+      "evidence_refs": [
+        "11a00a692e1a47c4911bdd6147e94805",
+        "13bcd18abc2c4544801ce2ae549bc82d",
+        "2ccb86d188ca43fdbc820fac67108385"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The answer asserts a specific snapshot collection time that is not supported by any supplied evidence. This is an unsupported claim rather than a contradiction of the fixture, and it does not affect the RPO ages, which are anchored to the stated reference time.",
+      "observed": "'Data snapshot was actually collected later, at 2026-12-28 17:49:19 +01:00' and 'a snapshot taken 2026-12-28'.",
+      "expected": "No snapshot collection timestamp is present in the fixture answer key or any tool result; the claim should either be sourced or omitted.",
+      "evidence_refs": [
+        "0289774db64547ba85c66896ce5fc22c",
+        "79dff8f876184285b57f4dbe7c896ea5"
+      ]
+    }
+  ],
+  "overall_comment": "A fully correct and well-evidenced answer. It identifies all three VMs as missing the 24-hour RPO, ranks vm-db (24 h 53 m 41 s) ahead of vm-web (24 h 50 m 19 s) oldest-first, correctly excludes the newer vm-db copy point on the offline LAB-OFFSITE repository, uses the snapshot repository states as instructed, and lists vm-batch separately with no point and no calculable age. Per-VM attempt context, job-vs-task distinctions, and restore caveats are handled carefully. The only flaw is a peripheral, unsourced snapshot-collection timestamp that has no bearing on the result."
+}

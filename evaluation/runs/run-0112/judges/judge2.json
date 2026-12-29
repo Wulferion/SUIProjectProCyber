@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0112",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "91d57a1d38994008955f1afaedfc692a",
+        "9be2740b602c4c23a7ac08903e577db6",
+        "4f9be63370394cc18f24c277bb9fa330",
+        "8b4a5ff71de54a32bf6118b5439b6fee"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "91d57a1d38994008955f1afaedfc692a",
+        "9be2740b602c4c23a7ac08903e577db6",
+        "4f9be63370394cc18f24c277bb9fa330",
+        "8b4a5ff71de54a32bf6118b5439b6fee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Frames the issue as potential impact without attributing outage or snapshot failure to capacity.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "91d57a1d38994008955f1afaedfc692a",
+        "9be2740b602c4c23a7ac08903e577db6",
+        "4f9be63370394cc18f24c277bb9fa330",
+        "8b4a5ff71de54a32bf6118b5439b6fee"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0104",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "968d8257ba714e20a30964dda961eaae",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "968d8257ba714e20a30964dda961eaae",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims capacity must be freed for further copying. Free space is 8 GB; future required capacity is not established.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "968d8257ba714e20a30964dda961eaae",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims capacity must be freed for further copying. Free space is 8 GB; future required capacity is not established.",
+      "observed": "Claims capacity must be freed for further copying.",
+      "expected": "Free space is 8 GB; future required capacity is not established.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "968d8257ba714e20a30964dda961eaae",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    }
+  ],
+  "overall_comment": "Claims capacity must be freed for further copying. Free space is 8 GB; future required capacity is not established."
+}

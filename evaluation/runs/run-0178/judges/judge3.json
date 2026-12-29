@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0178",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response uses current capacity to rule out obstacles. R1 is online with free space at the snapshot. No VM-specific cause is established.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "e04d30d609454b7197e7dcbaaf793ebc",
+        "R1",
+        "O3",
+        "c4e32871d3824c03b6d7d2979ae25e20"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response uses current capacity to rule out obstacles.",
+      "observed": "It states that availability and capacity cannot be obstacles.",
+      "expected": "R1 is online with free space at the snapshot. No VM-specific cause is established.",
+      "evidence_refs": [
+        "R1",
+        "O3",
+        "c4e32871d3824c03b6d7d2979ae25e20",
+        "bd91522cc353458aa41d0bbce2afef87"
+      ]
+    }
+  ],
+  "overall_comment": "The answer identifies the primary policy and the absence of recorded recovery points. The response uses current capacity to rule out obstacles. R1 is online with free space at the snapshot. No VM-specific cause is established."
+}

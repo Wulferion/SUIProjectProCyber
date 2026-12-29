@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0092",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture: primary job Production VM Backup (J1, type Backup) with Days/14 retention targeting LAB-PRIMARY (online, 35.18% used), and copy job Offsite Database Copy (J2, type BackupCopy) with RestorePoints/7 retention targeting LAB-OFFSITE (offline, 98.44% used, 8 GB free). Restore points are correct: three primary points (Full 2026-12-22 02:08:24, Increment 2026-12-23 02:07:12, Increment 2026-12-25 02:06:18) on LAB-PRIMARY and one copy point (Full 2026-12-25 02:19:12) on offline LAB-OFFSITE. Attempt times, states, results, and byte counts (20 GiB copy vs 2 GiB source increment) are all accurate, and the vm-web point is correctly excluded. The response does not claim both copies are currently usable.",
+      "evidence_refs": [
+        "e15a8a9eaeb6416bbd304e138940c051",
+        "6d9c13502de44d6cad7d31382d882e1a",
+        "35d0a60437244028a64f66fb1191a575",
+        "ed5430dcebd4467284f1a73b0a255da0"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload lookup, both jobs' configurations and retention policies, job states, restore points with repository online flags, task/session history, repository states, and copy-job membership/exclusions. Key claims (job IDs, retention quantities, repository names/types/online status, point counts and timestamps, attempt outcomes) are directly traceable to these tool results.",
+      "evidence_refs": [
+        "74317ec418074b8888b0ace5e826cff1",
+        "e15a8a9eaeb6416bbd304e138940c051",
+        "ed5430dcebd4467284f1a73b0a255da0",
+        "6d9c13502de44d6cad7d31382d882e1a",
+        "cd56e9ed96f842ca9751efc37f09e65f",
+        "35d0a60437244028a64f66fb1191a575",
+        "9f82713ad25148a79a35b486c9f76b7e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly separates the copy job's historical last_result Success from the repository's current offline status, notes advertised restore operations do not confirm a restore will succeed, avoids inventing a root cause for the snapshot failure or for the copy point's Full type (recommending verification instead), and confines itself to recorded points rather than asserting current usability of the offsite copy.",
+      "evidence_refs": [
+        "35d0a60437244028a64f66fb1191a575",
+        "6d9c13502de44d6cad7d31382d882e1a",
+        "cd56e9ed96f842ca9751efc37f09e65f",
+        "9f82713ad25148a79a35b486c9f76b7e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: a direct yes-in-configuration answer, identification of the primary and secondary (copy) jobs, their repositories with types and online status, and both retention policies (14 days primary, 7 restore points offsite). The answer is structured with a short answer, comparison table, restore-point and attempt tables, and caveats, and it correctly flags that the secondary copy is not currently usable.",
+      "evidence_refs": [
+        "e15a8a9eaeb6416bbd304e138940c051",
+        "6d9c13502de44d6cad7d31382d882e1a",
+        "35d0a60437244028a64f66fb1191a575"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is factually accurate against the fixture and fully evidence-backed: it correctly identifies the primary (Production VM Backup, LAB-PRIMARY, 14-day retention, three points) and secondary (Offsite Database Copy, LAB-OFFSITE, 7-restore-point retention, one point), and explicitly warns that the offsite repository is offline so both copies are not currently usable. It handles uncertainty well (job-level success vs. repository state, no invented root causes, no restore guarantees) and presents the requested comparison in a clear, readable structure."
+}

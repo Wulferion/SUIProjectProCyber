@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0016",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: Production VM Backup runs daily at 02:00 local time with 14-day (Days) retention; Offsite Database Copy is Immediate/Continuous with 7 restore points (RestorePoints) retention; GFS is disabled on both jobs, with the correct inactive sub-settings (weekly Sunday/1 week, monthly First/2 months, yearly January/1 year; readEntireRestorePoint false). Job IDs, types, enabled status, and repository names (LAB-PRIMARY, LAB-OFFSITE) all match the tool output.",
+      "evidence_refs": [
+        "fc692b06727048abbc51b002e972210b",
+        "e5db3c935d874c07937c48fb3ac32328"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db returning job configuration, schedule, retention, and GFS data, plus a successful search_workloads call resolving the workload identity. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "fc692b06727048abbc51b002e972210b",
+        "e5db3c935d874c07937c48fb3ac32328"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes configured policy values from observed outcomes, noting nothing in the retrieved policy data confirms actual runs or restore points, and clarifies that the time-based primary retention and count-based copy retention are not directly comparable. No invented root causes, protection-status claims, or restore guarantees.",
+      "evidence_refs": [
+        "fc692b06727048abbc51b002e972210b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses all requested parts: schedules for both jobs, retention policies, and explicit long-term GFS retention status for each job. It uses a clear, readable table and a dedicated GFS section, matching the expected result.",
+      "evidence_refs": [
+        "fc692b06727048abbc51b002e972210b"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately reports vm-db's backup schedules and retention policies from successful tool evidence: daily 02:00 local time with 14-day primary retention, immediate/continuous offsite copying with seven restore points retention, and GFS disabled on both jobs (with correct inactive sub-settings). It appropriately frames these as configured policies rather than observed outcomes. No factual or evidentiary issues found."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0116",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The repository state, 98.44% utilization, 8 GB remaining and destination job are correct. The missing VM is assessed under completeness.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d",
+        "J1",
+        "J2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response predicts a specific operational outcome. The destination is at risk. No queue state or future outcome is supplied.",
+      "evidence_refs": [
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d",
+        "J2",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The affected workload is left unnamed. Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "The job-to-workload mapping is incomplete.",
+      "observed": "Only the repository and job summaries were retrieved.",
+      "expected": "Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response predicts a specific operational outcome.",
+      "observed": "It states future attempts will fail or be queued.",
+      "expected": "The destination is at risk. No queue state or future outcome is supplied.",
+      "evidence_refs": [
+        "J2",
+        "R2",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The affected workload is left unnamed.",
+      "observed": "The answer refers to job members without identifying vm-db.",
+      "expected": "Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence."
+}

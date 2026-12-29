@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0049",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: both workloads share the Production VM Backup job with an automatic daily 02:00 local schedule, 14-day (Days) retention, GFS disabled, and LAB-PRIMARY (40000000-...-0001) as destination; only vm-db is in the Offsite Database Copy job (BackupCopy, enabled, Immediate/Continuous schedule, 7-restore-point retention, LAB-OFFSITE 40000000-...-0002). Repository figures (LAB-PRIMARY WinLocal online, 720.5/2048 GB, 35.18%, 1327.5 GB free; LAB-OFFSITE S3Compatible offline, 504/512 GB, 98.44%, 8 GB free) match the list_repositories result. No conflation of primary backup, copy, job results, or task results.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the exact evidence needed: get_workload_backup_policy for vm-db and vm-web (job membership, schedule, retention, repository) and list_repositories for destination state and capacity. All key claims in the answer are traceable to these successful tool results.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes configured policy from actual outcomes: it notes LAB-OFFSITE is reported offline and nearly full, states that an online/offline flag and schedule do not establish that copies are landing or that restores would succeed, and explicitly says copy attempt outcomes and restore points were not checked. It does not invent a root cause for the offline status or low free space, and it flags that membership reflects current configuration, not backup history.",
+      "evidence_refs": [
+        "d8bc022881bd4762b9bde0db3c1ac73c",
+        "eb157acb754b42f8af5787303e926272"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested comparison dimensions (schedules, retention policies, repository destinations) are addressed for both workloads, with the shared primary job and the vm-db-only offsite copy clearly distinguished. The side-by-side table and key-differences section are readable and structured, and the extra repository context is clearly labeled as context rather than a restore guarantee.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately compares vm-db and vm-web: identical primary schedule (daily 02:00 local), 14-day retention, and LAB-PRIMARY destination, with vm-db additionally covered by the immediate/continuous Offsite Database Copy retaining 7 restore points on LAB-OFFSITE. All claims are supported by successful tool retrievals, repository figures are correct, and limitations (offline LAB-OFFSITE, unverified copy outcomes) are stated without inventing causes. The answer is complete and well structured."
+}

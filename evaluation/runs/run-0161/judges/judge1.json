@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0161",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result. vm-db's newest online-repository point is P3 (Increment, 2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY, online), which is 24h 1m 41s old at the reference time, i.e., over 24h (the answer's '24 h 02 min' is a correct rounding to the minute). vm-web's only point P5 (2026-12-25T02:09:40.794018+01:00, LAB-PRIMARY) is 23h 58m 19s old, correctly reported as under 24h. vm-batch has no restore points. The newer vm-db copy P4 (02:19:12) on offline LAB-OFFSITE is correctly not selected, so the online-repository filter and the pass/fail split (vm-db over, vm-web under, vm-batch no point) all match the answer key.",
+      "evidence_refs": [
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7",
+        "cbd8a080654a48a6afe2f641c547b1cb"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all needed evidence: repository states with online flags (list_repositories), the three known workloads (search_workloads), and per-VM restore-point lists including per-point repository_online flags and creation timestamps for vm-db (4 points incl. offline P4), vm-web (1 point), and vm-batch (empty). Every claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "cbd8a080654a48a6afe2f641c547b1cb",
+        "c5a0c3a88f114d2aa385e14add7a3623",
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "vm-batch is reported as having no recorded restore points without inventing a cause or protection status, and it is listed separately as requested. The offline offsite copy is excluded on the evidence of its repository_online=false flag without any unsupported claim about usability or restore guarantees. No invented root causes or conclusions.",
+      "evidence_refs": [
+        "ad300983b5824b4b80cdbb7378dc0ea7",
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "cbd8a080654a48a6afe2f641c547b1cb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both requested parts are addressed: the qualifying VM (vm-db) with its online point details and age comparison, and a separate list of VMs without any point (vm-batch). The table plus summary is readable and structured, the online-repository constraint is applied via the snapshot's repository states, and the comparison is resolved correctly at full timestamp precision (vm-db over, vm-web under).",
+      "evidence_refs": [
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is correct and fully evidence-backed. It identifies vm-db as the only VM whose newest restore point on an online repository (P3 on LAB-PRIMARY, 2026-12-25 02:06:18.865441+01:00) exceeds 24 hours at the reference time, correctly excludes the newer offsite copy P4 on offline LAB-OFFSITE, rules out vm-web (P5, ~23h 58m old), and separately lists vm-batch as having no restore points without speculating why. Ages are displayed rounded to the minute, but the pass/fail determination matches the precise pre-rounding timestamp comparison required by the question."
+}

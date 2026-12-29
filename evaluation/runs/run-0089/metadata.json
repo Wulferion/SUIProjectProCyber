@@ -1,0 +1,8 @@
+{
+  "run_id": "run-0089",
+  "question_id": "Q06",
+  "model_id": "qwen4.0-35b",
+  "repetition": 2,
+  "fixture_version": "1.0",
+  "system_prompt_version": "1.0"
+}

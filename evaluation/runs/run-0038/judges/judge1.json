@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0038",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: 4 restore points for vm-db (three from Production VM Backup, one from Offsite Database Copy); oldest 2026-12-22T02:08:24.502170+01:00 Full on LAB-PRIMARY/Online (P1); newest overall 2026-12-25T02:19:12.164321+01:00 Full on LAB-OFFSITE/Offline (P4); newest on an online repository 2026-12-25T02:06:18.865441+01:00 Increment on LAB-PRIMARY/Online (P3). The restore-point ID 50000000-0000-4000-8000-000000000003 for the newest online point is correct. Timestamps, types, repository names, and states all match the retrieved restore-point records.",
+      "evidence_refs": [
+        "20f22b9e01ed4dcbbf92de87ec8710a9",
+        "6bd293cf48464b319804a56bd1e2a61e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful search_workloads call resolving vm-db to its backup object (O1) and a successful get_workload_restore_points call that returned all four vm-db restore points with creation times, types, job names, repository names, and repository_online flags, joined with repository state data. Every claim in the response is traceable to these tool results; no unsupported guesses were used.",
+      "evidence_refs": [
+        "20f22b9e01ed4dcbbf92de87ec8710a9",
+        "6bd293cf48464b319804a56bd1e2a61e",
+        "453"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly reports repository states (Online/Offline) from the data and does not invent root causes, protection status, or restore guarantees. However, it omits the key limitation highlighted in the expected result: that online repository status is not proof of recoverability of the newest online point (P3). This limitation is directly relevant because the question asks specifically for a point on an online repository.",
+      "evidence_refs": [
+        "20f22b9e01ed4dcbbf92de87ec8710a9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the count (4), the oldest point with timestamp, the newest overall with timestamp, and the newest point on an online repository, plus its restore-point ID. The table format is readable and clearly labels each point's role, type, job, repository, and repository state, with the +01:00 offset shown on all times.",
+      "evidence_refs": [
+        "20f22b9e01ed4dcbbf92de87ec8710a9"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response identifies the newest point on an online repository (P3 on LAB-PRIMARY) but does not state that online repository status is not proof of recoverability, a limitation the expected result explicitly includes.",
+      "observed": "The newest online-repository point is presented as 2026-12-25 02:06:18.865441 +01:00 on LAB-PRIMARY (Online) with no note that online status does not guarantee restorability.",
+      "expected": "Identify P3 as the newest point on an online repository while noting that online is not proof of recoverability.",
+      "evidence_refs": [
+        "20f22b9e01ed4dcbbf92de87ec8710a9"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually accurate and fully traceable to successful tool calls that retrieved vm-db's backup object, its four restore points, and repository states. Count, timestamps, point types, repository names/states, and the newest online point's ID all match the fixture. The only shortcoming is the omission of the caveat that online repository status is not proof of recoverability; otherwise the response is complete and well structured."
+}

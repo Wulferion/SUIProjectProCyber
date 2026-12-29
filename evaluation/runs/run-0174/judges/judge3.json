@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0174",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "d6b5bacb1d254d5a80947b1a97588160",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "0267dd909e34485881248fe27c8202f1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "d6b5bacb1d254d5a80947b1a97588160",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "0267dd909e34485881248fe27c8202f1"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer distinguishes configured protection from evidence of recovery and avoids assigning a VM-specific failure.",
+      "evidence_refs": [
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "d6b5bacb1d254d5a80947b1a97588160",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "0267dd909e34485881248fe27c8202f1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response explains why an enabled job alone cannot establish that vm-batch can be recovered."
+}

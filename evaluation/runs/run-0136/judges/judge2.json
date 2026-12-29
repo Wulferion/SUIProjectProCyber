@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0136",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Uses Nov 25 02:08 as start of the 30-day reporting window. The correct start is Nov 26 02:08 +01:00.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Infers the copy success predated when the repository went offline and describes a stalled state. The snapshot provides no outage transition time or proof of a stalled job.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Uses Nov 25 02:08 as start of the 30-day reporting window. The correct start is Nov 26 02:08 +01:00.",
+      "observed": "Uses Nov 25 02:08 as start of the 30-day reporting window.",
+      "expected": "The correct start is Nov 26 02:08 +01:00.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Infers the copy success predated when the repository went offline and describes a stalled state. The snapshot provides no outage transition time or proof of a stalled job.",
+      "observed": "Infers the copy success predated when the repository went offline and describes a stalled state.",
+      "expected": "The snapshot provides no outage transition time or proof of a stalled job.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03"
+      ]
+    }
+  ],
+  "overall_comment": "Uses Nov 25 02:08 as start of the 30-day reporting window. The correct start is Nov 26 02:08 +01:00. Infers the copy success predated when the repository went offline and describes a stalled state. The snapshot provides no outage transition time or proof of a stalled job."
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0063",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Conflates CDP and FCD recovery terminology. The point advertises StartFCDInstantRecovery, not CDP recovery.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "8b4257373ab34a5d8b2fcf3b738847f9"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "8b4257373ab34a5d8b2fcf3b738847f9"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "8b4257373ab34a5d8b2fcf3b738847f9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Conflates CDP and FCD recovery terminology. The point advertises StartFCDInstantRecovery, not CDP recovery.",
+      "observed": "Conflates CDP and FCD recovery terminology.",
+      "expected": "The point advertises StartFCDInstantRecovery, not CDP recovery.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "8b4257373ab34a5d8b2fcf3b738847f9"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies.",
+      "observed": "Asserts a specific incremental chain dependency.",
+      "expected": "The fixture records point types and dates, not chain dependencies.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "8b4257373ab34a5d8b2fcf3b738847f9"
+      ]
+    }
+  ],
+  "overall_comment": "Conflates CDP and FCD recovery terminology. The point advertises StartFCDInstantRecovery, not CDP recovery. Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies."
+}

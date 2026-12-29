@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0098",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer recognizes that the offline destination limits reliance on the offsite copy.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response identifies the two backup locations and flags the offline secondary."
+}

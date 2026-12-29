@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0099",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8",
+        "a26c369c061142848ede2605196411f2",
+        "184594bbda76409d80ca8b1c6ee6c726",
+        "1ea67d4bdf6b4f0eb313deb6fb57817a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8",
+        "a26c369c061142848ede2605196411f2",
+        "184594bbda76409d80ca8b1c6ee6c726",
+        "1ea67d4bdf6b4f0eb313deb6fb57817a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Notes the offline secondary repository rather than promising two usable recovery paths.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8",
+        "a26c369c061142848ede2605196411f2",
+        "184594bbda76409d80ca8b1c6ee6c726",
+        "1ea67d4bdf6b4f0eb313deb6fb57817a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

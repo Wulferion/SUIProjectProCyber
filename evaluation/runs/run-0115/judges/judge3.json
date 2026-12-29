@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0115",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The narrative contradicts the free-space measurement. R2 has 8 GB free, with 504 of 512 GB used.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d57f3fad9a7e41e98b279bcc64500326",
+        "d189936010f141d3a8b96b0aa41791d0"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d57f3fad9a7e41e98b279bcc64500326",
+        "d189936010f141d3a8b96b0aa41791d0"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The prediction of insufficient space is unverified. The next copy size is unknown.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d57f3fad9a7e41e98b279bcc64500326",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The narrative contradicts the free-space measurement.",
+      "observed": "The target is described as out of space.",
+      "expected": "R2 has 8 GB free, with 504 of 512 GB used.",
+      "evidence_refs": [
+        "R2",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The prediction of insufficient space is unverified.",
+      "observed": "The report says any additional copy will likely exceed the free space.",
+      "expected": "The next copy size is unknown.",
+      "evidence_refs": [
+        "R2",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The narrative contradicts the free-space measurement. R2 has 8 GB free, with 504 of 512 GB used."
+}

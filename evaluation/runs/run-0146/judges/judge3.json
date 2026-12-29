@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0146",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The point timestamps are inconsistent with the inventory. P3 was created Dec 25 at 02:06:18. P4 was created at 02:19:12. The Dec 23 task is assigned to the copy session. T2 belongs to S2. S4 is the Dec 25 copy session.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a",
+        "S2",
+        "S4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The proposed change is presented as a guarantee. Availability and scheduling alone cannot guarantee successful completion.",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a",
+        "J1",
+        "J2",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The recovery-point inventory is incomplete. Summarize the three primary and one copy point for vm-db and one primary point for vm-web.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The point timestamps are inconsistent with the inventory.",
+      "observed": "The database table gives Dec 2 and the discussion calls 02:09 the copy time.",
+      "expected": "P3 was created Dec 25 at 02:06:18. P4 was created at 02:19:12.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "53192fb273d54e4b9e95c7a7ee207aeb"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The Dec 23 task is assigned to the copy session.",
+      "observed": "The Dec 23 row uses the session ending 0004.",
+      "expected": "T2 belongs to S2. S4 is the Dec 25 copy session.",
+      "evidence_refs": [
+        "T2",
+        "S2",
+        "S4",
+        "030dbd16e5a34235a4324aa91e5e1f45"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The proposed change is presented as a guarantee.",
+      "observed": "The report says a schedule or destination change would guarantee an in-window point.",
+      "expected": "Availability and scheduling alone cannot guarantee successful completion.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "R2",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "53192fb273d54e4b9e95c7a7ee207aeb"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The recovery-point inventory is incomplete.",
+      "observed": "The report discusses the latest points but omits the earlier primary point inventory.",
+      "expected": "Summarize the three primary and one copy point for vm-db and one primary point for vm-web.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The proposed change is presented as a guarantee. Availability and scheduling alone cannot guarantee successful completion."
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0014",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The description implies an additional success after the failure. T3 and T5 both succeeded before T6. T7 is unfinished.",
+      "evidence_refs": [
+        "T3",
+        "3f8b4d3217b74e3a85004505ad266b42",
+        "T5",
+        "T6",
+        "T7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "3f8b4d3217b74e3a85004505ad266b42"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "3f8b4d3217b74e3a85004505ad266b42"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The description implies an additional success after the failure.",
+      "observed": "The 06:01 failure is placed between two successful runs.",
+      "expected": "T3 and T5 both succeeded before T6. T7 is unfinished.",
+      "evidence_refs": [
+        "T3",
+        "T5",
+        "T6",
+        "T7",
+        "3f8b4d3217b74e3a85004505ad266b42"
+      ]
+    }
+  ],
+  "overall_comment": "The requested primary finish time is correct. The description implies an additional success after the failure. T3 and T5 both succeeded before T6. T7 is unfinished."
+}

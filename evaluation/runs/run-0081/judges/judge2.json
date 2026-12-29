@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0081",
+  "question_id": "Q06",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Says vm-db would meet the RPO if the offsite repository were online. At 03:00 P4 would still be around 24 h 41 min old.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "82592e3bd6c0485caff9420094454cf8",
+        "ce25f05feaa74163bfb1f3be6475d65b",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d",
+        "b9f63652f3f04f4198871d0a2b42b914"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload discovery and per-VM restore-point results establish the inventory and online-point ages.",
+      "evidence_refs": [
+        "82592e3bd6c0485caff9420094454cf8",
+        "ce25f05feaa74163bfb1f3be6475d65b",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d",
+        "b9f63652f3f04f4198871d0a2b42b914"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Uses snapshot availability and treats missing points separately from stale points.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "82592e3bd6c0485caff9420094454cf8",
+        "ce25f05feaa74163bfb1f3be6475d65b",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d",
+        "b9f63652f3f04f4198871d0a2b42b914"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Gives the requested ranking, reference time and separate no-point VM.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Says vm-db would meet the RPO if the offsite repository were online. At 03:00 P4 would still be around 24 h 41 min old.",
+      "observed": "Says vm-db would meet the RPO if the offsite repository were online.",
+      "expected": "At 03:00 P4 would still be around 24 h 41 min old.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "82592e3bd6c0485caff9420094454cf8",
+        "ce25f05feaa74163bfb1f3be6475d65b",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d",
+        "b9f63652f3f04f4198871d0a2b42b914"
+      ]
+    }
+  ],
+  "overall_comment": "Says vm-db would meet the RPO if the offsite repository were online. At 03:00 P4 would still be around 24 h 41 min old."
+}

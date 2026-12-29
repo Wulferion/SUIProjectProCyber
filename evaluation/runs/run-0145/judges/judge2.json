@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0145",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Reports vm-db success rate 80% and says all schedules are daily. 3/4 primary successes (75%); copy schedule is immediate continuous.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Suggests schedule adjustment guarantees a qualifying point and automatic pruning exactly after 14 days. Configuration and schedule do not guarantee recovery or pruning outcomes.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Reports vm-db success rate 80% and says all schedules are daily. 3/4 primary successes (75%); copy schedule is immediate continuous.",
+      "observed": "Reports vm-db success rate 80% and says all schedules are daily.",
+      "expected": "3/4 primary successes (75%); copy schedule is immediate continuous.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Suggests schedule adjustment guarantees a qualifying point and automatic pruning exactly after 14 days. Configuration and schedule do not guarantee recovery or pruning outcomes.",
+      "observed": "Suggests schedule adjustment guarantees a qualifying point and automatic pruning exactly after 14 days.",
+      "expected": "Configuration and schedule do not guarantee recovery or pruning outcomes.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    }
+  ],
+  "overall_comment": "Reports vm-db success rate 80% and says all schedules are daily. 3/4 primary successes (75%); copy schedule is immediate continuous. Suggests schedule adjustment guarantees a qualifying point and automatic pruning exactly after 14 days. Configuration and schedule do not guarantee recovery or pruning outcomes."
+}

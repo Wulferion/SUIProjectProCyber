@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0102",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All stated facts match the fixture and tool results: primary job 'Production VM Backup' (type Backup, daily 02:00, 14-day Days retention) targets LAB-PRIMARY (WinLocal, online, 2048 GB, 35.18% used); secondary job 'Offsite Database Copy' (type BackupCopy, Immediate/Continuous, 7 RestorePoints retention) targets LAB-OFFSITE (S3Compatible, online=false, 512 GB, 98.44% used). The response does not conflate primary backups with copies, does not claim both copies are currently usable, and correctly conditions offsite recoverability on the repository coming back online. The claim that existing points 'remain available in the catalog' is not contradicted by the fixture (one copy point is recorded), though it was not verified via tools (scored under evidence/uncertainty, not as a factual error).",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The trace shows successful retrieval of workload identity, job configurations with retention policies and repository assignments, and repository states including online status, capacity, and utilization; most claims are traceable to these results. However, no tool call retrieved restore points, so the assertion that 'existing restore points ... remain available in the catalog' and the redundancy claim at the data level are unsupported by tool evidence, and the recorded point counts central to the expected answer (3 primary, 1 offsite) were never retrieved.",
+      "evidence_refs": [
+        "75561456445c4b10a122bc9565ec7aa1",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response appropriately states the key limitation: LAB-OFFSITE is offline, so recoverability depends on bringing it back online, and it avoids claiming both copies are currently usable or inventing a root cause for the offline state. However, it asserts as fact that 'existing restore points (up to the 7-point limit) remain available in the catalog' without any restore-point query, presenting an unsupported conclusion about protection status rather than flagging it as unverified.",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The answer is well structured (table plus summary) and addresses the four requested elements: redundancy verdict, primary copy, secondary copy, repositories, and retention policies. It is materially incomplete relative to the expected answer because it never identifies the actual recorded copies/points: three primary points on LAB-PRIMARY and one recorded copy point on LAB-OFFSITE.",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The response identifies the copies only at the job level and omits the recorded restore-point counts that the expected answer specifies.",
+      "observed": "Identifies primary/secondary jobs, repositories, and retention, but never states that vm-db has three recorded primary points on LAB-PRIMARY and one recorded copy point on LAB-OFFSITE.",
+      "expected": "Three primary points on LAB-PRIMARY with 14-day retention; one recorded copy point on LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    {
+      "category": "evidence_selection",
+      "severity": "minor",
+      "description": "A claim about the state of existing restore points is made without any tool evidence, since no restore-point data was retrieved.",
+      "observed": "'Existing restore points (up to the 7-point limit) remain available in the catalog' is asserted although the trace contains no restore-point query.",
+      "expected": "Retrieve restore points to support claims about existing points, or state that recorded points were not verified; the fixture records only one offsite copy point (P4).",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "An unsupported conclusion about protection status is stated as fact rather than flagged as unverified.",
+      "observed": "Asserts existing restore points remain available in the catalog despite never querying restore points; only the offline status and recoverability caveat are properly hedged.",
+      "expected": "Distinguish verified facts (offline repository, retention configuration) from unverified claims about existing restore points.",
+      "evidence_refs": [
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies both jobs, their repositories, repository types/status, and retention policies, and it handles the critical offline-repository caveat well by not claiming both copies are currently usable. Its main weaknesses are the absence of any restore-point evidence (leading to an unsupported claim that existing points remain in the catalog) and the omission of the recorded point counts (3 primary, 1 offsite) that the expected answer requires."
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0095",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points. The copy task identifier is given alongside a point description.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae",
+        "T5",
+        "1367a066f8994f3e84df2a5cd2576684"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer recognizes that the offline destination limits reliance on the offsite copy.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The copy task identifier is given alongside a point description.",
+      "observed": "The point is described using 80000000-…-0005.",
+      "expected": "T5 is the copy task and P4 is its restore point.",
+      "evidence_refs": [
+        "T5",
+        "P4",
+        "1367a066f8994f3e84df2a5cd2576684",
+        "167ccb5ee687484eb04841c5e358746e"
+      ]
+    }
+  ],
+  "overall_comment": "The response identifies the two backup locations and flags the offline secondary. The copy task identifier is given alongside a point description."
+}

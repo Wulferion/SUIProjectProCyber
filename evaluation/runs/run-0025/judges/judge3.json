@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0025",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gets the daily 02:00 schedule, 14 days, continuous immediate copy, seven points and both disabled GFS policies right.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The explanation treats the schedule as proof of execution. Describe the configured triggers. The policy alone cannot confirm each creation.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04",
+        "J1",
+        "J2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The explanation treats the schedule as proof of execution.",
+      "observed": "It says backups are taken nightly and copies are made each time.",
+      "expected": "Describe the configured triggers. The policy alone cannot confirm each creation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    }
+  ],
+  "overall_comment": "The answer covers both jobs and GFS. The explanation treats the schedule as proof of execution. Describe the configured triggers. The policy alone cannot confirm each creation."
+}

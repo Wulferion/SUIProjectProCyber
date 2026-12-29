@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0098",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Notes the offline secondary repository rather than promising two usable recovery paths.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

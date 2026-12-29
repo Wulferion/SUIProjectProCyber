@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0140",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All material claims match the expected results and the tool data: vm-db 3/4 completed primary attempts = 75%, vm-web 1/1 = 100%, with the copy task (…0005 on Offsite Database Copy) and the in-progress Working attempt (…0007) explicitly excluded from primary rates; restore point counts (4 for vm-db = 3 primary + 1 copy; 1 for vm-web) with correct types, creation times, jobs, repositories and online flags; newest online-repository points P3 (2026-12-25 02:06:18) and P5 (02:09:40) with vm-db flagged just over and vm-web just under the 24-hour RPO; schedules and retention (daily 02:00, 14 days, GFS disabled; Immediate/Continuous, 7 restore points) match the policy results; repository snapshot states (LAB-PRIMARY online, 35.18%; LAB-OFFSITE offline, 98.44%, 8 GB free) match list_repositories; unrecorded scheduled runs are flagged as missing history, not counted as failures. Byte figures are correct decimal-GB conversions of transferred_bytes. Only sub-second truncation produces ±1 s differences in the age figures, which do not affect any conclusion.",
+      "evidence_refs": [
+        "72399e1382db46ca99e0d606c1b4d167",
+        "d37ad6b286704591b66a7fbb7c6ca3d3",
+        "e3641e9d3e8f4d8980c9ab5279200f15",
+        "7404b556fda44f59b32f636470a1b8f1",
+        "7c6030f40c9042ff9db796247fa09312",
+        "3e809f09a589497daf79a08e465998d2",
+        "872393553b05490ab3861db652d8192f",
+        "9607eb512d6c47ce84e0d1a974c37a9f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup for both VMs, windowed task-session history with parent sessions (created_after/created_before matching the 30-day window), restore points per object, per-workload backup policies, job states, and repository states. Every key claim (attempt results and times, exclusion of copy/in-progress tasks, point times and repositories, schedules/retention, job runtime state, repository online flags and utilization) is traceable to these successful tool results; no claim rests on unsupported guessing.",
+      "evidence_refs": [
+        "72399e1382db46ca99e0d606c1b4d167",
+        "d37ad6b286704591b66a7fbb7c6ca3d3",
+        "e3641e9d3e8f4d8980c9ab5279200f15",
+        "7404b556fda44f59b32f636470a1b8f1",
+        "7c6030f40c9042ff9db796247fa09312",
+        "3e809f09a589497daf79a08e465998d2",
+        "872393553b05490ab3861db652d8192f",
+        "9607eb512d6c47ce84e0d1a974c37a9f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response distinguishes the in-progress attempt (no result, no end time) from completed outcomes, reports the failure message without inventing a root cause, explicitly declines to explain the sparse history relative to the daily schedule, does not count unrecorded scheduled runs as failures, treats the offline repository's copy point as not usable for the online-repository RPO comparison without claiming it is unrecoverable, avoids restore guarantees despite advertised operations and Clean malware status, and notes repository states are a point-in-time snapshot. No invented causes, protection status, or restore claims.",
+      "evidence_refs": [
+        "72399e1382db46ca99e0d606c1b4d167",
+        "e3641e9d3e8f4d8980c9ab5279200f15",
+        "872393553b05490ab3861db652d8192f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report addresses every requested part: success rates for recorded primary attempts that started and finished in the window (with explicit counting rules and exclusions), recovery points per VM, current schedules and retention, and a 24-hour RPO comparison using the newest point on an online repository, plus repository states from the snapshot. The report is readable, well structured with tables, and follows the requested comparison (vm-db over, vm-web under).",
+      "evidence_refs": [
+        "72399e1382db46ca99e0d606c1b4d167",
+        "d37ad6b286704591b66a7fbb7c6ca3d3",
+        "e3641e9d3e8f4d8980c9ab5279200f15",
+        "7404b556fda44f59b32f636470a1b8f1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Factual accuracy",
+      "severity": "low",
+      "description": "RPO ages and margins are computed from timestamps truncated to whole seconds, making several figures about one second off from the exact values; the boundary verdicts (vm-db just over, vm-web just under 24 h) are unaffected.",
+      "observed": "vm-db age '24 h 01 m 42 s' (exact 24 h 01 m 41.13 s from 2026-12-25T02:06:18.865441+01:00); vm-web age '23 h 58 m 20 s' and margin '1 m 40 s' (exact 23 h 58 m 19.21 s / 1 m 40.79 s); running attempt offset '7 h 31 m 57 s' (exact 7 h 31 m 56.49 s)",
+      "expected": "Ages/margins within rounding of the exact sub-second values (24 h 01 m 41 s, 23 h 58 m 19 s), with the same conclusions that vm-db is just over and vm-web just under the 24-hour target",
+      "evidence_refs": [
+        "e3641e9d3e8f4d8980c9ab5279200f15",
+        "7404b556fda44f59b32f636470a1b8f1",
+        "72399e1382db46ca99e0d606c1b4d167"
+      ]
+    }
+  ],
+  "overall_comment": "Strong, well-evidenced report. It correctly computes the primary success rates (vm-db 3/4 = 75%, vm-web 1/1 = 100%), explicitly excludes the offsite copy and the in-progress attempt, summarizes recovery points, schedules and retention accurately, and performs the RPO comparison on the newest points on an online repository (LAB-PRIMARY), correctly flagging vm-db as just over and vm-web as just under 24 hours while explaining why the newer offline copy point does not count. Uncertainty is handled well: no invented root causes, no treatment of unrecorded scheduled runs as failures, and no restore guarantees. The only blemish is sub-second truncation causing ~1-second deviations in a few age figures, which does not change any conclusion."
+}

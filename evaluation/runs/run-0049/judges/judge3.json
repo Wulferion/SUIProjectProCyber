@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0049",
+  "question_id": "Q04",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Both VMs share the daily 02:00 job and 14-day policy on LAB-PRIMARY. Only vm-db has the immediate continuous copy to LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The two policy results share the same primary job ID. Only the database policy includes J2.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The comparison stays within the scope of the configured policies.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Schedules, retention units and destinations are compared for both workloads.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The shared primary policy and database-only copy are clear."
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0145",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The primary success rate includes an extra attempt and success. T1, T2 and T3 succeeded. T6 failed. Exclude T5 and T7 to obtain 3/4 or 75%. The closing policy statement conflicts with the schedule table. J2 is continuous with seven-point retention.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2",
+        "e947b33f3dc64a5282da75ac291a832f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2",
+        "e947b33f3dc64a5282da75ac291a832f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The proposed change is presented as a guarantee. Availability and scheduling alone cannot guarantee successful completion.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "J1",
+        "J2",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The primary success rate includes an extra attempt and success.",
+      "observed": "The table says four successes out of five, 80%, although it labels T7 excluded.",
+      "expected": "T1, T2 and T3 succeeded. T6 failed. Exclude T5 and T7 to obtain 3/4 or 75%.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T5",
+        "T6",
+        "T7",
+        "d64062da0fdf45ba998fe7afbc1a3d5b"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The closing policy statement conflicts with the schedule table.",
+      "observed": "All schedules are said to be daily with 14 days of retention.",
+      "expected": "J2 is continuous with seven-point retention.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "9965011b8e06448791094f840d13c1c5"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The proposed change is presented as a guarantee.",
+      "observed": "The report says a schedule or destination change would guarantee an in-window point.",
+      "expected": "Availability and scheduling alone cannot guarantee successful completion.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "R2",
+        "9965011b8e06448791094f840d13c1c5",
+        "448f0edbd6794d63afb43ed9d3200433"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The primary success rate includes an extra attempt and success. T1, T2 and T3 succeeded. T6 failed. Exclude T5 and T7 to obtain 3/4 or 75%."
+}

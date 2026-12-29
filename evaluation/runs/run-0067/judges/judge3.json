@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0067",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The answer identifies the snapshot failure, T3 at 02:07 on Dec 25 and the four listed recovery operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response separates the reported snapshot message from diagnosis and treats listed operations as capabilities.",
+      "evidence_refs": [
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The failure, running attempt, prior success, recovery methods and online versus offline points are covered.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer connects the VM task outcomes to the listed recovery options."
+}

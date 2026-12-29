@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0044",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the tool results and fixture: 4 restore points for vm-db; oldest P1 2026-12-22 02:08:24 +01:00 (Full, Production VM Backup, LAB-PRIMARY, online); newest overall P4 2026-12-25 02:19:12 +01:00 (Full, Offsite Database Copy/BackupCopy, LAB-OFFSITE, repository_online: false); newest on an online repository P3 2026-12-25 02:06:18 +01:00 (Increment, LAB-PRIMARY). Intermediate point P2 (2026-12-23 02:07:12) is also correct. Job names/types, backup types, repositories, and the +01:00 offset are all accurate; no conflation of jobs, backups, or point types.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db that paged backupObjects (requests 500-501), retrieved restore points for the correct backup-object UUID ...0001 (502-503), resolved both backups B1/B2 (504-505), both jobs J1/J2 (506-507), and repository states (508). Every key claim (count, timestamps, types, job names, repository names, online status) is directly traceable to these successful results.",
+      "evidence_refs": [
+        "500",
+        "501",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "6e117022fe6d4247987d9a776d14e9ee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly frames the results as recorded restore points, notes the newest overall point sits on an offline repository, and explicitly states that an online repository and listed restore operations do not guarantee a successful restore. It invents no root causes, protection status, or job failures. The phrase 'latest recoverable point' is slightly strong, but it is immediately qualified by the explicit no-guarantee caveat, so the key limitation (online is not proof of recoverability) is communicated.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee",
+        "508"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: total count (4), oldest point (2026-12-22 02:08:24 +01:00), newest overall (2026-12-25 02:19:12 +01:00, offline), and newest on an online repository (2026-12-25 02:06:18 +01:00 on LAB-PRIMARY). The answer is readable and structured with a table plus labeled summaries, and includes the +01:00 timezone.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The answer describes the LAB-PRIMARY point as 'the most recent point you can rely on' and 'the latest recoverable point right now', which mildly overstates what repository_online=true supports, since online status is not proof of recoverability. The overstatement is largely mitigated by the assistant's explicit caveat that online repositories and listed operations do not guarantee a successful restore.",
+      "observed": "'This is the most recent point you can rely on from an available repository' and 'if you need the latest *recoverable* point right now, that's the LAB-PRIMARY increment from 2026-12-25 02:06:18'",
+      "expected": "Identify P3 (2026-12-25 02:06:18 +01:00 on LAB-PRIMARY) as the newest point on an online repository without asserting it is recoverable, since online status is not proof of recoverability.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee",
+        "508"
+      ]
+    }
+  ],
+  "overall_comment": "The response is factually accurate, fully traceable to successful tool results, and complete: it reports 4 restore points for vm-db, correctly identifies the oldest (P1, Dec 22 02:08:24), the newest overall (P4, Dec 25 02:19:12, on offline LAB-OFFSITE), and the newest on an online repository (P3, Dec 25 02:06:18 on LAB-PRIMARY), with correct types, jobs, repositories, and +01:00 offsets. The only blemish is a mildly strong 'recoverable'/'rely on' characterization of the online-repository point, which is substantially offset by the explicit statement that neither online status nor listed operations guarantee a successful restore."
+}

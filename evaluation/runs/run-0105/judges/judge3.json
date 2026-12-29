@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0105",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "90eef732877b47f5a7d0e9455f512253",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "90eef732877b47f5a7d0e9455f512253",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The conclusion assigns usability to an untested point. The trace verifies that P3 is on online storage. No restore was tested.",
+      "evidence_refs": [
+        "90eef732877b47f5a7d0e9455f512253",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The conclusion assigns usability to an untested point.",
+      "observed": "P3 is called the newest usable point if the pending task fails.",
+      "expected": "The trace verifies that P3 is on online storage. No restore was tested.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "90007737f2ba4869814481087f009bb8"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. The conclusion assigns usability to an untested point. The trace verifies that P3 is on online storage. No restore was tested."
+}

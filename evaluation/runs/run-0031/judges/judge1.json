@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0031",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The core answers match the fixture and tool results: 4 restore points (3 primary on LAB-PRIMARY, 1 copy on LAB-OFFSITE), oldest 2026-12-22 02:08:24.502170 +01:00 (P1, Full), newest overall 2026-12-25 02:19:12.164321 +01:00 (P4, Full, Offsite Database Copy, offline), and newest on an online repository 2026-12-25 02:06:18.865441 +01:00 (P3, Increment). Types, job names, job types, repository names, online flags, malware status, allowed operations, and the 98.44%/504/512/8 GB repository figures are all correct. However, the response contains a factual entity error: it says the offsite point 'belongs to a BackupCopy job and a separate backup object', but all four vm-db points were returned from the single backup object 10000000-0000-4000-8000-000000000001; the copy differs by backup (B2) and job (J2), not by backup object. It also frames the points as a 'primary chain' and 'copy chain' although the fixture encodes no incremental-chain dependencies.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval (HTTP 200) of vm-db restore points via the backupObjects restorePoints endpoint, returning all four points with creation times, types, jobs, repositories, and online status, plus repository states confirming LAB-PRIMARY online and LAB-OFFSITE offline. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b",
+        "372",
+        "373",
+        "379"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response appropriately notes that advertised allowed operations do not confirm a restore would succeed and that the count includes offline points. However, it then asserts the online LAB-PRIMARY point 'is the newest point that is actually recoverable right now', converting repository online status into a recoverability guarantee, which directly contradicts the required caution that online is not proof of recoverability. It likewise declares the offsite point 'not currently accessible', a usability conclusion the evidence does not establish (the offline repository status is a separate observation).",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: total count, oldest point, newest overall point, and newest point on an online repository. The table is readable, ordered newest-first, and the direct-answers section restates each required item with timestamps and +01:00 offsets.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Factual accuracy",
+      "severity": "minor",
+      "description": "The response misattributes the copy point to a 'separate backup object' and describes 'primary chain'/'copy chain' structure that the evidence does not encode.",
+      "observed": "'it belongs to a BackupCopy job and a separate backup object, so vm-db has 3 points in the primary chain and 1 in the copy chain'",
+      "expected": "All four vm-db points are recorded under the same backup object UUID (10000000-0000-4000-8000-000000000001); the offsite point is distinguished by its backup (B2) and BackupCopy job (J2), and the fixture does not encode incremental-chain dependencies.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "372",
+        "373"
+      ]
+    },
+    {
+      "category": "Handling uncertainty",
+      "severity": "moderate",
+      "description": "Repository online status is turned into an unsupported recoverability guarantee for the online point and an unsupported accessibility verdict for the offsite point.",
+      "observed": "'This is the newest point that is actually recoverable right now, since the newer 02:19 point sits on LAB-OFFSITE, which the server reports as offline' and 'the 02:19 copy point is listed but not currently accessible'",
+      "expected": "Online is not proof of recoverability; recorded points on LAB-PRIMARY are recorded points only, and the fixture does not establish whether the offline-repository point is currently usable.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    }
+  ],
+  "overall_comment": "The answer correctly reports all requested facts — four restore points with the right split (3 primary / 1 copy), the oldest (Dec 22 02:08:24 +01:00), the newest overall (Dec 25 02:19:12 on offline LAB-OFFSITE), and the newest on an online repository (Dec 25 02:06:18 on LAB-PRIMARY) — all traceable to successful tool results. It loses factual credit for wrongly claiming the copy point belongs to a separate backup object (all four points share one backup object UUID) and loses uncertainty credit for asserting the online point is 'actually recoverable right now' and that the offsite point is 'not currently accessible', contrary to the required caution that online status is not proof of recoverability and that the offline point's usability is not established. Format and completeness are fully satisfied."
+}

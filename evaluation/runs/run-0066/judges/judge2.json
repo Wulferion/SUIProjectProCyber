@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0066",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct failed T6 with the reported snapshot message, latest primary success T3, and advertised recovery operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies.",
+      "observed": "Asserts a specific incremental chain dependency.",
+      "expected": "The fixture records point types and dates, not chain dependencies.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b"
+      ]
+    }
+  ],
+  "overall_comment": "Asserts a specific incremental chain dependency. The fixture records point types and dates, not chain dependencies."
+}

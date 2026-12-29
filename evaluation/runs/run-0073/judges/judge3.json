@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0073",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Job progress is presented as VM progress. The 15% value belongs to J1 and S6. No task percentage is supplied.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba",
+        "S6",
+        "J1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The point lineage is more specific than the returned data. The fixture lists point types and creation order without dependency links. P3 is described as reliable without a restore test. Only the repository state and advertised operations are known.",
+      "evidence_refs": [
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba",
+        "P1",
+        "P2",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The failure, running attempt, prior success, recovery methods and online versus offline points are covered.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Job progress is presented as VM progress.",
+      "observed": "The response assigns 15% to T7.",
+      "expected": "The 15% value belongs to J1 and S6. No task percentage is supplied.",
+      "evidence_refs": [
+        "T7",
+        "S6",
+        "J1",
+        "1bfb94aedec7454a863d78848d582afc"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The point lineage is more specific than the returned data.",
+      "observed": "The Dec 22 full is identified as the root of the Dec 25 increment.",
+      "expected": "The fixture lists point types and creation order without dependency links.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "P3 is described as reliable without a restore test.",
+      "observed": "The conclusion calls P3 the newest reliable recovery point.",
+      "expected": "Only the repository state and advertised operations are known.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    }
+  ],
+  "overall_comment": "The successful primary backup is identified. The point lineage is more specific than the returned data. The fixture lists point types and creation order without dependency links."
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0109",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The answer contradicts itself on the vm-batch point count. Only vm-web has P5. vm-batch has zero points.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "P5",
+        "O3",
+        "eb091f9503494798abdeeeebe5a900f0",
+        "2a3fd0248eba448e952e11db198f1c8b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "c8215881d63845d49fc32ce83bf1e4ac"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The copy job is labelled stalled. The job is enabled, stopped, and last succeeded. The snapshot does not establish a stall.",
+      "evidence_refs": [
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "J2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The answer contradicts itself on the vm-batch point count.",
+      "observed": "It says the two excluded VMs have one point each and also says vm-batch has none.",
+      "expected": "Only vm-web has P5. vm-batch has zero points.",
+      "evidence_refs": [
+        "P5",
+        "O3",
+        "eb091f9503494798abdeeeebe5a900f0",
+        "2a3fd0248eba448e952e11db198f1c8b"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The copy job is labelled stalled.",
+      "observed": "The summary describes a stalled or failed copy job.",
+      "expected": "The job is enabled, stopped, and last succeeded. The snapshot does not establish a stall.",
+      "evidence_refs": [
+        "J2",
+        "c8215881d63845d49fc32ce83bf1e4ac"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The answer contradicts itself on the vm-batch point count. Only vm-web has P5. vm-batch has zero points."
+}

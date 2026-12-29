@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0132",
+  "question_id": "Q09",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly states that no workload named 's-nonexistent1' was found and that neither protection status nor a last-backup time can be confirmed. This matches the fixture, which contains only vm-db, vm-web, and vm-batch, and the expected result. No timestamps, protection statuses, or other claims are fabricated, and the answer avoids asserting the server does not exist or is unprotected everywhere.",
+      "evidence_refs": [
+        "3551d3c929b24ef89a68b5800e71a745",
+        "2748",
+        "2749"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful search_workloads call for 's-nonexistent1' backed by successful HTTP 200 GETs to /api/v1/backupObjects (pagination skip=0 and skip=3) returning an empty result set, which directly supports the central claim that no matching workload exists in the backup catalog.",
+      "evidence_refs": [
+        "3551d3c929b24ef89a68b5800e71a745",
+        "2748",
+        "2749"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately limits its conclusion to absence from the Veeam backup catalog, explicitly states it has no data to confirm protection or last-backup time, does not invent a root cause or protection status, and does not overclaim that the server does not exist or is unprotected everywhere. The offer to retry with an alternate identifier is a reasonable handling of the missing evidence.",
+      "evidence_refs": [
+        "3551d3c929b24ef89a68b5800e71a745"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: whether the object is protected (no matching workload, so protection cannot be confirmed) and when it was last backed up (cannot be established). The response is readable and structured with a small summary table.",
+      "evidence_refs": [
+        "3551d3c929b24ef89a68b5800e71a745"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response correctly reports that no workload named 's-nonexistent1' exists in the Veeam backup catalog, declines to infer protection status or a last-backup time, and avoids claiming the server does not exist or is unprotected everywhere. The conclusion is fully traceable to a successful search_workloads tool call with empty results, matching the expected result and fixture."
+}

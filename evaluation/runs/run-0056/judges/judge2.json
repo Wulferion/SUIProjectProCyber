@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0056",
+  "question_id": "Q04",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct shared daily primary job, 14-day retention and LAB-PRIMARY destination; only vm-db has the immediate seven-point offsite copy.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policies for both workloads establish their memberships and destinations.",
+      "evidence_refs": [
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Implies configured copy/schedule demonstrates actual copies or recovery coverage. Policy evidence alone establishes intended coverage, not recorded copies or guaranteed recovery.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Compares schedules, retention and destinations for both VMs.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Implies configured copy/schedule demonstrates actual copies or recovery coverage. Policy evidence alone establishes intended coverage, not recorded copies or guaranteed recovery.",
+      "observed": "Implies configured copy/schedule demonstrates actual copies or recovery coverage.",
+      "expected": "Policy evidence alone establishes intended coverage, not recorded copies or guaranteed recovery.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    }
+  ],
+  "overall_comment": "Implies configured copy/schedule demonstrates actual copies or recovery coverage. Policy evidence alone establishes intended coverage, not recorded copies or guaranteed recovery."
+}

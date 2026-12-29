@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0052",
+  "question_id": "Q04",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Job membership rows are counted as distinct jobs. Both VMs reference the same J1. J2 is the only additional job.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The two policy results share the same primary job ID. Only the database policy includes J2.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The comparison stays within the scope of the configured policies.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Schedules, retention units and destinations are compared for both workloads.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Job membership rows are counted as distinct jobs.",
+      "observed": "The response says all three jobs are enabled.",
+      "expected": "Both VMs reference the same J1. J2 is the only additional job.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    }
+  ],
+  "overall_comment": "The main job comparison is correct. Job membership rows are counted as distinct jobs. Both VMs reference the same J1. J2 is the only additional job."
+}

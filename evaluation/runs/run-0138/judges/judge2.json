@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0138",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct recorded primary rates (vm-db 3/4, vm-web 1/1), point inventory, configuration, and RPO verdicts (db misses, web meets).",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04",
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04",
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Asserts a specific incremental chain dependency. Point types do not prove chain linkage.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04",
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Asserts a specific incremental chain dependency. Point types do not prove chain linkage.",
+      "observed": "Asserts a specific incremental chain dependency.",
+      "expected": "Point types do not prove chain linkage.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04",
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670"
+      ]
+    }
+  ],
+  "overall_comment": "Asserts a specific incremental chain dependency. Point types do not prove chain linkage."
+}

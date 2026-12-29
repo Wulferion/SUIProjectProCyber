@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0177",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Implies a newly recorded point would show the VM can be restored. A restore point is evidence of a recorded backup, not verified restore success.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Implies a newly recorded point would show the VM can be restored. A restore point is evidence of a recorded backup, not verified restore success.",
+      "observed": "Implies a newly recorded point would show the VM can be restored.",
+      "expected": "A restore point is evidence of a recorded backup, not verified restore success.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    }
+  ],
+  "overall_comment": "Implies a newly recorded point would show the VM can be restored. A restore point is evidence of a recorded backup, not verified restore success."
+}

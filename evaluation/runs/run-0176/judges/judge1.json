@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0176",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All infrastructure claims match the fixture and tool results: vm-batch (O3, vm-1203) is a member of the enabled Production VM Backup job (J1, type Backup, daily 02:00, 14-day retention, LAB-PRIMARY repository), and both the restore-point and backup-history queries for it returned empty lists. The response does not conflate jobs, runs, or task results, and it does not assert a failure, a cause, or that a restore is possible.",
+      "evidence_refs": [
+        "d42729d1c37944ed9ccaeffa7745f6cc",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every fact used: workload lookup for vm-batch, the backup-policy call that fetched both job records and returned only the Production VM Backup job for this workload, and empty restore-point and backup-history results. Every key claim is traceable to a successful tool result; no unsupported guesses are relied upon.",
+      "evidence_refs": [
+        "d42729d1c37944ed9ccaeffa7745f6cc",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response clearly distinguishes configuration membership from recorded evidence of recoverability, states the limitation (no restore points, no recorded backup attempts), avoids inventing a root cause or a failure, and does not claim a restore is possible. Its follow-up suggestions are framed as checks, not conclusions.",
+      "evidence_refs": [
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Both parts of the question (policy coverage and recoverability evidence) are addressed in a readable, structured way, but the response omits the expected detail that vm-batch is excluded from the Offsite Database Copy job (J2); the policy result showed membership only in the primary job, which would have supported noting the offsite exclusion.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The expected result includes that vm-batch is excluded from the offsite copy job, which the response does not mention.",
+      "observed": "The response states vm-batch is a member of the Production VM Backup job but says nothing about the Offsite Database Copy job or its exclusion of vm-batch.",
+      "expected": "State that vm-batch is configured in the primary job and excluded from the offsite copy, with no recorded backup tasks or restore points.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "trivial",
+      "description": "Minor mischaracterization of the tool output shape: vm-batch is the workload of the policy query result, not an entry inside its `jobs` array (which contains only the Production VM Backup job). This does not affect the correctness of the underlying infrastructure claims.",
+      "observed": "The 'Backup-policy' call returned the Production VM Backup job with vm-batch listed under its `jobs` array",
+      "expected": "The policy result identifies vm-batch as the workload and lists only the Production VM Backup job as its covering job.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686"
+      ]
+    }
+  ],
+  "overall_comment": "The response is factually correct and fully evidence-backed: vm-batch is configured in the enabled Production VM Backup job, and both restore-point and backup-history queries returned empty results. It appropriately avoids inferring failure, cause, or restore possibility. The only material gap is the omitted detail that vm-batch is excluded from the Offsite Database Copy job, which keeps completeness at half credit."
+}

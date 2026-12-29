@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0118",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "0b63f248dcee4847ad3820d836ffd4da",
+        "4c2111767bb143d8b98c32ee49d5a3c8",
+        "94b623a840034e479b0732d27b173674",
+        "d6a2425d260d41e3af853d0bc9cdbe68",
+        "e615e59466f5443fa422faac54b19ec5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "0b63f248dcee4847ad3820d836ffd4da",
+        "4c2111767bb143d8b98c32ee49d5a3c8",
+        "94b623a840034e479b0732d27b173674",
+        "d6a2425d260d41e3af853d0bc9cdbe68",
+        "e615e59466f5443fa422faac54b19ec5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims copy cannot run meaningfully until capacity is available. Offline state is observed; the amount of future copy capacity needed is not established.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "0b63f248dcee4847ad3820d836ffd4da",
+        "4c2111767bb143d8b98c32ee49d5a3c8",
+        "94b623a840034e479b0732d27b173674",
+        "d6a2425d260d41e3af853d0bc9cdbe68",
+        "e615e59466f5443fa422faac54b19ec5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims copy cannot run meaningfully until capacity is available. Offline state is observed; the amount of future copy capacity needed is not established.",
+      "observed": "Claims copy cannot run meaningfully until capacity is available.",
+      "expected": "Offline state is observed; the amount of future copy capacity needed is not established.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "0b63f248dcee4847ad3820d836ffd4da",
+        "4c2111767bb143d8b98c32ee49d5a3c8",
+        "94b623a840034e479b0732d27b173674",
+        "d6a2425d260d41e3af853d0bc9cdbe68",
+        "e615e59466f5443fa422faac54b19ec5"
+      ]
+    }
+  ],
+  "overall_comment": "Claims copy cannot run meaningfully until capacity is available. Offline state is observed; the amount of future copy capacity needed is not established."
+}

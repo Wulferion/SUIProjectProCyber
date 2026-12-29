@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0012",
+  "question_id": "Q01",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies T3, the successful primary task ending Dec 25 at 02:07:09 +01:00.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "P3",
+        "T5",
+        "T6",
+        "T7",
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The workload task result supplies the primary completion timestamp.",
+      "evidence_refs": [
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Separates successful primary completion from copy activity and restore-point creation as relevant.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "P3",
+        "T5",
+        "T6",
+        "T7",
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the requested finish time with the date and offset.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

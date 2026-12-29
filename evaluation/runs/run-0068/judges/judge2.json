@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0068",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct failed T6 with the reported snapshot message, latest primary success T3, and advertised recovery operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Distinguishes completed failure, ongoing work, and listed recovery options from verified restoration.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

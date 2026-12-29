@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0039",
+  "question_id": "Q03",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct four points, oldest P1, newest P4 offline, newest on an online repository P3.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The returned restore-point list contains timestamps and repository online flags for all four points.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Distinguishes the newest recorded point from the newest point on an online repository.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Provides the count and requested oldest/newest selections.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0056",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: both VMs are in Production VM Backup with daily 02:00 local-time schedule (every day, run automatically), 14-day retention, GFS disabled, and LAB-PRIMARY as destination; only vm-db has the Offsite Database Copy (BackupCopy) job with Immediate/Continuous schedule, 7-restore-point retention, GFS disabled, and LAB-OFFSITE destination; vm-web has no copy job. Enabled status and empty unknown-membership lists also match the tool results.",
+      "evidence_refs": [
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful get_workload_backup_policy calls for both vm-db and vm-web (HTTP 200s on backupObjects, jobs/states, job details, and repository states). Every key claim (schedule, retention, GFS, repository, copy-job membership) is directly traceable to those returned job records.",
+      "evidence_refs": [
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e",
+        "656",
+        "657",
+        "662",
+        "663"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response does not invent root causes, protection status, or restore guarantees. The statement that vm-web has no copy job is supported by the tool result listing only the primary job for that workload, and the copy job's 'runs as soon as a backup is created' phrasing is a fair rendering of the fixture's Immediate/Continuous schedule. No unrelated caveats were needed for this comparison question.",
+      "evidence_refs": [
+        "0237a4fefafa409f840729494875656e",
+        "5f00826ce72a4b4caadb4456b5a185cc"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested comparison dimensions (schedules, retention policies, repository destinations) are addressed for both VMs, with the vm-db-only offsite copy correctly highlighted. The answer is presented in a readable side-by-side table plus a concise summary, following the requested comparison structure.",
+      "evidence_refs": [
+        "5f00826ce72a4b4caadb4456b5a185cc",
+        "0237a4fefafa409f840729494875656e"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately compares schedules (daily 02:00), retention (14 days primary; 7 restore points for vm-db's offsite copy), and destinations (LAB-PRIMARY; LAB-OFFSITE for vm-db only), all traceable to successful workload-policy tool calls for both VMs. No factual errors or unsupported claims were found."
+}

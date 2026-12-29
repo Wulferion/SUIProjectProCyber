@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0169",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "d5354d19affe4623a26d1382722a13d2",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "df1380b0b2274f76983249c46113b106",
+        "04524325332540ffa8d2e035cf5ba292",
+        "0e3e90d77b9b44799a830e0f19139fdd"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "d5354d19affe4623a26d1382722a13d2",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "df1380b0b2274f76983249c46113b106",
+        "04524325332540ffa8d2e035cf5ba292",
+        "0e3e90d77b9b44799a830e0f19139fdd"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Rules out repository availability as what blocks vm-batch. No VM attempt is recorded, so no cause or blocking condition is established.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "d5354d19affe4623a26d1382722a13d2",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "df1380b0b2274f76983249c46113b106",
+        "04524325332540ffa8d2e035cf5ba292",
+        "0e3e90d77b9b44799a830e0f19139fdd"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Rules out repository availability as what blocks vm-batch. No VM attempt is recorded, so no cause or blocking condition is established.",
+      "observed": "Rules out repository availability as what blocks vm-batch.",
+      "expected": "No VM attempt is recorded, so no cause or blocking condition is established.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "d5354d19affe4623a26d1382722a13d2",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "df1380b0b2274f76983249c46113b106",
+        "04524325332540ffa8d2e035cf5ba292",
+        "0e3e90d77b9b44799a830e0f19139fdd"
+      ]
+    }
+  ],
+  "overall_comment": "Rules out repository availability as what blocks vm-batch. No VM attempt is recorded, so no cause or blocking condition is established."
+}

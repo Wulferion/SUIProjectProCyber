@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0063",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The recovery list adds an unsupported operation. Only entire VM, FCD instant, ViVM instant and FLR operations are listed.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "a60c9ecd5dba46438ea604c63e0e0ef7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "a60c9ecd5dba46438ea604c63e0e0ef7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The point lineage is more specific than the returned data. The fixture lists point types and creation order without dependency links.",
+      "evidence_refs": [
+        "b39fdf3071fc4a2faee437a6fd6b5f8c",
+        "126fa2b3f3f8447481b39031b08d5c48",
+        "a60c9ecd5dba46438ea604c63e0e0ef7",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The failure, running attempt, prior success, recovery methods and online versus offline points are covered.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The recovery list adds an unsupported operation.",
+      "observed": "The response describes CDP/FCD instant recovery.",
+      "expected": "Only entire VM, FCD instant, ViVM instant and FLR operations are listed.",
+      "evidence_refs": [
+        "P3",
+        "a60c9ecd5dba46438ea604c63e0e0ef7"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The point lineage is more specific than the returned data.",
+      "observed": "The Dec 22 full is identified as the root of the Dec 25 increment.",
+      "expected": "The fixture lists point types and creation order without dependency links.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "a60c9ecd5dba46438ea604c63e0e0ef7"
+      ]
+    }
+  ],
+  "overall_comment": "The successful primary backup is identified. The recovery list adds an unsupported operation. Only entire VM, FCD instant, ViVM instant and FLR operations are listed."
+}

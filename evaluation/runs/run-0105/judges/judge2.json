@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0105",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Infers usability or historical absence of prior copies. Only currently recorded points and repository status are known.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Infers usability or historical absence of prior copies. Only currently recorded points and repository status are known.",
+      "observed": "Infers usability or historical absence of prior copies.",
+      "expected": "Only currently recorded points and repository status are known.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    }
+  ],
+  "overall_comment": "Infers usability or historical absence of prior copies. Only currently recorded points and repository status are known."
+}

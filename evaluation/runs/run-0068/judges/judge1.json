@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0068",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the tool results and fixture: the latest completed attempt (T6) failed with \"Could not create VM snapshot\" (start 06:01:04, end 06:04:06 +01:00, 0 bytes, no restore point); the newer T7 (started 18:36:03) is still Working with no result; the last successful primary backup is the T3 run (02:01:04–02:07:09, 2 GiB transferred) producing incremental point P3 at 02:06:18 on the online LAB-PRIMARY repository; the later offsite copy T5 completed at 02:20:17 producing full point P4 at 02:19:12 on the offline LAB-OFFSITE repository. All four allowedOperations values are quoted exactly and apply to all four vm-db points. No conflation of primary backups, copies, job results, and VM task results.",
+      "evidence_refs": [
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the workload record, the full vm-db task-session history plus parent sessions (S1–S6), and all four vm-db restore points with allowed_operations, backup/job links, and repository online states. Every key claim (failure message, task times, transferred bytes, point creation times, repository online/offline flags, allowed operations) is traceable to these tool results; no unsupported guesses were used.",
+      "evidence_refs": [
+        "c036f4b903ca434b9c4b6c5bdbbcad37",
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly separates the still-running T7 from the completed failed T6, states the snapshot error without inventing a root cause, distinguishes the later successful backup copy from the primary backup, and notes the offline status of LAB-OFFSITE versus online LAB-PRIMARY. It explicitly cautions that advertised operations are not proof recovery will succeed and that repository availability and recoverability must be considered — no fabricated protection status or restore guarantees.",
+      "evidence_refs": [
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: the latest completed attempt (failure details and the still-running newer attempt), the last successful primary backup (with the offsite copy clearly distinguished), and the advertised recovery operations in a readable table. The answer is structured with headings, uses exact timestamps with offsets, and distinguishes online primary points from the newer offline copy as required.",
+      "evidence_refs": [
+        "c828cfbda01a46f1baac97361aab1eee",
+        "b3cc321b6a1540d79c666a647ccfe0d9"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate against the tool results and fixture: it identifies the failed T6 as the latest completed attempt with the correct snapshot error, notes T7 is still working, correctly identifies T3/P3 as the last successful primary backup (distinguishing the later offsite copy P4 on the offline repository), and lists the exact allowedOperations for all four points with an appropriate recoverability caveat. Evidence retrieval was successful and all claims are traceable."
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0144",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Success rates (vm-db 3/4 = 75%, vm-web 1/1 = 100%), attempt timestamps, restore-point inventories, schedules/retention, and repository snapshot values all match the trace and fixture. However, the core RPO verdict for vm-db is wrong: P3 (2026-12-25T02:06:18.865441+01:00) is 24h 1m 41s old at the 2026-12-26 02:08 +01:00 reference, i.e. just OVER the 24-hour target, but the response reports 23h 1m 41s and concludes the target is met by 58m 19s. The expected answer requires flagging vm-db as just over the target. It also states 'No offline recovery points were recorded for either workload', contradicting the fixture and its own table showing P4 on offline LAB-OFFSITE. The vm-web RPO age (23h 58m 19s, just under target) is correct.",
+      "evidence_refs": [
+        "1731bd99f72e4a2a89e245037c806dae",
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookups, repository states snapshot, per-workload backup history with the correct window bounds, restore points, and backup policies for both VMs. All major claims are traceable to these results; the vm-db RPO error is an arithmetic mistake on correctly retrieved data, not a retrieval failure.",
+      "evidence_refs": [
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately limits conclusions: it does not infer a root cause for the 'Could not create VM snapshot' failure, notes the daily schedule does not prove unrecorded runs occurred, distinguishes configuration from runtime health, and states that point presence, Clean status, and an online repository do not guarantee restore success. No invented root causes or protection claims.",
+      "evidence_refs": [
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "b6d8e4dcaf114971aeabd284662a674f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report is readable and structured, covering every requested element: windowed primary-attempt success rates with the copy and in-progress attempt excluded, recovery-point inventory, current schedules and retention, a 24-hour RPO comparison using the newest point on an online repository (correctly excluding offline P4), and repository states from the snapshot. The vm-db verdict error is scored under factual accuracy, not completeness.",
+      "evidence_refs": [
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6",
+        "fff91a6a17bf460bbd6959326df9123e"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "vm-db RPO age miscalculated by one hour, flipping the 24-hour target verdict from missed to met.",
+      "observed": "vm-db age reported as 23h 1m 41s, 'Met, by 58m 19s' for point P3 created 2026-12-25 02:06:18.865441 +01:00 at reference 2026-12-26 02:08 +01:00.",
+      "expected": "Age is 24h 1m 41s, i.e. vm-db is just OVER the 24-hour target (missed by about 1m 41s); vm-web is just under (met by about 1m 41s).",
+      "evidence_refs": [
+        "1731bd99f72e4a2a89e245037c806dae"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Contradictory claim about offline restore points.",
+      "observed": "'No offline recovery points were recorded for either workload,' while the response's own table lists vm-db point P4 on offline LAB-OFFSITE.",
+      "expected": "vm-db has one recorded point (P4) on the offline LAB-OFFSITE repository, which is why it is excluded from the online-repository RPO comparison.",
+      "evidence_refs": [
+        "1731bd99f72e4a2a89e245037c806dae",
+        "fff91a6a17bf460bbd6959326df9123e"
+      ]
+    }
+  ],
+  "overall_comment": "Well-structured, evidence-backed report with correct success rates, point inventories, policies, and repository data, and appropriate limitations. However, a one-hour arithmetic error on vm-db's newest online point inverts the central RPO conclusion (should be just over the 24-hour target, reported as met), and one sentence contradicts the fixture about offline recovery points."
+}

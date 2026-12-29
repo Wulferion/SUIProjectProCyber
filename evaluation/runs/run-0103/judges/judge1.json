@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0103",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Core claims match the fixture: primary job 'Production VM Backup' to LAB-PRIMARY (WinLocal, 2048 GB, 1327.5 GB free, ~35.2% used, online) with 14-day retention; copy job 'Offsite Database Copy' to LAB-OFFSITE (S3Compatible, 512 GB, 8 GB free, 98.4% used, offline) with 7-restore-point retention; latest successful primary point 2026-12-25 02:06 (increment, 2 GiB transferred) and latest successful copy 2026-12-25 02:12–02:20 (full, ~20 GiB, point created 02:19); failed 06:01 run with 'Could not create VM snapshot' and a running 18:36 attempt at 15% progress. Only trivial slip: GFS is mis-expanded as 'grandfather-fallback-retention' (it is grandfather-father-son), though the substantive claim (GFS disabled) is correct.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup, backup policy (both jobs, schedules, retention, repositories), workload backup status (latest attempt, latest completed attempt, latest successful primary and copy, job states), both job configurations (including the copy job's source job and exclusions), repository states (online/offline, capacity, utilization), and vm-db restore points across both repositories. All key claims in the response are traceable to these results.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly surfaces the key limitation: LAB-OFFSITE is offline and the offsite copy should not be treated as currently usable, and it distinguishes the failed run from the in-progress attempt without inventing a cause for the snapshot failure. However, it overstates in two places: it asserts the offsite copy 'is not currently recoverable' (the fixture only fails to establish usability) and speculates that low free space 'makes the next copy run likely to fail', a causal prediction the fixture explicitly does not support (offline status and low free space are separate observations, neither given as a cause of job failure).",
+      "evidence_refs": [
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: a direct yes-with-caveats answer on redundancy, identification of the primary copy and secondary copy, their repositories (with type, capacity, and online status), and their retention policies (14 days vs 7 restore points, GFS disabled). The answer is readable and structured with per-job tables and a caveats section, and it correctly avoids claiming both copies are currently usable.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Handling uncertainty",
+      "severity": "medium",
+      "description": "Unsupported speculative prediction that low free space will cause the next copy run to fail, and an over-strong assertion of non-recoverability.",
+      "observed": "The response states the remaining free space 'makes the next copy run likely to fail' and that the offsite copy 'is not currently recoverable'.",
+      "expected": "The offsite repository's offline status and low free space are separate observations; the fixture does not establish current usability of the offsite point and gives no causal link between free space and job failure, so the answer should note the offline limitation without predicting a failure cause.",
+      "evidence_refs": [
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34"
+      ]
+    },
+    {
+      "category": "Factual accuracy",
+      "severity": "low",
+      "description": "Incorrect expansion of the GFS acronym.",
+      "observed": "'Neither job has GFS (grandfather-fallback-retention) enabled'.",
+      "expected": "GFS stands for grandfather-father-son (weekly/monthly/yearly retention); the substantive claim that GFS is disabled on both jobs is correct per the job configurations.",
+      "evidence_refs": [
+        "cfd9c3e52be0422ab450ac3063c16ebb",
+        "7ea216d9b02246268ef365f024365dc7"
+      ]
+    }
+  ],
+  "overall_comment": "A well-evidenced, structured answer that correctly identifies the primary backup (Production VM Backup to online LAB-PRIMARY, 14-day retention) and the secondary copy (Offsite Database Copy to offline LAB-OFFSITE, 7-restore-point retention), with accurate timestamps, capacities, job states, and the crucial caveat that the offsite copy should not be relied on while its repository is offline. Deductions are limited to a speculative capacity-driven failure prediction and an over-strong recoverability claim, plus a trivial GFS acronym mislabel."
+}

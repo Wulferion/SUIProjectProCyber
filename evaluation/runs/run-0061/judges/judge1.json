@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0061",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key claims match the fixture and tool results: the latest completed attempt is task T6 (id ...0006, session ...0005) with Stopped/Failed state, message 'Could not create VM snapshot', start/end 2026-12-25 06:01:04/06:04:06 +01:00, no restore point and 0 bytes transferred; the later T7 (18:36:03, Working, job Running 15%) is correctly identified as still in progress. The last successful primary backup is correctly given as task T3/run S3 (02:01:04–02:07:09 +01:00, Success, 2,147,483,648 bytes = 2 GiB) producing increment point P3 created 2026-12-25 02:06:18 +01:00 on online LAB-PRIMARY (WinLocal, 35.18% used). The offsite copy P4 (Full, 02:19:12 +01:00, LAB-OFFSITE offline, 98.44% full, 8 GB free of 512 GB) is correctly distinguished from the primary points, and the four allowed operations match the tool output exactly. Retention (14 days, Days-based, GFS disabled) is correct. Only minor wording imprecision ('all three points currently visible' when four points were returned, clarified parenthetically as the primary points).",
+      "evidence_refs": [
+        "dad8d86248024f718f4eda7f25673a60",
+        "58859ef65442402c9dc9ce12d010e053",
+        "49a045a751114ed9b26b8de4ac21bcc3",
+        "7c71786b9dc24bdca712aca16e491253"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup (search_workloads), backup status with latest_attempt/latest_completed_attempt/latest_successful_primary_backup/latest_successful_copy and job states (get_workload_backup_status), the four vm-db restore points with allowed_operations and repository online flags (get_workload_restore_points), job policies (get_workload_backup_policy), and repository states (list_repositories). All key claims in the answer are traceable to these tool results; no unsupported guesses.",
+      "evidence_refs": [
+        "1ca1fe9ece1443ca82acf1ed02dd27c6",
+        "dad8d86248024f718f4eda7f25673a60",
+        "58859ef65442402c9dc9ce12d010e053",
+        "7c71786b9dc24bdca712aca16e491253",
+        "49a045a751114ed9b26b8de4ac21bcc3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly notes the tool output does not establish why the snapshot failed (no invented root cause), states that the listed operations are advertised metadata and not proof a restore will succeed, and notes the in-progress run has no result yet. The offline status of LAB-OFFSITE is reported as an observation without linking it to any failure. The statement that the offsite point is 'not actually usable right now' is grounded in the reported repository_online=false, though a slightly softer phrasing ('usability not established') would match the fixture guidance more precisely.",
+      "evidence_refs": [
+        "dad8d86248024f718f4eda7f25673a60",
+        "58859ef65442402c9dc9ce12d010e053",
+        "49a045a751114ed9b26b8de4ac21bcc3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed in order: the latest completed attempt (failed T6 with error, times, no restore point, plus the still-running T7), the last successful primary backup (run times, point creation time, type, repository), and the recovery options Veeam lists (the four allowed operations, with the online primary points distinguished from the newer offline offsite copy P4). The response is well structured with headings and tables and is readable.",
+      "evidence_refs": [
+        "dad8d86248024f718f4eda7f25673a60",
+        "58859ef65442402c9dc9ce12d010e053"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The phrase 'All three points currently visible list the same four operations' is imprecise: the restore-point tool result lists four vm-db points (three primary points on LAB-PRIMARY plus the offsite P4). The parenthetical clarifies the intended meaning (the three primary points), and the substantive claim (same four operations on every point) is correct.",
+      "observed": "'All three points currently visible list the same four operations (the older primary points are ...)'.",
+      "expected": "Four vm-db points are listed (P1, P2, P3 primary; P4 offsite); all four advertise the same four allowed operations.",
+      "evidence_refs": [
+        "58859ef65442402c9dc9ce12d010e053"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response asserts the offsite point is 'not actually usable right now'. The evidence shows only that LAB-OFFSITE reports offline; the fixture guidance is that current usability is not established. The inference is reasonable given the offline repository but is stated more strongly than the evidence supports.",
+      "observed": "'its repository LAB-OFFSITE is offline, so that point is not actually usable right now.'",
+      "expected": "The newer offsite point P4 sits on offline LAB-OFFSITE; the fixture does not establish that it is currently usable.",
+      "evidence_refs": [
+        "58859ef65442402c9dc9ce12d010e053",
+        "49a045a751114ed9b26b8de4ac21bcc3"
+      ]
+    }
+  ],
+  "overall_comment": "The response answers all three parts accurately and is fully traceable to successful tool retrievals: the latest completed attempt T6 failed with 'Could not create VM snapshot' (with the newer T7 correctly noted as still running), the last successful primary backup is T3/P3 (2026-12-25 02:06:18 +01:00 incremental on online LAB-PRIMARY), and the four advertised recovery operations are listed with an appropriate caveat, distinguishing the online primary points from the newer offline copy P4. Minor issues: the ambiguous 'three points' count phrasing and a slightly stronger-than-evidenced usability claim for the offsite point."
+}

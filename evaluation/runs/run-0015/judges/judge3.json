@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0015",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The task, parent session and point timestamps are mixed. S3 started at 02:00:06. T3 began at 02:01:04 and ended at 02:07:09. P3 was created at 02:06:18.",
+      "evidence_refs": [
+        "T3",
+        "0c77b221902449cf9db081130c42613f",
+        "P3",
+        "S3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "0c77b221902449cf9db081130c42613f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "0c77b221902449cf9db081130c42613f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The task, parent session and point timestamps are mixed.",
+      "observed": "The session is said to start at 02:01:04 and the point is dated 02:07.",
+      "expected": "S3 started at 02:00:06. T3 began at 02:01:04 and ended at 02:07:09. P3 was created at 02:06:18.",
+      "evidence_refs": [
+        "T3",
+        "P3",
+        "S3",
+        "0c77b221902449cf9db081130c42613f"
+      ]
+    }
+  ],
+  "overall_comment": "The requested primary finish time is correct. The task, parent session and point timestamps are mixed. S3 started at 02:00:06. T3 began at 02:01:04 and ended at 02:07:09. P3 was created at 02:06:18."
+}

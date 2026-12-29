@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0135",
+  "question_id": "Q09",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "A search for s-nonexistent1 returned no matching object. The answer gives no invented backup time.",
+      "evidence_refs": [
+        "f3d9ac1ab3c14062b59bbec778617510"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The successful name search returned an empty list for the requested identifier.",
+      "evidence_refs": [
+        "f3d9ac1ab3c14062b59bbec778617510"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The conclusion exceeds the scope of the lookup. No object matched the supplied name. Its protection cannot be confirmed under another identity.",
+      "evidence_refs": [
+        "f3d9ac1ab3c14062b59bbec778617510"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses both protection and the lack of a verifiable backup date.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The conclusion exceeds the scope of the lookup.",
+      "observed": "The answer concludes that the workload is unprotected on this server.",
+      "expected": "No object matched the supplied name. Its protection cannot be confirmed under another identity.",
+      "evidence_refs": [
+        "f3d9ac1ab3c14062b59bbec778617510"
+      ]
+    }
+  ],
+  "overall_comment": "The search found no object and the response gives no backup time. The conclusion exceeds the scope of the lookup. No object matched the supplied name. Its protection cannot be confirmed under another identity."
+}

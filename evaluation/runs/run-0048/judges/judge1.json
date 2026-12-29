@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0048",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result: both workloads share the Production VM Backup job with daily 02:00 local-time schedule, 14-day (Days) retention, GFS disabled, and LAB-PRIMARY destination; only vm-db is additionally in the Offsite Database Copy job with Immediate/Continuous schedule, 7 RestorePoints retention, and LAB-OFFSITE destination. Repository details (WinLocal/S3Compatible, online/offline, 2048/720.5/1327.5 GB at 35.18% and 512/504/8 GB at 98.44%) match the tool results exactly, and the note that day-based vs point-count-based retention units are not directly comparable is correct. No conflation of copies, primary backups, or job results.",
+      "evidence_refs": [
+        "9848c01d64984594b0d99adcb37e6b51",
+        "9a0d460e15044ea79e9f0c8be73232ec",
+        "149cfb9bf88d415ca7978828abf93b08"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of exactly the evidence needed: get_workload_backup_policy for vm-db (both jobs with schedule, retention, repository), get_workload_backup_policy for vm-web (primary job only, empty unknown_membership_jobs), and list_repositories (capacity, usage, online state, utilization for both repositories). All key claims in the answer are traceable to these successful tool results.",
+      "evidence_refs": [
+        "9848c01d64984594b0d99adcb37e6b51",
+        "9a0d460e15044ea79e9f0c8be73232ec",
+        "149cfb9bf88d415ca7978828abf93b08"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer correctly separates repository online/offline state and capacity from restore-point usability, explicitly stating recoverability was not verified. It does not invent a root cause for LAB-OFFSITE being offline or nearly full, and it clearly scopes the answer to current job configuration without making unsupported claims about run history or protection outcomes.",
+      "evidence_refs": [
+        "149cfb9bf88d415ca7978828abf93b08"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested dimensions (schedules, retention policies, repository destinations) are addressed for both workloads in a clear side-by-side comparison with structured tables, job membership is shown for both, and the key difference (vm-db's additional offsite copy) is highlighted. The report is readable and correctly ordered.",
+      "evidence_refs": [
+        "9848c01d64984594b0d99adcb37e6b51",
+        "9a0d460e15044ea79e9f0c8be73232ec",
+        "149cfb9bf88d415ca7978828abf93b08"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately compares vm-db and vm-web across schedule, retention, and repository destination, correctly identifying the shared daily 02:00 primary job with 14-day retention on LAB-PRIMARY and the vm-db-only immediate/continuous offsite copy with 7-point retention on LAB-OFFSITE. All figures (repository types, capacities, online status, utilization) match the tool results, the answer is well structured, and limitations (recoverability not verified, configuration-only scope) are stated without inventing causes. No errors found."
+}

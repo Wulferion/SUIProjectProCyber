@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0083",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture. Ages are computed correctly from the reference time 2026-12-26T03:00:00+01:00: vm-db newest online point P3 (2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY online) yields 24h 53m 41.135s (~24h 54m per key); vm-web point P5 (2026-12-25T02:09:40.794018+01:00) yields 24h 50m 19.206s (~24h 50m per key). Ranking oldest-first is correct. The offline LAB-OFFSITE copy point P4 (02:19:12.164) is correctly excluded from ranking, vm-batch is correctly reported with no restore points and no recorded backup attempts while configured in Production VM Backup, and the in-progress vm-db attempt (T7, started 18:36:03.514+01:00) is correctly noted as not changing the result. Timestamps match the trace (milliseconds truncated/rounded correctly). No conflation of primary points, copies, job results, or task results.",
+      "evidence_refs": [
+        "4491a9ab4e844d23afa3d5f8737068cc",
+        "0e51358bac274d7e92a9b17a461b4e71",
+        "d72a6ff3637642ddbbf4afe352379629",
+        "46ac23be5e0e4c0ea2da21973209bbf7",
+        "753df2280ebb478a89281c131f1af588",
+        "0b9ed5eca7574b2dac48dc0ebd90119f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload discovery (search_workloads), repository states with online flags (list_repositories), restore points per workload including repository_online (get_workload_restore_points for vm-db, vm-web, vm-batch), and backup status (get_workload_backup_status for all three). Every key claim (point timestamps, repository states, absence of vm-batch points/attempts, job membership, in-progress attempt) is traceable to these successful results.",
+      "evidence_refs": [
+        "7392d4fe218b44828f15812a3f47b443",
+        "46ac23be5e0e4c0ea2da21973209bbf7",
+        "4491a9ab4e844d23afa3d5f8737068cc",
+        "0e51358bac274d7e92a9b17a461b4e71",
+        "d72a6ff3637642ddbbf4afe352379629",
+        "753df2280ebb478a89281c131f1af588",
+        "0b9ed5eca7574b2dac48dc0ebd90119f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response properly states that the assessment is a point-freshness comparison, not proof of recoverability (matching the expected 'not a recovery test'), explains that the offline repository's point was excluded rather than asserting its usability, notes the in-progress attempt has no recorded point and does not change the result, and does not invent a root cause or protection/failure reason for vm-batch's missing history. No unsupported guarantees or invented causes.",
+      "evidence_refs": [
+        "4491a9ab4e844d23afa3d5f8737068cc",
+        "46ac23be5e0e4c0ea2da21973209bbf7",
+        "0b9ed5eca7574b2dac48dc0ebd90119f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the RPO-missing VMs are identified, ranked oldest-first by newest online-repository point with ages, repository states from the snapshot are used and shown explicitly (LAB-PRIMARY online counted, LAB-OFFSITE offline excluded), and VMs with no such point (vm-batch) are listed in a separate table with the note that no age can be calculated. Output is structured with readable tables and follows the requested ordering.",
+      "evidence_refs": [
+        "4491a9ab4e844d23afa3d5f8737068cc",
+        "0e51358bac274d7e92a9b17a461b4e71",
+        "d72a6ff3637642ddbbf4afe352379629"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is accurate, well-evidenced, and complete. It correctly ranks vm-db (24h 53m 41s) before vm-web (24h 50m 19s) using newest points on online LAB-PRIMARY, excludes the offline LAB-OFFSITE copy point, lists vm-batch separately with no calculable age, and frames the result as a point-age comparison rather than a recovery guarantee."
+}

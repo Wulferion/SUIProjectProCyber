@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0096",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link. The two retention units do not establish relative depth. Seven points span a variable time depending on actual copy creation.",
+      "evidence_refs": [
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "8975f275b218428c806ea4543a0a667a",
+        "J2",
+        "P3",
+        "P4",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The source point for the copy is inferred from timing.",
+      "observed": "P4 is attributed to the Dec 25 primary run and older source points are ruled out.",
+      "expected": "J2 references J1 at job level. P4 has no recorded source-point link.",
+      "evidence_refs": [
+        "J2",
+        "P3",
+        "P4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The two retention units do not establish relative depth.",
+      "observed": "The offsite history is said to always be shallower.",
+      "expected": "Seven points span a variable time depending on actual copy creation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "0051e497f8bf4e43aea4a052c76b625e"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link."
+}

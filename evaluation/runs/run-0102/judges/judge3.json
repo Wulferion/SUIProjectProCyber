@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0102",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The listed primary and copy job names, destinations and retention units agree with J1 and J2.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3",
+        "J1",
+        "J2",
+        "P3",
+        "P4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Catalog contents and pruning are inferred from the policy. The trace shows a seven-point setting and offline target. It does not show the point inventory or pruning.",
+      "evidence_refs": [
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3",
+        "J2",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The distinction between configured retention and the recorded inventory is missing. Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Evidence for actual copies is incomplete.",
+      "observed": "The trace provides the policy and destination states, without point records.",
+      "expected": "Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P3",
+        "P4",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "Catalog contents and pruning are inferred from the policy.",
+      "observed": "The answer asserts that existing points remain in the catalog and older ones are automatically removed.",
+      "expected": "The trace shows a seven-point setting and offline target. It does not show the point inventory or pruning.",
+      "evidence_refs": [
+        "J2",
+        "R2",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The distinction between configured retention and the recorded inventory is missing.",
+      "observed": "The answer gives retention limits without establishing the three primary points and one copy.",
+      "expected": "Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R2",
+        "e0521169fb434a4e8382ab9691a0421b",
+        "8a7c865804ed4394a3828cc5646af6e3"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks."
+}

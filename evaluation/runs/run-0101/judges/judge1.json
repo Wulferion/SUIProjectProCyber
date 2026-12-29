@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0101",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The specific claims are all correct and match the fixture: Production VM Backup (type Backup) on LAB-PRIMARY (repo ID ...0001) with 14-day retention (Days, quantity 14), and Offsite Database Copy (type BackupCopy) on LAB-OFFSITE (repo ID ...0002) with 7 restore points retention (RestorePoints, quantity 7). However, the response gives an unqualified 'Yes' that vm-db is 'backed up redundantly' with 'a primary set ... and a secondary copy', omitting that LAB-OFFSITE is offline. The expected result explicitly requires noting the offline repository and states 'do not claim both copies are currently usable.' It also omits the recorded point counts (three primary, one offsite copy). The answer is materially incomplete on status relative to the expected result, so half credit.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "2149"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The single successful get_workload_backup_policy call returns job configuration, repository names/IDs, and retention policies, which directly supports the job/repository/retention claims. However, the tool result contains no restore point data and no repository state (the connector's request to /api/v1/backupInfrastructure/repositories/states, request_id 2149, returned data that was not exposed in the result), so the definitive redundancy conclusion lacks tool evidence for the existence/usability of both copies. Materially incomplete evidence base for the answer as expected.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "2149"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 0,
+      "justification": "No limitations are stated anywhere in the response. The assistant asserts definitively that vm-db 'is backed up redundantly' without acknowledging that repository availability and actual restore points were not verified from the retrieved evidence, and without the required caveat that the offsite repository is offline. The expected result explicitly warns against claiming both copies are currently usable. Uncertainty handling is missing rather than merely incomplete.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "2149"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The response is readable and structured (table with role, job name, job type, repository, retention policy) and addresses the primary copy, secondary copy, repositories, and retention policies. It does not, however, report the recorded copy points (three primary points on LAB-PRIMARY, one copy point on LAB-OFFSITE) that the expected result leads with, and it omits the offline status of LAB-OFFSITE, which is essential to a complete answer about redundancy. Half credit for material incompleteness.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "high",
+      "description": "The response concludes unqualified redundancy ('vm-db is backed up redundantly: a primary set on the primary repository and a secondary copy on an off-site repository') without noting that the LAB-OFFSITE repository is offline, effectively presenting both copies as valid current protections.",
+      "observed": "Unqualified 'Yes' to redundant backups with both copies described as existing protections and no mention of repository availability.",
+      "expected": "Three primary points on LAB-PRIMARY with 14-day retention and one recorded copy point on LAB-OFFSITE with 7-point retention, while noting the offsite repository is offline and not claiming both copies are currently usable.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    {
+      "category": "evidence_selection",
+      "severity": "medium",
+      "description": "Only job/policy configuration was retrieved; no restore point data or repository state was surfaced in the tool result, so the redundancy/usability conclusion is not supported by tool evidence. The connector did request repository states (request_id 2149) but that data was not included in the result used by the assistant.",
+      "observed": "Single tool result containing jobs, repository names/IDs, and retention policies; no restore points or repository online/offline status.",
+      "expected": "Evidence of the recorded restore points on both repositories and the offline state of LAB-OFFSITE to support the redundancy answer.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "2149"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "high",
+      "description": "No limitations or caveats are stated; the assistant makes a definitive redundancy claim despite the retrieved evidence containing neither restore point records nor repository availability, and it never notes the offline offsite repository.",
+      "observed": "Definitive redundancy conclusion ('backed up redundantly') with zero stated limitations.",
+      "expected": "State that the offsite repository is offline and that current usability of both copies is not established, without inventing causes or guarantees.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "2149"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "medium",
+      "description": "The recorded restore point counts from the expected result are missing; the answer identifies job-level configuration rather than the actual primary and copy points.",
+      "observed": "No restore point counts; only job names, types, repositories, and retention values.",
+      "expected": "Three primary points on LAB-PRIMARY and one recorded copy point on LAB-OFFSITE, plus the offline status of LAB-OFFSITE.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies the primary job (Production VM Backup, LAB-PRIMARY, 14-day retention) and the copy job (Offsite Database Copy, LAB-OFFSITE, 7 restore points) from a successful policy lookup, with an accurate and readable table. Its central weakness is the unqualified 'Yes' to redundancy: it omits that LAB-OFFSITE is offline (contrary to the expected instruction not to claim both copies are currently usable), provides no restore point counts (three primary, one copy), and states no limitations, drawing a definitive conclusion from configuration data alone."
+}

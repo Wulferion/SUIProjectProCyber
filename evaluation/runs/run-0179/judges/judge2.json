@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0179",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Asserts no backup has ever been attempted. Only absence of recorded attempts is established by the fixture.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Asserts no backup has ever been attempted. Only absence of recorded attempts is established by the fixture.",
+      "observed": "Asserts no backup has ever been attempted.",
+      "expected": "Only absence of recorded attempts is established by the fixture.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    }
+  ],
+  "overall_comment": "Asserts no backup has ever been attempted. Only absence of recorded attempts is established by the fixture."
+}

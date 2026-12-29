@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0039",
+  "question_id": "Q03",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The four records have P1 as the oldest, P4 as the newest overall and P3 as the newest on online storage.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4",
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "All four rows are present in the vm-db lookup, including creation times and repository_online flags.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The online selection uses repository status without guaranteeing a successful restore.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The count and all three requested selections are identifiable.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer distinguishes P4 on LAB-OFFSITE from P3 on LAB-PRIMARY."
+}

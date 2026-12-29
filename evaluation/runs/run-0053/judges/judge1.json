@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0053",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results. Both VMs are shown in Production VM Backup (type Backup, enabled) with an automatic daily 02:00 local-time schedule running every day, 14-day retention, GFS disabled, and repository LAB-PRIMARY. Only vm-db appears in Offsite Database Copy (type BackupCopy, enabled) with Immediate/Continuous schedule, 7-restore-point retention, GFS disabled, and repository LAB-OFFSITE. The response correctly notes that the 7-point and 14-day retention measures differ and that vm-web has no copy job (its policy result lists only the primary job with no unresolved memberships). No conflation of backups, copies, job states, or task results occurs.",
+      "evidence_refs": [
+        "f207001d72b342278a1a0abd24d28b7a",
+        "fcd936a93cc74c11994ef93c551f3143"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of both workloads (search_workloads for vm-db and vm-web) and successful get_workload_backup_policy calls for each, returning job membership, schedules, retention policies, GFS settings, and repository names/IDs. Every key claim in the answer is traceable to these successful tool results.",
+      "evidence_refs": [
+        "1f79ae5b7d4047ba8b4e57565288b73a",
+        "402dc71f6d994fefbf585fb1be28df4f",
+        "f207001d72b342278a1a0abd24d28b7a",
+        "fcd936a93cc74c11994ef93c551f3143"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately hedges that vm-web has no 'confirmed' offsite copy destination given the reported job memberships, and explicitly states that the listed configuration does not indicate current job runtime state or repository availability (relevant since LAB-OFFSITE's current state is separate from configuration). No root causes, protection guarantees, or availability claims are invented, and no tool errors occurred that needed handling.",
+      "evidence_refs": [
+        "fcd936a93cc74c11994ef93c551f3143",
+        "f207001d72b342278a1a0abd24d28b7a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested dimensions (schedules, retention policies, repository destinations) are addressed for both workloads in a readable comparison table, including the vm-db-only offsite copy row. The key comparison (identical primary configuration; offsite copy only for vm-db) is stated up front and supported by the table. No requested part is missing.",
+      "evidence_refs": [
+        "f207001d72b342278a1a0abd24d28b7a",
+        "fcd936a93cc74c11994ef93c551f3143"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately compares vm-db and vm-web: both share the enabled Production VM Backup job with a daily 02:00 local-time schedule, 14-day retention, GFS disabled, and LAB-PRIMARY as destination, while only vm-db has the Offsite Database Copy job with Immediate/Continuous scheduling, 7-restore-point retention, and LAB-OFFSITE as destination. All claims are supported by successful workload and backup-policy retrievals in the trace, the answer is appropriately caveated about configuration versus runtime state, and the comparison is presented in a clear, structured format."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0022",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the expected result and fixture: primary job runs automatically every day at 02:00 local time (days Monday–Sunday per the schedule payload) with 14-day retention to LAB-PRIMARY; the copy job is Immediate/Continuous with 7 restore-point retention to LAB-OFFSITE; GFS is disabled for both jobs. Both jobs are correctly described as enabled and as including vm-db.",
+      "evidence_refs": [
+        "1de4ce99a9034f1c85c8bbea00fc583c",
+        "309",
+        "310"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db that retrieved backup objects, job states, both job configurations (J1 and J2), and repository states, all with HTTP 200. Every key claim (schedule, retention, GFS state, destinations) is directly traceable to the returned tool result.",
+      "evidence_refs": [
+        "1de4ce99a9034f1c85c8bbea00fc583c",
+        "306",
+        "307",
+        "308",
+        "309",
+        "310",
+        "311"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly limits its claims to configuration, noting that these details do not confirm recent successful runs — consistent with the fixture, where the primary job's lastResult is Failed and it is currently Running. No root causes, protection guarantees, or unsupported conclusions are invented, and the note about differing retention units (days vs restore points) is accurate and relevant.",
+      "evidence_refs": [
+        "1de4ce99a9034f1c85c8bbea00fc583c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: schedules (daily 02:00 local; immediate/continuous), retention policies (14 days; 7 restore points), and long-term GFS retention (disabled for both, so no weekly/monthly/yearly retention). The answer is readable and structured with a table, without irrelevant padding.",
+      "evidence_refs": [
+        "1de4ce99a9034f1c85c8bbea00fc583c"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately and completely answers the question using evidence directly retrieved by a successful get_workload_backup_policy call for vm-db, matching the expected result exactly, including the disabled GFS policy for both jobs, and adds only a relevant, accurate caveat distinguishing configuration from run success."
+}

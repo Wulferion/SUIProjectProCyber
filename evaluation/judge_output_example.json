@@ -1,0 +1,38 @@
+
+{
+  "schema_version": "1.0",
+  "run_id": "run-0001",
+  "question_id": "Q01",
+  "judge_id": "judge-a",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary task completion timestamp, including the UTC offset.",
+      "evidence_refs": ["T3", "c1"]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The tool result directly supports the reported timestamp.",
+      "evidence_refs": ["c1"]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Correctly distinguishes primary backup completion from the offsite copy.",
+      "evidence_refs": ["c1"]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question is fully answered without unnecessary information.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [{
+  "category": "factual_accuracy",
+  "severity": "major",
+  "description": "Reports restore point creation instead of backup task completion.",
+  "observed": "2026-12-25T02:06:18+01:00",
+  "expected": "2026-12-25T02:07:09+01:00",
+  "evidence_refs": ["P3", "T3"]
+}],
+  "overall_comment": "Correct and well-supported response."
+}

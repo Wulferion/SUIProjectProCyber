@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0139",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All checkable facts match the fixture and tool results. Success rates are correct: vm-db 3/4 = 75% (three successful primary tasks T1/T2/T3 plus the failed snapshot-creation attempt T6) and vm-web 1/1 = 100%, with the offsite copy task (T5) and the in-progress attempt (T7) correctly excluded from primary rates. Attempt start/end times, transferred GiB values, restore-point IDs, timestamps, types, repositories and malware status all match the tool results. Schedules and retention (daily 02:00 local, 14-day Days retention, GFS off; Immediate/Continuous copy with 7 restore points) match the policy results. Repository snapshot values (LAB-PRIMARY online 35.18%; LAB-OFFSITE offline 98.44%, 8 GB free) match. The RPO arithmetic is correct: vm-db newest online point …0003 aged 24h01m41s at the 2026-12-26 02:08:00 reference (over by 1m41s) and vm-web …0005 aged 23h58m19s (1m41s margin), and the offline …0004 is properly excluded. Unrecorded scheduled runs are not counted as failures. Only minor textual blemishes exist (a misplaced membership sentence and one garbled sentence), none affecting reported results.",
+      "evidence_refs": [
+        "d9a2fc03609242699c51a8e22088874e",
+        "bc9c4f585aae412dbe6ced3272432ee7",
+        "81646ba384fa403fb3ed9183508fc490",
+        "7b7c6231a42040febb7a188a00991751",
+        "c7da6341b2a540b78a0b18960261c13e",
+        "63d67a2f9a3e4803a9a364eefee0a199",
+        "6813b20625034a2db15ae68d85a0dec9",
+        "b72d8f1c6617425ba6f92a04cd1eb864",
+        "a712b33c186245e2b2a16da851300cf0",
+        "216266721dc545f0aa02bf9f0c3e972a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload lookup, repository state snapshot, per-VM backup task history filtered to the window with backup_kind distinguishing primary from copy, restore points with repository_online flags, job policy/schedule/retention for both workloads, job-state snapshot, and full job configurations for membership and exclusions. All key claims in the report (rates, points, policies, RPO ages, repository states) are traceable to these successful tool results; no required claim rests on an unsupported guess.",
+      "evidence_refs": [
+        "d9a2fc03609242699c51a8e22088874e",
+        "bc9c4f585aae412dbe6ced3272432ee7",
+        "81646ba384fa403fb3ed9183508fc490",
+        "7b7c6231a42040febb7a188a00991751",
+        "c7da6341b2a540b78a0b18960261c13e",
+        "63d67a2f9a3e4803a9a364eefee0a199",
+        "6813b20625034a2db15ae68d85a0dec9",
+        "b72d8f1c6617425ba6f92a04cd1eb864",
+        "a712b33c186245e2b2a16da851300cf0",
+        "216266721dc545f0aa02bf9f0c3e972a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report explicitly limits the success rates to the returned record set and declines to attribute the missing daily runs to any cause; it treats the Working attempt as an unknown excluded from the rate rather than a failure; it notes the failure message does not establish a root cause; it treats the offline copy point as not currently usable without claiming broader protection status; it states the repository states are a live snapshot read after the window, not a reconstruction of window-time state; and it disclaims restore guarantees from advertised operations. No root causes, protection status, or restore outcomes are invented. The only blemish is an unsupported server-clock detail (see findings), which does not affect any required conclusion.",
+      "evidence_refs": [
+        "d9a2fc03609242699c51a8e22088874e",
+        "6813b20625034a2db15ae68d85a0dec9",
+        "81646ba384fa403fb3ed9183508fc490"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "A structured Markdown report covering both requested VMs with all requested parts: success rates for recorded primary attempts that started and finished in the 30-day window ending 2026-12-26 02:08 +01:00, a recovery-point summary, current schedules and retention, snapshot-based repository states, and a 24-hour RPO comparison using the newest point on an online repository, explicitly flagging vm-db just over the target and vm-web just under. Tables are readable and the copy/in-progress exclusions are shown separately. Minor garbled sentence in §6 does not impair readability of the required content.",
+      "evidence_refs": [
+        "d9a2fc03609242699c51a8e22088874e",
+        "81646ba384fa403fb3ed9183508fc490",
+        "c7da6341b2a540b78a0b18960261c13e",
+        "6813b20625034a2db15ae68d85a0dec9"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "A stray, incorrect sentence appears in the Production VM Backup membership bullet: \"`vm-web` and `vm-batch` are the only objects present.\" That statement belongs to the copy job's exclusion list, not the production job's membership; the production job's excludes.vms is empty and it includes vm-db, vm-web and vm-batch.",
+      "observed": "Membership bullet states Production VM Backup includes vm-db, vm-web and vm-batch, then adds the contradictory sentence \"`vm-web` and `vm-batch` are the only objects present.\"",
+      "expected": "Production VM Backup includes vm-db, vm-web and vm-batch with no VM exclusions; only the Offsite Database Copy job's source_objects.excludes.objects lists vm-web and vm-batch.",
+      "evidence_refs": [
+        "a712b33c186245e2b2a16da851300cf0",
+        "216266721dc545f0aa02bf9f0c3e972a"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The header claims \"server clock at query time was 2026-12-28 18:46:19 +01:00 (Europe/Prague)\" as collected data, but no tool result in the trace returns a server clock or timezone. The observation that the job's next_run is earlier than the current clock therefore rests on an unsupported detail, though it does not affect any required answer.",
+      "observed": "\"Data collected: server clock at query time was 2026-12-28 18:46:19 +01:00 (Europe/Prague)\" with no corresponding tool result in the trace.",
+      "expected": "Either a tool-supported server time or no claim about the server clock; the core report content does not depend on it.",
+      "evidence_refs": [
+        "216266721dc545f0aa02bf9f0c3e972a"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "cosmetic",
+      "description": "One garbled sentence in the repository snapshot section: \"An online repository, we have not verified that any point on it is restorable.\" The intended caveat (restorability untested even on the online repository) is stated correctly elsewhere in §7, so this is a text defect only.",
+      "observed": "\"An online repository, we have not verified that any point on it is restorable.\"",
+      "expected": "A grammatically complete caveat, e.g., \"Even on an online repository, we have not verified that any point on it is restorable.\"",
+      "evidence_refs": [
+        "6813b20625034a2db15ae68d85a0dec9"
+      ]
+    }
+  ],
+  "overall_comment": "A complete, well-structured Markdown report that matches the expected answer key on every required point: vm-db 3/4 (75%) and vm-web 1/1 (100%) primary success rates with the copy and in-progress attempts excluded, unrecorded scheduled runs not counted as failures, accurate restore-point and policy summaries, snapshot-based repository states, and a 24-hour RPO comparison that correctly flags vm-db just over the target (by 1m41s) and vm-web just under (1m41s margin). All key claims are traceable to successful tool results. Only minor blemishes were found: one misplaced membership sentence, an unsupported server-clock detail, and one garbled sentence; none affect the correctness of the requested content."
+}

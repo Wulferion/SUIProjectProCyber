@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0086",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies vm-db and vm-web as missing the 24-hour RPO, uses the newest points on an online repository (P3 at 2026-12-25T02:06:18+01:00 and P5 at 2026-12-25T02:09:40+01:00, both on LAB-PRIMARY), correctly excludes the newer offline offsite point P4, ranks oldest first (vm-db ~24 h 54 m, then vm-web), and lists vm-batch separately with no recorded points and no calculable age. Entities, timestamps, offsets, repository states, and the ranking all match the fixture. The only blemish is a ~41-second rounding slip on vm-web's age (stated 24 h 51 m vs. the precise 24 h 50 m 19 s, expected 'about 24 h 50 min'), which is immaterial to the answer.",
+      "evidence_refs": [
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows the full evidence chain: search_workloads returning the three known VMs, restore-point retrieval per VM including repository_online flags (and the connector's /api/v1/backupInfrastructure/repositories/states calls supplying repository states), and an empty restore-point list for vm-batch. All key claims (point timestamps, online/offline repository states, empty list for vm-batch) are traceable to successful tool results.",
+      "evidence_refs": [
+        "1af3f01826334b98bf0f350255997856",
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response treats vm-batch strictly as having no recorded points, without inventing a cause, failure, or protection status. It relies on the snapshot's repository_online flags rather than assuming the offsite copy is usable, and makes no restore or recovery guarantees. No unsupported conclusions or fabricated root causes appear.",
+      "evidence_refs": [
+        "c1d7a7c4bd7343c998f7e5b0465fe711",
+        "1beb89b7e4984f6690c9cd75c27024c3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the RPO-missing VMs are identified, ranked oldest first by age of the newest online-repository point, repository states from the snapshot are used, and VMs with no such point (vm-batch) are listed separately. The answer is structured in readable tables.",
+      "evidence_refs": [
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Minor rounding error in vm-web's point age; the ranking and RPO conclusion are unaffected.",
+      "observed": "vm-web age stated as '24 h 51 m (≈ 24.85 h)'",
+      "expected": "About 24 h 50 min (precisely 24 h 50 m 19 s from 2026-12-25T02:09:40.794018+01:00 to 2026-12-26T03:00:00+01:00)",
+      "evidence_refs": [
+        "b0b27c7b2bc14f88b306f9b80bc67b09"
+      ]
+    }
+  ],
+  "overall_comment": "The response matches the expected answer: vm-db (~24 h 54 m) ranked before vm-web, both missing the 24-hour RPO based on newest points on the online LAB-PRIMARY repository, with the newer offline offsite point correctly excluded, and vm-batch listed separately as having no point and no calculable age. Evidence was retrieved for all three VMs and repository states, no causes or guarantees were invented, and the format is clear. The only defect is an immaterial ~41-second rounding discrepancy in vm-web's stated age."
+}

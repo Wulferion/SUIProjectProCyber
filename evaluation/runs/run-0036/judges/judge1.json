@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0036",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: four restore points for vm-db (3 primary on LAB-PRIMARY, 1 copy on LAB-OFFSITE); oldest 2026-12-22 02:08:24 +01:00 (Full, Production VM Backup); newest overall 2026-12-25 02:19:12 +01:00 (Full, Offsite Database Copy, LAB-OFFSITE, offline); newest on an online repository 2026-12-25 02:06:18 +01:00 (Increment, LAB-PRIMARY). Point types, job names/types, repository names, online flags, offsets, and repository capacity/utilization figures (98.44% for LAB-OFFSITE with 8 GB free of 512 GB; 35.18% for LAB-PRIMARY with 1327.5 GB free of 2048 GB) all match the tool results. The 'about 13 minutes' comparison is correct (12m54s). No conflation of primary backups, copies, or job/task results.",
+      "evidence_refs": [
+        "0f5456c159a7472596311c8e8ad20ec8",
+        "0cf870e6c0694eb899652d26a48f61e9"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the vm-db restore points (get_workload_restore_points resolving backup object 10000000-...-0001, paginated backupObjects and restorePoints requests, plus backup and job lookups) and of repository states (list_repositories). All key claims (counts, timestamps, types, repository names, online status, utilization) are traceable to these successful tool results.",
+      "evidence_refs": [
+        "0f5456c159a7472596311c8e8ad20ec8",
+        "0cf870e6c0694eb899652d26a48f61e9"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly notes that advertised operations and repository status do not prove a restore will succeed, matching the fixture's note that online status is not proof of recoverability. It does not invent root causes, protection status, or restore guarantees. The additional remark about empty results on other servers is harmless and not misleading.",
+      "evidence_refs": [
+        "0f5456c159a7472596311c8e8ad20ec8",
+        "0cf870e6c0694eb899652d26a48f61e9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: total count (4), oldest point (Dec 22 02:08:24 +01:00), newest overall (Dec 25 02:19:12 +01:00, offline), and newest on an online repository (Dec 25 02:06:18 +01:00, LAB-PRIMARY). The answer is readable and structured with a point table and explicit answers.",
+      "evidence_refs": [
+        "0f5456c159a7472596311c8e8ad20ec8"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is factually accurate, fully supported by the successful tool results in the trace, appropriately caveated about recoverability, and addresses all parts of the question in a clear structure. No material errors found."
+}

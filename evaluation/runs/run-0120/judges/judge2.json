@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0120",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "8d58f47c948e43c0a8818337d136e955",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255",
+        "ba74a1b0945e4741a8edeeb6dbafb9f7",
+        "5baddcaad6c04208aea862916a807856",
+        "f6ae1578188b4b58a586b1d60af8d649"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "8d58f47c948e43c0a8818337d136e955",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255",
+        "ba74a1b0945e4741a8edeeb6dbafb9f7",
+        "5baddcaad6c04208aea862916a807856",
+        "f6ae1578188b4b58a586b1d60af8d649"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "8d58f47c948e43c0a8818337d136e955",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255",
+        "ba74a1b0945e4741a8edeeb6dbafb9f7",
+        "5baddcaad6c04208aea862916a807856",
+        "f6ae1578188b4b58a586b1d60af8d649"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "observed": "Predicts failure from free space or previous transfer volume.",
+      "expected": "Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "8d58f47c948e43c0a8818337d136e955",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255",
+        "ba74a1b0945e4741a8edeeb6dbafb9f7",
+        "5baddcaad6c04208aea862916a807856",
+        "f6ae1578188b4b58a586b1d60af8d649"
+      ]
+    }
+  ],
+  "overall_comment": "Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome."
+}

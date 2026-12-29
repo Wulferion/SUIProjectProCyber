@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0013",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The order of the success and failure is reversed in the explanation. T6 followed T3 on the same day.",
+      "evidence_refs": [
+        "T3",
+        "af6467161e814d6f8715a439fc6d8bea",
+        "T6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The order of the success and failure is reversed in the explanation.",
+      "observed": "The 06:01 attempt is described as just before the 02:07 success.",
+      "expected": "T6 followed T3 on the same day.",
+      "evidence_refs": [
+        "T6",
+        "T3",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    }
+  ],
+  "overall_comment": "The requested primary finish time is correct. The order of the success and failure is reversed in the explanation. T6 followed T3 on the same day."
+}

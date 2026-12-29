@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0091",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture: vm-db is protected by both the primary job (Production VM Backup, 14-day retention, LAB-PRIMARY, online, 720.5/2048 GB = 35.18%) and the copy job (Offsite Database Copy, 7-restore-point retention, LAB-OFFSITE, offline, 504/512 GB = 98.44%, 8 GB free). The restore-point split (3 primary points on LAB-PRIMARY with correct timestamps/types, 1 full copy point on LAB-OFFSITE), job states (primary Running/15%/last_result Failed; copy Stopped/Success), the failed 'Could not create VM snapshot' attempt, the in-progress 18:36 attempt, transferred sizes (2 GiB primary increment, 20 GiB copy), copy-job source/exclusions (vm-web and vm-batch excluded), and disabled GFS are all accurate and correctly attributed without conflating job results, task results, primaries, and copies. One peripheral timing claim ('7 minutes after the primary point') is not supported by the recorded timestamps, but it does not affect any requested element of the answer.",
+      "evidence_refs": [
+        "26bb0dc794df4ad095dbcc602648281f",
+        "d1d40191ad0142998551eccef7c01b15",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "732993f615044bd6b6e42dd0a5f09de2",
+        "3f75439635124f93817cc5a1e55c5f00",
+        "8813ec92cc2a4c539a7f77a2cb903c0e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a complete, successful evidence chain: workload lookup (vm-db object), workload backup policy (both jobs with retention policies and repository IDs), repository states (online/offline, capacity), restore points (all four vm-db points with repository and online flags), backup history (per-VM task attempts including the successful copy task and failed/working primary attempts), and job configurations/states for both jobs. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "081eff50a122468d8afab0e1457e4866",
+        "26bb0dc794df4ad095dbcc602648281f",
+        "d1d40191ad0142998551eccef7c01b15",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "732993f615044bd6b6e42dd0a5f09de2",
+        "3f75439635124f93817cc5a1e55c5f00",
+        "8813ec92cc2a4c539a7f77a2cb903c0e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response handles the key limitations well: it flags LAB-OFFSITE as offline and explicitly states an offline restore point and an advertised restore operation do not prove restorability, avoiding any claim that both copies are currently usable; it declines to explain the copy-count-vs-retention gap ('I can't tell... whether older copies were pruned, never made, or the window is just short'); and it quotes the failure message without inventing a root cause. However, it asserts as fact that 'The most recent successful copy therefore rests on that 02:06 point,' while the retrieved data links the copy job only to its source job and does not identify which primary restore point the copy was made from — an unsupported conclusion stated without qualification.",
+      "evidence_refs": [
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "732993f615044bd6b6e42dd0a5f09de2",
+        "3f75439635124f93817cc5a1e55c5f00",
+        "d1d40191ad0142998551eccef7c01b15"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: a direct yes/no on redundancy, identification of the primary and secondary (copy) jobs, their repositories (with type and online status), and their retention policies (14 days vs 7 restore points), plus the recorded point counts. The answer is well structured with a short answer, comparison tables for jobs and restore points, attempt history, and caveats, and it correctly warns about the offline offsite repository as required.",
+      "evidence_refs": [
+        "26bb0dc794df4ad095dbcc602648281f",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "d1d40191ad0142998551eccef7c01b15"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "medium",
+      "description": "The response states as fact that the most recent successful copy depends on the 02:06 primary point, but the retrieved evidence only links the copy job to its source job; it does not identify the source restore point of the offsite copy point, so this dependency is an unsupported conclusion.",
+      "observed": "Newest primary point is from 2026-12-25 02:06 +01:00; ... The most recent successful copy therefore rests on that 02:06 point.",
+      "expected": "Note that the copy job sources the Production VM Backup job, and that the data does not establish which primary restore point the offsite copy point was made from, rather than asserting a specific dependency.",
+      "evidence_refs": [
+        "3f75439635124f93817cc5a1e55c5f00",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "732993f615044bd6b6e42dd0a5f09de2"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The claimed offset '7 minutes after the primary point' does not match any recorded timestamp interval, though the exact times in the response's own table are correct.",
+      "observed": "produced the 02:19 full copy point (20 GiB transferred), 7 minutes after the primary point",
+      "expected": "The copy point was created at 2026-12-25T02:19:12+01:00, roughly 13 minutes after the primary point (02:06:18); the copy task started at 02:12:26 (about 6 minutes after the primary point) and ran 7m51s. No interval matches '7 minutes after the primary point.'",
+      "evidence_refs": [
+        "732993f615044bd6b6e42dd0a5f09de2",
+        "eea94dc43a2b4422967ff4a48b9c1d65"
+      ]
+    }
+  ],
+  "overall_comment": "The response answers the question correctly and with strong evidentiary support: vm-db has configured redundancy via a primary job (14-day retention on online LAB-PRIMARY, 3 recorded points) and a copy job (7-restore-point retention on offline LAB-OFFSITE, 1 recorded point), and it appropriately warns that the offline repository's point is not proven restorable, avoiding any claim that both copies are currently usable. The main weaknesses are one unsupported conclusion that the copy rests on the 02:06 primary point (the data does not identify the copy's source point) and a minor, peripheral timing error ('7 minutes after the primary point')."
+}

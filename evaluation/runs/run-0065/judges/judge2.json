@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0065",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct failed T6 with the reported snapshot message, latest primary success T3, and advertised recovery operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability.",
+      "observed": "Describes the online points as usable recovery options.",
+      "expected": "Online status and advertised methods are not confirmation of usability.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    }
+  ],
+  "overall_comment": "Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability."
+}

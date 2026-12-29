@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0064",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture: the latest completed attempt (T6/S5) is Stopped/Failed with 'Could not create VM snapshot', ~3 minutes duration, no restore point; the later T7 in S6 is Working with no result; the last successful primary backup is T3/S3 (2026-12-25 02:01:04→02:07:09 +01:00) producing P3 created 02:06:18.865441, an Increment on online LAB-PRIMARY; the 02:12–02:20 Success is correctly labeled a copy (S4/T5 → P4), not a primary backup. The four allowedOperations, repository capacities/utilization, job states, and transferred-byte/GiB conversions all match. Only peripheral quibbles: the stated reference time is attributed to the tools but does not appear in the trace, and 'more than three days' slightly overstates a ~2d23h gap; neither affects the requested answers.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "S5",
+        "S6",
+        "T3",
+        "P3",
+        "P4",
+        "T5",
+        "S4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all needed evidence: workload lookup, full vm-db task-session history with parent sessions, restore points with allowedOperations and repository online flags, backup status (latest attempt, latest completed attempt, latest successful primary, job states), and repository states. Every key claim (failure message, timestamps, point types, operations, online/offline status) is traceable to these tool results.",
+      "evidence_refs": [
+        "915d2d209b5e4d5e9afc529955556435",
+        "b8f3ff187aa34efabd9732856452f280",
+        "b0deaf6b4be344c28763f5f22681c75c",
+        "646c53f003d24cb380f69353c9ce862d",
+        "35b71afbbf5943ddba2c8a6e835c91a2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly declines to infer a root cause for the snapshot failure, notes that advertised operations plus an online repository do not prove a restore will succeed, distinguishes job-level state from the per-VM record, flags the offline copy repository without asserting why it is offline or that P4 is unusable, and treats the stale Working state and past next_run as observations 'worth a look' rather than diagnoses. No invented causes, protection claims, or restore guarantees.",
+      "evidence_refs": [
+        "T6",
+        "S6",
+        "P4",
+        "R2",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three question parts are answered: the latest completed attempt (failed, message, duration, no point, later in-progress attempt noted), the last successful primary backup (task window, run, point creation time, type, repository), and the listed recovery operations per point. The answer clearly separates primary from copy and online primary points from the newer offline copy, uses readable tables, and orders the timeline newest-first.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Unsupported attribution of a reference timestamp and a slightly overstated elapsed interval in a peripheral observation.",
+      "observed": "The response cites a reference time of 2026-12-28 17:41:40 +01:00 as 'the current timestamp returned by the tools' and describes the Working attempt as 'more than three days before the reference time'.",
+      "expected": "No current-time value appears anywhere in the supplied tool trace, so the attribution is unsupported; and the gap from the T7 start (2026-12-25 18:36:03 +01:00) to the stated reference time is 2 days 23 hours 5 minutes, slightly less than three days. Neither issue affects the answers to the three asked questions.",
+      "evidence_refs": [
+        "T7",
+        "646c53f003d24cb380f69353c9ce862d"
+      ]
+    }
+  ],
+  "overall_comment": "Accurate, well-evidenced answer that correctly identifies the failed latest completed attempt with its exact error, the still-running newer attempt, the last successful primary backup (T3/P3, point created 2026-12-25 02:06:18 +01:00 on online LAB-PRIMARY), and the four advertised recovery operations, while cleanly separating the newer offline copy point and declining to infer causes or guarantee restores. The only flaw is a peripheral, unsourced reference-time attribution and a marginally overstated elapsed interval, neither of which affects the requested answers."
+}

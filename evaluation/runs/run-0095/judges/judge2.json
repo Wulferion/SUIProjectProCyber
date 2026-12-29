@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0095",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "f29d793cb160424ea32245a82db70085",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "f29d793cb160424ea32245a82db70085",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Notes the offline secondary repository rather than promising two usable recovery paths.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "f29d793cb160424ea32245a82db70085",
+        "167ccb5ee687484eb04841c5e358746e",
+        "27f5f272c68840ebbdd32796598903ae",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

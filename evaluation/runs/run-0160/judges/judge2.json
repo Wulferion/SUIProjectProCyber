@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0160",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies only vm-db as over 24 hours (~1m 41s over), vm-web under (~1m 41s), and vm-batch without points.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "ad3e20bdde804f3b886dc4c60afcdee3",
+        "3bd9d3b9bc8246b9bdf0fe4993769ad3",
+        "d0d54b63044d499fa08c6ab33d5a2665",
+        "7fc1fb1e8f584de2ab881105f173e193",
+        "09ad2e6d2ba44ac6a044d68fa6af3f64"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "ad3e20bdde804f3b886dc4c60afcdee3",
+        "3bd9d3b9bc8246b9bdf0fe4993769ad3",
+        "d0d54b63044d499fa08c6ab33d5a2665",
+        "7fc1fb1e8f584de2ab881105f173e193",
+        "09ad2e6d2ba44ac6a044d68fa6af3f64"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Excludes the newer offline copy and avoids equating a point age with verified recoverability.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "ad3e20bdde804f3b886dc4c60afcdee3",
+        "3bd9d3b9bc8246b9bdf0fe4993769ad3",
+        "d0d54b63044d499fa08c6ab33d5a2665",
+        "7fc1fb1e8f584de2ab881105f173e193",
+        "09ad2e6d2ba44ac6a044d68fa6af3f64"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

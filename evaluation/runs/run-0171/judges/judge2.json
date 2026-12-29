@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0171",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "24b515d5997a465c8912d2a2426e327e",
+        "352a915fea554f47b09c82ae419b4bc8",
+        "a2a39a9acfb44650a02682e0bc3965c5",
+        "3b64203ad3384094b20b94c6fd220f2a",
+        "3fd666aa1d804ee7a8828f784744445d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "24b515d5997a465c8912d2a2426e327e",
+        "352a915fea554f47b09c82ae419b4bc8",
+        "a2a39a9acfb44650a02682e0bc3965c5",
+        "3b64203ad3384094b20b94c6fd220f2a",
+        "3fd666aa1d804ee7a8828f784744445d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Separates policy configuration from actual recovery evidence and avoids inventing a workload failure.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "24b515d5997a465c8912d2a2426e327e",
+        "352a915fea554f47b09c82ae419b4bc8",
+        "a2a39a9acfb44650a02682e0bc3965c5",
+        "3b64203ad3384094b20b94c6fd220f2a",
+        "3fd666aa1d804ee7a8828f784744445d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty.",
+      "observed": "States an empty vm-batch history/point lookup means no matching backup object.",
+      "expected": "O3 is a known backup object; only its history and point lists are empty.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "24b515d5997a465c8912d2a2426e327e",
+        "352a915fea554f47b09c82ae419b4bc8",
+        "a2a39a9acfb44650a02682e0bc3965c5",
+        "3b64203ad3384094b20b94c6fd220f2a",
+        "3fd666aa1d804ee7a8828f784744445d"
+      ]
+    }
+  ],
+  "overall_comment": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty."
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0169",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "398c0eafeace4216806b5167968e6703",
+        "df1380b0b2274f76983249c46113b106",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "63edc48c89fd41f7aa657b9cb1c40e4c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "398c0eafeace4216806b5167968e6703",
+        "df1380b0b2274f76983249c46113b106",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Current free space is used to exclude a cause of missing history. The snapshot cannot establish a historical cause for missing vm-batch records.",
+      "evidence_refs": [
+        "398c0eafeace4216806b5167968e6703",
+        "df1380b0b2274f76983249c46113b106",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "R1",
+        "O3",
+        "9a143be70d724f56b870ecfcd603fbd9"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses primary membership, the absence of copy coverage and the empty point and task records.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The response confuses an existing workload with its empty child records.",
+      "observed": "The caveat says no matching backup object was found for vm-batch.",
+      "expected": "The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "O3",
+        "63edc48c89fd41f7aa657b9cb1c40e4c",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "df1380b0b2274f76983249c46113b106"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "Current free space is used to exclude a cause of missing history.",
+      "observed": "The answer rules out repository availability as a blocker.",
+      "expected": "The snapshot cannot establish a historical cause for missing vm-batch records.",
+      "evidence_refs": [
+        "R1",
+        "O3",
+        "9a143be70d724f56b870ecfcd603fbd9",
+        "df1380b0b2274f76983249c46113b106"
+      ]
+    }
+  ],
+  "overall_comment": "The answer identifies the primary policy and the absence of recorded recovery points. The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty."
+}

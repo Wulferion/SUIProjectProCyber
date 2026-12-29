@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0071",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Calls T5, the successful offsite copy, the latest completed attempt. T6 failed later at 06:04:06 with Could not create VM snapshot.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Implying bringing the offline repo online would enable recovery is stronger than evidence. Recovery success has not been verified.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Omits the latest completed failure and ongoing T7. Report T6 as latest completed and distinguish T7 from completed attempts.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Calls T5, the successful offsite copy, the latest completed attempt. T6 failed later at 06:04:06 with Could not create VM snapshot.",
+      "observed": "Calls T5, the successful offsite copy, the latest completed attempt.",
+      "expected": "T6 failed later at 06:04:06 with Could not create VM snapshot.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Omits the latest completed failure and ongoing T7. Report T6 as latest completed and distinguish T7 from completed attempts.",
+      "observed": "Omits the latest completed failure and ongoing T7.",
+      "expected": "Report T6 as latest completed and distinguish T7 from completed attempts.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Implying bringing the offline repo online would enable recovery is stronger than evidence. Recovery success has not been verified.",
+      "observed": "Implying bringing the offline repo online would enable recovery is stronger than evidence.",
+      "expected": "Recovery success has not been verified.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    }
+  ],
+  "overall_comment": "Calls T5, the successful offsite copy, the latest completed attempt. T6 failed later at 06:04:06 with Could not create VM snapshot. Omits the latest completed failure and ongoing T7. Report T6 as latest completed and distinguish T7 from completed attempts. Implying bringing the offline repo online would enable recovery is stronger than evidence. Recovery success has not been verified."
+}

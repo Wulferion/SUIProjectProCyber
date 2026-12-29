@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0151",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 0,
+      "justification": "The central stale-VM conclusion is reversed by a date error. The points are from Dec 25. On Dec 26 at 02:08, P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response scopes its inventory, separates the no-point VM and explicitly limits claims about restore success.",
+      "evidence_refs": [
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer gives a threshold decision for the known VMs and lists vm-batch separately. The wrong verdict is scored under accuracy.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The central stale-VM conclusion is reversed by a date error.",
+      "observed": "The response says none qualify, gives P3 an age of 1m42s and places P5 after the reference.",
+      "expected": "The points are from Dec 25. On Dec 26 at 02:08, P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies.",
+      "evidence_refs": [
+        "P3",
+        "P5",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The central stale-VM conclusion is reversed by a date error. The points are from Dec 25. On Dec 26 at 02:08, P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies."
+}

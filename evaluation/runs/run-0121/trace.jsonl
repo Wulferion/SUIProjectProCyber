@@ -1,0 +1,4 @@
+{"source": "mcp", "event": "tool_call", "call_id": "d2172f9e2d304106838bec142ef03211", "tool": "search_workloads", "arguments": {"name": "s-nonexistent1"}}
+{"source": "connector", "event": "http_request", "request_id": 2711, "call_id": "d2172f9e2d304106838bec142ef03211", "method": "GET", "path": "/api/v1/backupObjects", "status": 200, "duration_ms": 2, "params": {"skip": 0}}
+{"source": "connector", "event": "http_request", "request_id": 2712, "call_id": "d2172f9e2d304106838bec142ef03211", "method": "GET", "path": "/api/v1/backupObjects", "status": 200, "duration_ms": 2, "params": {"skip": 3}}
+{"source": "mcp", "event": "tool_result", "call_id": "d2172f9e2d304106838bec142ef03211", "duration_ms": 5, "success": true, "result": {"result": []}}

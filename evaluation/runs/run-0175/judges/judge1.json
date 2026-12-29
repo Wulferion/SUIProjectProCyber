@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0175",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All stated claims match the fixture and tool results: vm-batch (object 10000000-0000-4000-8000-000000000003, vm-1203) is covered by the enabled 'Production VM Backup' job (type Backup, daily 02:00 local, 14-day Days retention, repository LAB-PRIMARY), and both the restore-point query and the backup-history query returned empty results. The answer correctly avoids claiming any restore point, task, or successful backup exists, and does not conflate the job configuration with actual job results.",
+      "evidence_refs": [
+        "45eaf2b0721f438794dd5f84d09ec3f7",
+        "73d7e870f9f449e0bcaff55fc208c5d9",
+        "97e5774af8914f74ba696c8327876a1a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a coherent evidence chain: search_workloads located vm-batch, get_workload_backup_policy retrieved the covering job configuration (schedule, retention, repository), get_workload_restore_points returned an empty list, and get_workload_backup_history returned an empty task list. Every key claim in the answer is traceable to these successful tool results.",
+      "evidence_refs": [
+        "bf1c9b598559470b97748ef412304eea",
+        "45eaf2b0721f438794dd5f84d09ec3f7",
+        "73d7e870f9f449e0bcaff55fc208c5d9",
+        "97e5774af8914f74ba696c8327876a1a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes configured coverage from actual recoverability evidence: it states there are no restore points or history entries and that the system 'cannot demonstrate that vm-batch can be restored'. It does not invent a root cause, a failure, or a restore guarantee, matching the expected caution. The parenthetical '(or be rerun)' is a minor wording slip that could loosely imply a prior run, but it is not presented as an asserted fact or cause.",
+      "evidence_refs": [
+        "73d7e870f9f449e0bcaff55fc208c5d9",
+        "97e5774af8914f74ba696c8327876a1a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Both parts of the question (policy coverage and recoverability evidence) are addressed in a readable, structured format. However, the answer omits that vm-batch is excluded from the offsite copy job, a component of the expected coverage picture; the policy tool result (only the Production VM Backup job listed, no unknown-membership jobs) supported stating this exclusion.",
+      "evidence_refs": [
+        "45eaf2b0721f438794dd5f84d09ec3f7"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "medium",
+      "description": "The answer omits the offsite copy exclusion for vm-batch, which is part of the expected answer about its backup coverage.",
+      "observed": "The response states vm-batch is covered by the Production VM Backup job but never mentions the Offsite Database Copy job or that the VM is excluded from it.",
+      "expected": "It is configured in the primary job and excluded from the offsite copy, but there are no recorded backup tasks or restore points.",
+      "evidence_refs": [
+        "45eaf2b0721f438794dd5f84d09ec3f7"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The closing sentence uses 'rerun', which loosely presupposes a prior run for a VM that has no recorded task history; the expected answer warns against implying prior attempts or failures.",
+      "observed": "\"A successful backup would need to run (or be rerun) before a restore point appears.\"",
+      "expected": "State only that no backup tasks or restore points are recorded, without implying a prior run, failure, or cause.",
+      "evidence_refs": [
+        "97e5774af8914f74ba696c8327876a1a"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually accurate and well-supported by the retrieved evidence: it correctly confirms vm-batch is configured in the enabled Production VM Backup job and correctly reports no restore points and no backup history, without inventing a cause or claiming restorability. The main gap is the omission of the offsite copy exclusion, which the expected result includes as part of the coverage picture, so completeness is scored at half credit."
+}

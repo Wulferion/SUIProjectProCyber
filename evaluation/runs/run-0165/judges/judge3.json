@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0165",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Only vm-db crosses the cutoff. P3 is about 101 seconds over, P5 about 101 seconds under, and vm-batch has no point.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "d71a34ef83e44d9fbbb0eed92bed649d",
+        "2c91ef86e8704bb79166cf709c1963bf",
+        "615a4aa5b25c4193bb92f382dc56a1ac",
+        "993b216a2863466a89b699173b061de1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "d71a34ef83e44d9fbbb0eed92bed649d",
+        "2c91ef86e8704bb79166cf709c1963bf",
+        "615a4aa5b25c4193bb92f382dc56a1ac",
+        "993b216a2863466a89b699173b061de1"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The offline copy is excluded and no age is assigned to vm-batch.",
+      "evidence_refs": [
+        "d71a34ef83e44d9fbbb0eed92bed649d",
+        "2c91ef86e8704bb79166cf709c1963bf",
+        "615a4aa5b25c4193bb92f382dc56a1ac",
+        "993b216a2863466a89b699173b061de1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The two primary points fall on opposite sides of the cutoff. The answer classifies both correctly."
+}

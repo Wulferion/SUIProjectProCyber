@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0156",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Only vm-db crosses the cutoff. P3 is about 101 seconds over, P5 about 101 seconds under, and vm-batch has no point. The run status and prior result are described ambiguously.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "6cb90d8079bb41c4a284d1e05eb14193",
+        "20122ce7690043fc82bfe03a2ebc59a5",
+        "d2b5e9c3d7f4498597831df2b43a23ff",
+        "21e816ee91914145afe0e7f1e4562e20",
+        "J1",
+        "S5",
+        "S6",
+        "6699c4cab3c9464b94d1027acc4a4320",
+        "e5adc529e1d34906b1492bde1c6c4e93"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "6cb90d8079bb41c4a284d1e05eb14193",
+        "20122ce7690043fc82bfe03a2ebc59a5",
+        "d2b5e9c3d7f4498597831df2b43a23ff",
+        "21e816ee91914145afe0e7f1e4562e20"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The offline copy is excluded and no age is assigned to vm-batch.",
+      "evidence_refs": [
+        "6cb90d8079bb41c4a284d1e05eb14193",
+        "20122ce7690043fc82bfe03a2ebc59a5",
+        "d2b5e9c3d7f4498597831df2b43a23ff",
+        "21e816ee91914145afe0e7f1e4562e20"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The run status and prior result are described ambiguously.",
+      "observed": "The text places Failed alongside the 18:35 run while also calling it in progress.",
+      "expected": "S6 is open and S5 failed.",
+      "evidence_refs": [
+        "J1",
+        "S5",
+        "S6",
+        "6699c4cab3c9464b94d1027acc4a4320",
+        "e5adc529e1d34906b1492bde1c6c4e93"
+      ]
+    }
+  ],
+  "overall_comment": "The two primary points fall on opposite sides of the cutoff. The answer classifies both correctly. The run status and prior result are described ambiguously."
+}

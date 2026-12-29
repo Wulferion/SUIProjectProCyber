@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0013",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core answer (last successful primary backup finished 2026-12-25 02:07:09 +01:00) matches the expected result and fixture task T3 (end 2026-12-25T02:07:09.886090+01:00, result Success, session_type BackupJob, backup_kind primary, job 'Production VM Backup'). The stated start time 02:01:04, restore point 50000000-0000-4000-8000-000000000003, ~2 GB transferred (2147483648 bytes), the in-progress 18:36:03 run with no result, the failed 06:01 run with 'Could not create VM snapshot', and the exclusion of the 02:12–02:20 Offsite Database Copy are all correct. One minor slip: the failed 06:01 attempt is described as 'just before the successful one', though chronologically it occurred after the 02:07:09 success; all explicit timestamps are correct and this does not affect the answer.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea",
+        "T3",
+        "T5",
+        "T6",
+        "T7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful resolution of vm-db via search_workloads and full backup-history retrieval via get_workload_backup_history, whose result contains the primary BackupJob task with end_time 2026-12-25T02:07:09.886090+01:00 and result Success. All key claims (timestamps, status, job type, restore point, transferred bytes, in-progress and failed runs) are traceable to these successful tool results.",
+      "evidence_refs": [
+        "e66abb00a2604fa7b19cc1c8c707a1fc",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly marks the 18:36:03 primary backup as still in progress with 'no result yet', distinguishes the failed attempt from successes, quotes the snapshot error from the data rather than inventing a root cause, and makes no unsupported claims about protection or restore guarantees.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea",
+        "T6",
+        "T7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The single requested datum (finish time of the last successful primary backup) is answered directly with date, time, and +01:00 offset, in a readable structured format that correctly separates primary backups from the copy job, the failed run, and the in-progress run. No requested part is missing.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea",
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The failed attempt is mislabeled as occurring 'just before the successful one', but chronologically the 06:01 failed run started after the successful run that ended at 02:07:09. All explicit timestamps stated in the response are themselves correct.",
+      "observed": "The attempt just before the successful one — at 06:01 (+01:00) on 2026-12-25 — failed with \"Could not create VM snapshot\".",
+      "expected": "The failed attempt at 06:01:04 +01:00 (T6) occurred after the successful 02:01:04 → 02:07:09 run (T3), not before it.",
+      "evidence_refs": [
+        "T6",
+        "T3",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies 2026-12-25 02:07:09 +01:00 as the finish time of the last successful primary backup for vm-db, supported by successful tool retrieval, and correctly excludes the offsite copy, the failed run, and the in-progress run. The only blemish is a minor chronological mislabel of the failed 06:01 attempt in a supplementary note, which does not affect the correctness of the answer."
+}

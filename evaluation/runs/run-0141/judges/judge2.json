@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0141",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct recorded primary rates (vm-db 3/4, vm-web 1/1), point inventory, configuration, and RPO verdicts (db misses, web meets).",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Counts recorded completed primary attempts only; distinguishes offline points and configuration from recoverability.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

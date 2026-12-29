@@ -1,0 +1,8 @@
+{
+  "run_id": "run-0108",
+  "question_id": "Q08",
+  "model_id": "deepseek-v4.1-flash",
+  "repetition": 3,
+  "fixture_version": "1.0",
+  "system_prompt_version": "1.0"
+}

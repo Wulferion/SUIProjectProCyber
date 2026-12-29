@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0089",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "At 03:00 on Dec 26, the newest online points are approximately 24h54m old for vm-db and 24h50m for vm-web. Both miss the target. The open task and parent session have different IDs.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868",
+        "T7",
+        "S6",
+        "S7",
+        "68ff4b1ffcf74245ad5affbf02de2124"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The three per-workload point lists contain online flags. These suffice even without a separate repository inventory.",
+      "evidence_refs": [
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The open task and parent session have different IDs.",
+      "observed": "The ongoing attempt is called session ...007.",
+      "expected": "T7 runs under S6. S7 is a scan.",
+      "evidence_refs": [
+        "T7",
+        "S6",
+        "S7",
+        "68ff4b1ffcf74245ad5affbf02de2124"
+      ]
+    }
+  ],
+  "overall_comment": "The answer ranks the two measurable misses and isolates the VM with no recorded point. The open task and parent session have different IDs."
+}

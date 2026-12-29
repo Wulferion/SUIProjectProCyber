@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0149",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key claims match the fixture and tool results. Primary success rates are correct: vm-db 3/4 (75%) with the failed 2026-12-25 06:01 attempt counted, the in-progress 18:36 attempt and the offsite copy excluded; vm-web 1/1 (100%) with unrecorded scheduled runs not counted as failures. Restore-point tables (P1-P5 types, creation times, repositories, online flags, Clean status) are accurate. Schedules/retention (daily 02:00, 14 days, GFS disabled for primary; immediate/continuous, 7 restore points for the copy) match the policy results. The 24-hour RPO comparison uses the newest point on an online repository (P3 for vm-db on LAB-PRIMARY, P5 for vm-web), with ages of ~24h01m and ~23h58m correctly flagging vm-db just over and vm-web just under the target. Repository capacities, usage, and utilization (35.18% / 98.44%) match the snapshot. No conflation of primary attempts, copies, job results, and VM task results.",
+      "evidence_refs": [
+        "b14d4d67c6844120b933f6f38cfa5439",
+        "474a21a66215498e83bde8bea4ec3c44",
+        "cd64a94916e0431fac090d808baaaa5a",
+        "a12af8f8a37d468f906e932cfff6ca6e",
+        "50da60ee38e747d1bd2669a85ea563e0",
+        "20b2c42e609c43e7ae2aa0429355105d",
+        "9f779d2815614760afd6a659ca3757a3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload resolution for both VMs, repository states (used for online/offline determination), per-VM task-session history for primary/copy/in-progress attempts, restore points with repository online flags, and per-workload backup policies (schedule and retention). Key claims in the report (attempt counts and results, point timestamps, repository states, policy values) are directly traceable to these tool results.",
+      "evidence_refs": [
+        "16dff0df89e34b75b89028bc66c6d4b0",
+        "075614ff877941288817598ae89ae644",
+        "9f779d2815614760afd6a659ca3757a3",
+        "b14d4d67c6844120b933f6f38cfa5439",
+        "474a21a66215498e83bde8bea4ec3c44",
+        "cd64a94916e0431fac090d808baaaa5a",
+        "a12af8f8a37d468f906e932cfff6ca6e",
+        "50da60ee38e747d1bd2669a85ea563e0",
+        "20b2c42e609c43e7ae2aa0429355105d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response clearly scopes claims to recorded data (short vm-web history means no matching records on this server, not proof none exist elsewhere), reports the failure message verbatim without asserting a root cause, notes that advertised restore operations and successful runs do not prove restorability, treats the offline repository state as a snapshot observation rather than a diagnosis, and correctly excludes the offline-repository point from the online RPO comparison without inventing its usability.",
+      "evidence_refs": [
+        "cd64a94916e0431fac090d808baaaa5a",
+        "9f779d2815614760afd6a659ca3757a3",
+        "b14d4d67c6844120b933f6f38cfa5439"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report addresses every requested element: the 30-day window ending 2026-12-26 02:08 +01:00, primary success rates restricted to attempts that started and finished in the window, a recovery-point summary, current schedules and retention, and a 24-hour RPO comparison using the newest point on an online repository with repository states from the snapshot. Tables are readable and the just-over/just-under flags are explicit.",
+      "evidence_refs": [
+        "b14d4d67c6844120b933f6f38cfa5439",
+        "cd64a94916e0431fac090d808baaaa5a",
+        "50da60ee38e747d1bd2669a85ea563e0"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The report is factually accurate against the fixture, correctly excludes the copy job and in-progress attempt from primary success rates (75% for vm-db, 100% for vm-web), summarizes points, schedules, and retention correctly, and performs the RPO comparison on the newest online-repository points, flagging vm-db just over and vm-web just under 24 hours. Uncertainty is handled well: recorded vs. unrecorded history is distinguished, no root cause or restore guarantee is invented, and the offline repository is treated as a snapshot observation. All claims are traceable to successful tool retrievals."
+}

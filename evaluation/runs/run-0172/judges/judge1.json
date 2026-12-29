@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0172",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All stated facts match the fixture: vm-batch (O3, vm-1203) is included in the enabled Production VM Backup job with a daily 02:00 schedule, 14-day retention, GFS disabled, and destination LAB-PRIMARY; no restore points and no backup task history are recorded for it. No entities, statuses, or counts are misstated, no failure or cause is invented, and no restore possibility is claimed.",
+      "evidence_refs": [
+        "5f546233cd474af1a205bdf7ef9f3b7b",
+        "23611233746c46cfa9d90435e37223b6",
+        "6db307eca34f4de490bf00a7e0a4c68a",
+        "288bcf08a68549e193000fb067bc7d45"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of exactly the evidence needed: the vm-batch backup object via search_workloads, the job policy configuration via get_workload_backup_policy (including empty unknown_membership_jobs), an empty restore-point list via get_workload_restore_points, and an empty backup-task history via get_workload_backup_history. Every key claim in the response is traceable to these successful tool results.",
+      "evidence_refs": [
+        "5f546233cd474af1a205bdf7ef9f3b7b",
+        "23611233746c46cfa9d90435e37223b6",
+        "6db307eca34f4de490bf00a7e0a4c68a",
+        "288bcf08a68549e193000fb067bc7d45"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes configuration from protection evidence: it concludes there is no recorded successful backup or restore point, does not infer a failure or a cause for the missing history, does not claim a restore is possible, scopes the empty results to the connected Veeam server, and notes that restore points would not by themselves prove a successful restore. The forward-looking statement that the VM 'should be protected' is appropriately hedged and grounded in the enabled, scheduled configuration.",
+      "evidence_refs": [
+        "6db307eca34f4de490bf00a7e0a4c68a",
+        "288bcf08a68549e193000fb067bc7d45",
+        "23611233746c46cfa9d90435e37223b6"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Both parts of the question are addressed in a readable, structured format (policy coverage table plus recovery-evidence bullets). However, the response omits an element of the expected answer: that vm-batch is explicitly excluded from the Offsite Database Copy job, so its coverage is limited to the primary job. The policy tool result (which fetched the offsite copy job and returned only the primary job with no unknown memberships) supported stating this, but the response did not.",
+      "evidence_refs": [
+        "23611233746c46cfa9d90435e37223b6"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The response describes vm-batch's inclusion in the primary job but never states that it is excluded from the offsite copy job, which is part of the expected coverage picture.",
+      "observed": "The response lists only the Production VM Backup job configuration and does not mention the Offsite Database Copy job or vm-batch's exclusion from it.",
+      "expected": "State that vm-batch is configured in the primary job and excluded from the offsite copy, with no recorded backup tasks or restore points.",
+      "evidence_refs": [
+        "23611233746c46cfa9d90435e37223b6"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually accurate and well-grounded: it correctly reports that vm-batch is configured in the enabled Production VM Backup job (daily 02:00, LAB-PRIMARY, 14-day retention, GFS disabled) and that no restore points or backup task history exist for it, without inferring a failure, cause, or restore possibility. Evidence retrieval was appropriate and all claims trace to successful tool results, and uncertainty is handled well. The only gap is the omission of the expected note that vm-batch is excluded from the offsite copy job, which slightly understates its protection scope."
+}

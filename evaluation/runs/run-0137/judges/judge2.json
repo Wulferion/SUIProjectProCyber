@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0137",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Executive table reports vm-db age 25h01m42s, inconsistent with the correct margin elsewhere. P3 age is about 24h01m41s.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Counts recorded completed primary attempts only; distinguishes offline points and configuration from recoverability.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Executive table reports vm-db age 25h01m42s, inconsistent with the correct margin elsewhere. P3 age is about 24h01m41s.",
+      "observed": "Executive table reports vm-db age 25h01m42s, inconsistent with the correct margin elsewhere.",
+      "expected": "P3 age is about 24h01m41s.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8"
+      ]
+    }
+  ],
+  "overall_comment": "Executive table reports vm-db age 25h01m42s, inconsistent with the correct margin elsewhere. P3 age is about 24h01m41s."
+}

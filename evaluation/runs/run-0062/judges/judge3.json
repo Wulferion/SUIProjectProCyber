@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0062",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The elapsed time between the successful and failed tasks is wrong. T3 ended at 02:07 and T6 ended at 06:04 on Dec 25, about four hours apart.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response separates the reported snapshot message from diagnosis and treats listed operations as capabilities.",
+      "evidence_refs": [
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The failure, running attempt, prior success, recovery methods and online versus offline points are covered.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The elapsed time between the successful and failed tasks is wrong.",
+      "observed": "The primary success is placed 12.5 hours before the failure.",
+      "expected": "T3 ended at 02:07 and T6 ended at 06:04 on Dec 25, about four hours apart.",
+      "evidence_refs": [
+        "T3",
+        "T6",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "04d9ad15ca554867b120cf778f1d24be"
+      ]
+    }
+  ],
+  "overall_comment": "The successful primary backup is identified. The elapsed time between the successful and failed tasks is wrong. T3 ended at 02:07 and T6 ended at 06:04 on Dec 25, about four hours apart."
+}

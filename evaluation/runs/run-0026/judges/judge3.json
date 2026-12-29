@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0026",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gets the daily 02:00 schedule, 14 days, continuous immediate copy, seven points and both disabled GFS policies right. The dormant GFS options are present.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The explanation treats the schedule as proof of execution. Describe the configured triggers. The policy alone cannot confirm each creation.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd",
+        "J1",
+        "J2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The dormant GFS options are present.",
+      "observed": "The answer says there are no keep-for settings.",
+      "expected": "Weekly, monthly and yearly values exist with their enable flags off.",
+      "evidence_refs": [
+        "J1",
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The explanation treats the schedule as proof of execution.",
+      "observed": "It says backups are taken nightly and copies are made each time.",
+      "expected": "Describe the configured triggers. The policy alone cannot confirm each creation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    }
+  ],
+  "overall_comment": "The answer covers both jobs and GFS. The explanation treats the schedule as proof of execution. Describe the configured triggers. The policy alone cannot confirm each creation."
+}

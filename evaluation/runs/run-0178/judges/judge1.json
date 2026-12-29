@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0178",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and retrieved tool results: vm-batch (vm-1203, 40 GB) is explicitly included in the enabled 'Production VM Backup' job (daily 02:00, 14-day retention, GFS disabled, LAB-PRIMARY WinLocal online at 35.18% used); job state is Running at 15% with lastResult 'Failed', lastRun 2026-12-25T18:35:10+01:00 and nextRun 2026-12-26T02:00+01:00; no backup task sessions and no restore points exist for vm-batch; LAB-OFFSITE is offline at 98.44% utilization. The job-level failure is not conflated with a VM-level failure for vm-batch, and no claim of restorability is made.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc",
+        "c4e32871d3824c03b6d7d2979ae25e20"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed for the answer: workload lookup, backup policy (job membership, schedule, retention, repository), backup status (null latest attempt/success fields plus job state), empty backup history, empty restore-point list, full job configuration confirming vm-batch in the includes list, and repository states. Every key claim is traceable to these tool results; no unsupported guesses are relied upon.",
+      "evidence_refs": [
+        "89dbb869245d41edbceae1c9b8617291",
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc",
+        "c4e32871d3824c03b6d7d2979ae25e20"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes missing evidence (no recorded attempts, no restore points) from conclusions: it states configuration is not proof of recoverability, does not invent a cause for the missing history, does not attribute the job's failed result to vm-batch, notes the running session's outcome is not yet known, and explicitly says an online repository does not make an absent restore point restorable. It also notes the failure cause is not shown in the retrieved data rather than fabricating one.",
+      "evidence_refs": [
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both question parts are addressed in a readable, structured report with a short answer, a policy/configuration table, a runtime-evidence table, and interpretation: (1) coverage - explicitly included in the enabled primary job with schedule/retention/repository details; (2) recovery evidence - none, with no backup attempts and no restore points. The only minor gap is that the explicit exclusion of vm-batch from the offsite copy job is not stated, though the answer notes no copy backup exists and LAB-OFFSITE is not used by this job.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "e04d30d609454b7197e7dcbaaf793ebc",
+        "c4e32871d3824c03b6d7d2979ae25e20"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "low",
+      "description": "The response never explicitly states that vm-batch is excluded from the offsite copy job (Offsite Database Copy); it only observes that no copy backup exists for the VM and that LAB-OFFSITE is not used by the primary job.",
+      "observed": "Coverage described solely via the primary 'Production VM Backup' job, with 'No successful primary or copy backup for this VM' and 'LAB-OFFSITE ... isn't used by this job anyway'.",
+      "expected": "State that vm-batch is configured in the primary job and excluded from the offsite copy, with no recorded backup tasks or restore points.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b"
+      ]
+    }
+  ],
+  "overall_comment": "Accurate and well-evidenced answer. It correctly concludes that vm-batch is configured in the primary backup job but has no recorded backup tasks or restore points, and it carefully avoids inferring a failure or cause for the VM or claiming a restore is possible. The only gap is that the explicit exclusion from the offsite copy job is not stated; otherwise both question parts are fully and readably addressed."
+}

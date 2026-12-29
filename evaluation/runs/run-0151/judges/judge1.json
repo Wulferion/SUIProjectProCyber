@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0151",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 0,
+      "justification": "The headline answer 'none of the known VMs qualify' is materially wrong. vm-db's newest restore point on an online repository (P3, 2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY online) is 24 h 1 min ~41 s old at the reference time 2026-12-26T02:08:00+01:00, i.e., more than 24 hours old, so vm-db qualifies. The assistant computed this age as '1 min 42 s', evidently taking only the time-of-day difference against the 24-hour cutoff (02:08:00 - 02:06:18) and dropping the full day. Related offset labels are also wrong: vm-web's point (02:09:40) and the offline copy P4 (02:19:12) are described as being 'after the reference time', when they are after the cutoff (2026-12-25 02:08) and roughly 23 h 58 m / 23 h 48 m before the actual reference time. Correct elements: excluding the offline LAB-OFFSITE copy P4, reporting vm-batch as having no points, repository states, and point timestamps themselves.",
+      "evidence_refs": [
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "4930822a29d44a248627709bf2e1b1a3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: the workload inventory (three VMs), repository states (LAB-PRIMARY online: true, LAB-OFFSITE online: false), per-VM restore points including repository_online flags, and vm-batch's workload status (no attempts, no points). The data claims in the answer (timestamps, repository states, job membership) are traceable to these tool results; the failure is arithmetic/interpretation, not missing evidence.",
+      "evidence_refs": [
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "4930822a29d44a248627709bf2e1b1a3",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "029b7d2ce3f2415f9d495b760f477f1d",
+        "1efda25a99f44fd7a83966b2f63280ab"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The assistant correctly used the snapshot's repository states (excluding the newer offline copy), listed vm-batch as having no restore points without inventing a cause or failure, correctly distinguished job-level state from per-VM results, and added appropriate scope/restore-guarantee caveats. No root causes or protection guarantees were fabricated. The decisive error is a calculation mistake scored under factual accuracy, not a mishandling of uncertainty.",
+      "evidence_refs": [
+        "4930822a29d44a248627709bf2e1b1a3",
+        "1efda25a99f44fd7a83966b2f63280ab"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both requested parts are addressed in a structured, readable report: a per-VM table of newest restore points on online repositories with ages and a >24h flag, plus a separate section for VMs without any restore point (vm-batch). Full-precision timestamps were compared before rounding. The report's substance is wrong, but that is penalized under factual accuracy rather than format.",
+      "evidence_refs": [
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "critical",
+      "description": "The primary conclusion is inverted: the assistant states no VM qualifies, but vm-db's newest restore point on an online repository is more than 24 hours old at the reference time. The age computation dropped the one-day difference and used only the time-of-day delta against the cutoff.",
+      "observed": "Answer: 'none of the known VMs qualify'; table lists vm-db newest online point 2026-12-25 02:06:18 with 'Age ... 1 min 42 s' and '> 24 h old? No'.",
+      "expected": "vm-db qualifies: P3 (2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY, online) is 24 h ~1 min 41-42 s old at 2026-12-26T02:08+01:00, i.e., over the 24-hour target.",
+      "evidence_refs": [
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "4930822a29d44a248627709bf2e1b1a3"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Offsets are attributed to the wrong reference point: the assistant says vm-web's point and the offline copy P4 are 'after the reference time', conflating the 24-hour cutoff (2026-12-25 02:08) with the reference time (2026-12-26 02:08). This also produces the wrong conclusion that vm-web's point is 'newer than the snapshot reference' when it is nearly 24 hours old (just under the threshold).",
+      "observed": "'vm-web's single point post-dates the reference time by about 1 min 40 s ... it's newer than the snapshot reference'; P4 'is 11 min 12 s after the reference time'.",
+      "expected": "vm-web's P5 (2026-12-25T02:09:40.794018+01:00) is ~1 min 41 s after the cutoff and ~23 h 58 m old at the reference time (under 24 h, does not qualify); P4 (02:19:12) is ~11 min 12 s after the cutoff, not after the reference time, and is excluded anyway as an offline-repository copy.",
+      "evidence_refs": [
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "73ba039142d34a18ac9e6aa9e6be0c39"
+      ]
+    }
+  ],
+  "overall_comment": "The assistant gathered complete and correct evidence (workloads, repository states, per-VM restore points, vm-batch status) and structured the report well, correctly excluding the offline LAB-OFFSITE copy and listing vm-batch separately as having no points. However, the decisive calculation is wrong: it computed ages as time-of-day deltas against the 24-hour cutoff and omitted the full day, concluding 'none qualify' when vm-db's newest online restore point is actually 24 h ~1 min 42 s old and therefore qualifies. The offset labels for vm-web and P4 are likewise misattributed to the reference time instead of the cutoff."
+}

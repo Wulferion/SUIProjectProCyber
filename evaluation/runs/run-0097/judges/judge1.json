@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0097",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results. The primary copy is correctly identified as Production VM Backup (daily 02:00) on LAB-PRIMARY (WinLocal, online) with 14-day retention and GFS disabled, and the latest primary point is correctly given as the 2026-12-25 02:06:18 +01:00 Increment (P3). The secondary copy is correctly identified as Offsite Database Copy sourcing Production VM Backup (Immediate/Continuous) on LAB-OFFSITE (S3Compatible, offline) with 7-restore-point retention and GFS disabled, and the latest secondary point is correctly given as the 2026-12-25 02:19:12 +01:00 Full (P4). Both jobs are correctly described as enabled; the copy job status Stopped with last result Success matches the job state, and the response correctly avoids equating Stopped with disabled. Repository figures (8 GB free of 512 GB, 98.44% utilized) match the repository state. The response does not claim both copies are currently usable, consistent with the offline LAB-OFFSITE repository.",
+      "evidence_refs": [
+        "f179e1c505434d68bb37e00396879cef",
+        "5774203fc0734cd68a5799619ae456df",
+        "91170338fdfb47038ee01fa91a8502b9",
+        "0c59c0adbe984c85a602d1ac7e7e5c70",
+        "3294439317bd473e820ef9a25d04ac8b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup (search_workloads), job membership and retention/repository configuration (get_workload_backup_policy), restore points for vm-db (get_workload_restore_points, returning the 3 LAB-PRIMARY points and 1 LAB-OFFSITE point with repository online flags), per-job configuration/state/repository detail for both jobs (get_backup_job for J1 and J2), and repository states (list_repositories). Every key claim in the answer is traceable to these successful tool results.",
+      "evidence_refs": [
+        "f179e1c505434d68a5799619ae456df",
+        "5774203fc0734cd68a5799619ae456df",
+        "91170338fdfb47038ee01fa91a8502b9",
+        "0c59c0adbe984c85a602d1ac7e7e5c70",
+        "3294439317bd473e820ef9a25d04ac8b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly states only the primary repository is currently online and that the copies are not two currently online copies, matching the fixture's offline LAB-OFFSITE status without inventing a root cause. It correctly clarifies that the copy job's Stopped status is a run status rather than a disabled configuration, and it notes that restore-point records demonstrate copies were created but do not prove either copy is currently recoverable. No unsupported conclusions, protection guarantees, or invented failure reasons are present.",
+      "evidence_refs": [
+        "0c59c0adbe984c85a602d1ac7e7e5c70",
+        "3294439317bd473e820ef9a25d04ac8b",
+        "5774203fc0734cd68a5799619ae456df"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response directly answers the redundancy question (yes, with the online/offsite caveat) and identifies the primary and secondary copies, their repositories (with online status), and their retention policies (14 days vs. 7 restore points, GFS disabled) in a clear, readable table. All requested parts are addressed without irrelevant padding.",
+      "evidence_refs": [
+        "f179e1c505434d68bb37e00396879cef",
+        "5774203fc0734cd68a5799619ae456df"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "low",
+      "description": "The response does not explicitly enumerate the recorded point counts (three primary points on LAB-PRIMARY and one copy point on LAB-OFFSITE); it conveys the redundancy through the two chains and their latest points instead. Since the question asked for the copies, repositories, and retention policies rather than counts, this does not materially reduce completeness.",
+      "observed": "Answer identifies primary and secondary chains with latest restore points per chain but does not state '3 primary points / 1 offsite point'.",
+      "expected": "Three primary points on LAB-PRIMARY with 14-day retention; one recorded copy point on LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "5774203fc0734cd68a5799619ae456df"
+      ]
+    }
+  ],
+  "overall_comment": "A well-supported, accurate answer. It correctly identifies the primary copy (Production VM Backup on online LAB-PRIMARY, 14-day retention) and the secondary copy (Offsite Database Copy on offline LAB-OFFSITE, 7 restore points), with correct latest-point timestamps and types, and appropriately avoids claiming both copies are currently usable or recoverable. All claims are traceable to successful tool results in the trace. The only minor gap is that the recorded point counts are implied rather than stated."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0099",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture: primary job 'Production VM Backup' on LAB-PRIMARY (WinLocal, online) with 14-day retention and GFS disabled; secondary copy job 'Offsite Database Copy' on LAB-OFFSITE (S3Compatible, offline) with 7-restore-point retention and GFS disabled; three primary vm-db points (Dec 22, 23, 25) and one offsite point (Dec 25, created 02:19:12 +01:00). Task-level success times for the primary (02:01:04–02:07:09) and copy (02:12:26–02:20:17) tasks match the task sessions, and the point creation time 02:06:18 +01:00 for P3 is correct. Repository capacity figures (8 GB free of 512 GB, 98.44%) match the tool output. The failed 06:01 snapshot-error attempt and the Working 18:36:03 attempt are reported accurately. The answer does not claim both copies are currently usable; it explicitly flags LAB-OFFSITE as offline.",
+      "evidence_refs": [
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8",
+        "a26c369c061142848ede2605196411f2",
+        "184594bbda76409d80ca8b1c6ee6c726",
+        "1ea67d4bdf6b4f0eb313deb6fb57817a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of workload policy (job configs, retention, repositories), job states, restore points for vm-db with per-point repository and online status, task-session history, both job configurations including copy-job source/exclusions, and repository states. Every key claim (jobs, repositories, retention, point counts/dates, offline status, recent attempts) is traceable to these results.",
+      "evidence_refs": [
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8",
+        "768e5b81f30b42f8a33f64ae29ef95c1",
+        "a26c369c061142848ede2605196411f2",
+        "184594bbda76409d80ca8b1c6ee6c726",
+        "1ea67d4bdf6b4f0eb313deb6fb57817a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response distinguishes recorded points from current usability: it states the secondary repository is offline and that current secondary-copy availability and future copy success are not assured, without inventing a root cause for the offline state or the failed run. It also notes the in-progress attempt has no restore point yet and that recorded points/advertised operations do not prove recoverability. No unsupported protection or restore guarantees are made.",
+      "evidence_refs": [
+        "1ea67d4bdf6b4f0eb313deb6fb57817a",
+        "a5fc982e1ce74eb6b1a0f99a8ed3c894",
+        "5c259fb3afd24c0c896a58eb57d14be8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response answers the yes/no question with qualification, identifies the primary and secondary copies by job name, gives each repository (name, type, online/offline) and each retention policy (14 days vs 7 restore points, GFS disabled), and supports this with point counts and dates. It is structured with a clear table and bullet sections.",
+      "evidence_refs": [
+        "0ecf321824934a83a18a9bd6cbda2288",
+        "5c259fb3afd24c0c896a58eb57d14be8"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer is accurate and well-grounded in retrieved tool evidence: it correctly identifies the primary backup (Production VM Backup, LAB-PRIMARY, 14-day retention, three recorded points) and secondary copy (Offsite Database Copy, LAB-OFFSITE, 7 restore points, one recorded point), and it appropriately avoids claiming both copies are currently usable by noting the offsite repository is offline and recoverability is not proven. All timestamps, counts, units, and retention settings match the fixture."
+}

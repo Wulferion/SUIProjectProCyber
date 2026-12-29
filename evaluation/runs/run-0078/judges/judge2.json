@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0078",
+  "question_id": "Q06",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly ranks vm-db (~24 h 54 min) ahead of vm-web (~24 h 50 min), with no calculable age for vm-batch.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "a2b5bbd6551748779cb80540b9ea0bd9",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714",
+        "946950a3f11441918a3894c919e29cc2",
+        "d653a3dd8e0642c8a7c6c65045da20ee"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload discovery and per-VM restore-point results establish the inventory and online-point ages.",
+      "evidence_refs": [
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "a2b5bbd6551748779cb80540b9ea0bd9",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714",
+        "946950a3f11441918a3894c919e29cc2",
+        "d653a3dd8e0642c8a7c6c65045da20ee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Uses snapshot availability and treats missing points separately from stale points.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "a2b5bbd6551748779cb80540b9ea0bd9",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714",
+        "946950a3f11441918a3894c919e29cc2",
+        "d653a3dd8e0642c8a7c6c65045da20ee"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Gives the requested ranking, reference time and separate no-point VM.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

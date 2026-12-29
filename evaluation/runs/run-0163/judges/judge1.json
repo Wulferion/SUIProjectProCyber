@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0163",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The core determinations are correct: vm-db's newest online point (P3, 2026-12-25 02:06:18.865 on LAB-PRIMARY) is 24 h 1 m 41 s old at the 2026-12-26 02:08 reference, i.e., over the threshold; vm-web's point (P5, 02:09:40.794) is ~23 h 58 m old, under the threshold; vm-batch has no points; the newer P4 (02:19:12) on offline LAB-OFFSITE is correctly excluded; repository online states and the 98.4%/8 GB free figures match the data. However, the context section misattributes the job's last_result 'Failed' to the 2026-12-25 18:35 run and calls it 'the previous nightly attempt'. Per the fixture, the 18:35 session (S6) is still Working with no result, and the Failed result belongs to the earlier 06:00:08–06:04:12 run (S5); the nightly 02:00 run succeeded. This is exactly the job-result conflation the rubric says to penalize, so full credit is not awarded.",
+      "evidence_refs": [
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb",
+        "2ae6f12b7c294d09b97075ca1d80933d",
+        "S5",
+        "S6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: job states, repository states (online flags), the three known workloads, and restore points per workload including an empty result for vm-batch. Every key claim (point timestamps, per-point repository and online status, job names, capacity figures) is traceable to these tool results.",
+      "evidence_refs": [
+        "2ae6f12b7c294d09b97075ca1d80933d",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly excludes the offline copy without claiming it is unusable, notes that advertised allowed operations do not prove a restore will succeed, and reports vm-batch's missing points without inventing a cause. The 'likely why' remark about the marginal point is speculative but explicitly hedged; its factual misattribution is scored under factual accuracy.",
+      "evidence_refs": [
+        "cceedca36618467885d94236e1636bff",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both requested parts are addressed: the list of VMs whose newest online-repository point exceeds 24 hours (vm-db with point type, repository, timestamp, and age) and a separate list of VMs without any point (vm-batch). The snapshot's repository states are used explicitly, the boundary case for vm-web is explained, and the output is readable and structured.",
+      "evidence_refs": [
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Factual accuracy",
+      "severity": "moderate",
+      "description": "The response conflates the job-state snapshot's last_result with the currently running session, attributing the Failed result to the 2026-12-25 18:35 run and calling it 'the previous nightly attempt'.",
+      "observed": "'Production VM Backup (→ LAB-PRIMARY) is currently Running at 15% with last_result: Failed from its 2026-12-25 18:35 run — the previous nightly attempt failed'",
+      "expected": "The 18:35:10 session (S6) is Working at 15% with no result yet; the Failed result comes from the earlier 06:00:08–06:04:12 run (S5), and the nightly 02:00 run (S3) succeeded. The fixture states lastRun matches the current run, not the failed earlier run.",
+      "evidence_refs": [
+        "2ae6f12b7c294d09b97075ca1d80933d",
+        "S5",
+        "S6"
+      ]
+    }
+  ],
+  "overall_comment": "The core answer is correct and fully evidenced: vm-db is flagged as just over 24 hours on its newest online point, vm-web is correctly kept just under the threshold, vm-batch is listed separately with no points, and the newer offline copy is properly excluded. The one material flaw is in the supplementary context, where the job's Failed result is wrongly attributed to the still-running 18:35 session instead of the earlier 06:00 failed run."
+}

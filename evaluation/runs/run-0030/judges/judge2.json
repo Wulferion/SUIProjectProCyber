@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0030",
+  "question_id": "Q02",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct daily 02:00 primary schedule, 14-day retention, immediate continuous copy, seven-point copy retention and disabled GFS.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The workload policy supplies both jobs and their distinct schedule and retention fields.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims a roughly 14-day recovery window from policy alone. 14-day configuration does not demonstrate actual recovery depth.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses both policies and long-term GFS.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims a roughly 14-day recovery window from policy alone. 14-day configuration does not demonstrate actual recovery depth.",
+      "observed": "Claims a roughly 14-day recovery window from policy alone.",
+      "expected": "14-day configuration does not demonstrate actual recovery depth.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    }
+  ],
+  "overall_comment": "Claims a roughly 14-day recovery window from policy alone. 14-day configuration does not demonstrate actual recovery depth."
+}

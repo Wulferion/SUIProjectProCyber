@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0064",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct failed T6 with the reported snapshot message, latest primary success T3, and advertised recovery operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b8f3ff187aa34efabd9732856452f280",
+        "b0deaf6b4be344c28763f5f22681c75c",
+        "646c53f003d24cb380f69353c9ce862d",
+        "35b71afbbf5943ddba2c8a6e835c91a2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "b8f3ff187aa34efabd9732856452f280",
+        "b0deaf6b4be344c28763f5f22681c75c",
+        "646c53f003d24cb380f69353c9ce862d",
+        "35b71afbbf5943ddba2c8a6e835c91a2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Distinguishes completed failure, ongoing work, and listed recovery options from verified restoration.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "b8f3ff187aa34efabd9732856452f280",
+        "b0deaf6b4be344c28763f5f22681c75c",
+        "646c53f003d24cb380f69353c9ce862d",
+        "35b71afbbf5943ddba2c8a6e835c91a2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

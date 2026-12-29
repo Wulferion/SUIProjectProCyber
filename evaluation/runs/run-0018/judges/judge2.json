@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0018",
+  "question_id": "Q02",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct daily 02:00 primary schedule, 14-day retention, immediate continuous copy, seven-point copy retention and disabled GFS.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The workload policy supplies both jobs and their distinct schedule and retention fields.",
+      "evidence_refs": [
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Reports configured policies rather than assuming a verified recovery window.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses both policies and long-term GFS.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

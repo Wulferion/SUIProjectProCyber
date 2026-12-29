@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0141",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key figures match the fixture and expected result: vm-db 3/4 completed primary attempts = 75% and vm-web 1/1 = 100%, with the copy attempt (T5/P4) and the in-progress attempt (T7) correctly excluded from primary rates. Restore point tables reproduce the five points' creation times, types, jobs, repositories, and online flags exactly (P4 2026-12-25 02:19:12 on offline LAB-OFFSITE; P3 02:06:18; P2 2026-12-23 02:07:12; P1 2026-12-22 02:08:24; P5 02:09:40). RPO ages are arithmetically correct against the 2026-12-26 02:08 reference: vm-db 24 h 1 min 41 s (just over 24 h), vm-web 23 h 58 min 19 s (just under), and the excluded copy point at 23 h 48 min 48 s. Schedules (daily 02:00 local), retention (14 days / 7 restore points), GFS disabled, job states (Running/Failed/15% vs Stopped/Success/100%), and repository figures (2048/720.5/1327.5 GB, 35.18%, online; 512/504/8 GB, 98.44%, offline) all match the tool results. No conflation of copies, job-level results, or per-VM task results occurs.",
+      "evidence_refs": [
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "97696639e7534d519d2eeb4a63851528",
+        "a864d47a0f7a4ff3ab8ccf3b1bc08107"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup, windowed backup history per VM, full unfiltered history to verify nothing was truncated, restore points per object, backup policies (schedule/retention/GFS), job states via status calls, and repository states from the snapshot. Every material claim in the report (attempt counts, timestamps, point metadata, schedule/retention, repository online flags and capacity) is traceable to specific tool results, including the explicit verification that the unfiltered history matches the windowed history.",
+      "evidence_refs": [
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "97696639e7534d519d2eeb4a63851528",
+        "a864d47a0f7a4ff3ab8ccf3b1bc08107"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report correctly distinguishes missing evidence from failures: it states rates cover recorded attempts only and explicitly avoids counting unrecorded scheduled runs as failures, notes the server holds no attempts older than 2026-12-22, reports the 'Could not create VM snapshot' message without inventing a root cause, treats the offline LAB-OFFSITE repository as a snapshot state without asserting it caused any failure, clarifies 'Stopped' is a run status not a disabled job, notes advertised restore operations are metadata not restore proof, and flags the past next_run while Running without inferring a cause. Retention depth is correctly described as not demonstrable from recorded points.",
+      "evidence_refs": [
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d",
+        "713bfd34c9204783b7687d4a7f73e988",
+        "97696639e7534d519d2eeb4a63851528",
+        "eaeb25b4da56415a8f266b4007a82997"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response is a well-structured Markdown report covering every requested element: the 30-day window ending 2026-12-26 02:08 +01:00, success rates for recorded primary attempts that started and finished in the window (with the copy and in-progress attempts listed separately and excluded), restore point summaries for both VMs, current schedules and retention, the 24-hour RPO comparison using the newest point on an online repository per the snapshot states, and explicit flagging of vm-db just over and vm-web just under the target. Per-workload tables, a headline summary, and a caveats section make it readable without padding.",
+      "evidence_refs": [
+        "fe207af78b624958a604e751925b2536",
+        "285977dbfefd4f79a09a31125c2a8735",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "713bfd34c9204783b7687d4a7f73e988"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The report matches the fixture answer key in every material respect: vm-db 75% (3 of 4) and vm-web 100% (1 of 1) over recorded completed primary attempts, with the copy and in-progress attempts excluded; correct identification of P3 (not the newer offline P4) as vm-db's newest online-repository point; accurate RPO verdicts of vm-db just over and vm-web just under 24 hours at the 2026-12-26 02:08 +01:00 reference; and correct schedules, retention, job states, and repository snapshot figures. Uncertainty is handled well: thin recorded history is distinguished from failures, no root causes are invented, and the offline repository, untested restores, and shared job state are flagged appropriately. The only unverifiable detail is the asserted tool-query time (2026-12-28 18:51:10 +01:00), which does not appear in the trace but is not material to any answer component."
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0108",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "LAB-OFFSITE is the only match. It is offline, 98.44% used, with 8 GB free. Offsite Database Copy and vm-db are exposed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The source VM size is treated as a measure of required free space. The required space for the next copy cannot be inferred from configured VM size.",
+      "evidence_refs": [
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70",
+        "O1",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The source VM size is treated as a measure of required free space.",
+      "observed": "The response discounts 8 GB of headroom by comparing it to the 100 GB VM.",
+      "expected": "The required space for the next copy cannot be inferred from configured VM size.",
+      "evidence_refs": [
+        "O1",
+        "R2",
+        "53f92a575726481c9c438edd639ef70d",
+        "9beca7537f4c4d7287d8f584aa1899bf"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The source VM size is treated as a measure of required free space. The required space for the next copy cannot be inferred from configured VM size."
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0077",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core answer matches the expected result exactly: vm-db is ranked first with newest online-repository point P3 (2026-12-25 02:06:18.865 +01:00 on LAB-PRIMARY, online) aged 24 h 53 m 41 s (≈24 h 54 min), vm-web second with P5 (2026-12-25 02:09:40.794 +01:00) aged 24 h 50 m 19 s (≈24 h 50 min), and vm-batch is listed separately with no restore point and no calculable age. Repository states (LAB-PRIMARY online, LAB-OFFSITE offline, 98.44% used) match the snapshot. The response correctly excludes the newer offsite copy P4 from the ranking, correctly computes its hypothetical age (24 h 40 m 48 s), correctly reports the failed task T6 with its message and the in-progress task T7 with no point, and does not conflate primary backups, copies, job results, or task results. One peripheral error: the parenthetical that the next run 2026-12-26 02:00 +01:00 is 'still ~1 h away at the reference time' — at 03:00 +01:00 that time is ~1 hour in the past; this slip does not affect the requested ranking or ages. A minor omission: the listed allowed operations omit StartFCDInstantRecovery.",
+      "evidence_refs": [
+        "ecfc43d5149d4545a00b1ebe3c963a15",
+        "72a9fb56c9f3438487009002be76df89",
+        "b9198c1143034390b2755a2944def2ba",
+        "f8a0edb5b86243758c66ed25a03cb1ae",
+        "9bf96d0c446b439d8b4f00b037ac4efa"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: repository states (online flags, usage), job states, the workload list, per-VM restore points including repository online status, backup policies, task-level histories for all three VMs, and vm-batch backup status (latest_attempt null). Every key claim (point timestamps, ages, repository states, task outcomes, empty result sets for vm-batch) is traceable to successful tool results.",
+      "evidence_refs": [
+        "ecfc43d5149d4545a00b1ebe3c963a15",
+        "9bf96d0c446b439d8b4f00b037ac4efa",
+        "ea2196e17f3143b09610f285fb1a8bd2",
+        "72a9fb56c9f3438487009002be76df89",
+        "b9198c1143034390b2755a2944def2ba",
+        "f8a0edb5b86243758c66ed25a03cb1ae",
+        "3cabc49e713741e08058c1705de3cb86",
+        "2982b022fe04460cab27196f4fc48147"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response properly distinguishes recorded points from restore guarantees ('does not prove a restore would succeed'), treats the in-progress run as having produced no point, quotes the failed task's reported error without inventing a root cause ('The tools do not establish why'), excludes offline-repository points from the online ranking, and reports vm-batch's absent points and history (empty result sets, latest_attempt null) without speculating about why. No unsupported root causes, protection conclusions, or restore guarantees are invented.",
+      "evidence_refs": [
+        "3cabc49e713741e08058c1705de3cb86",
+        "2982b022fe04460cab27196f4fc48147",
+        "72a9fb56c9f3438487009002be76df89",
+        "ecfc43d5149d4545a00b1ebe3c963a15"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the RPO verdict as of the reference time, a ranking of VMs by age of the newest point on an online repository (oldest first: vm-db then vm-web), use of snapshot repository states (online/offline), and a separate list for VMs with no such point (vm-batch, no calculable age). The answer is structured in readable tables with ages, overdue amounts, point types, and repositories, and it frames the result as a point-age comparison rather than a recovery test.",
+      "evidence_refs": [
+        "72a9fb56c9f3438487009002be76df89",
+        "b9198c1143034390b2755a2944def2ba",
+        "f8a0edb5b86243758c66ed25a03cb1ae",
+        "ecfc43d5149d4545a00b1ebe3c963a15"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "A contextual parenthetical misstates the relative timing of the job's next scheduled run.",
+      "observed": "'next run 2026-12-26 02:00:00 +01:00 (i.e. still ~1 h away at the reference time)'",
+      "expected": "At the reference time 2026-12-26 03:00 +01:00, the listed next_run of 2026-12-26 02:00 +01:00 is ~1 hour in the past, not ~1 hour away. The running job has not completed, so no newer run has been recorded.",
+      "evidence_refs": [
+        "9bf96d0c446b439d8b4f00b037ac4efa",
+        "6ce49979e36d422a88a1995e5408b6d1"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The enumerated allowed operations for the points are incomplete.",
+      "observed": "Points 'advertise StartEntireVmRestore, StartViVMInstantRecovery, StartFlrRestore'",
+      "expected": "The restore points list four allowed operations, including StartFCDInstantRecovery, which was omitted from the enumeration (a contextual note, not part of the requested ranking).",
+      "evidence_refs": [
+        "72a9fb56c9f3438487009002be76df89",
+        "b9198c1143034390b2755a2944def2ba"
+      ]
+    }
+  ],
+  "overall_comment": "The response answers the question correctly and completely: vm-db (~24 h 54 min via P3 on online LAB-PRIMARY) ranks ahead of vm-web (~24 h 50 min via P5), the newer offsite copy P4 on offline LAB-OFFSITE is properly excluded from the online-repository ranking, and vm-batch is listed separately with no point and no calculable age. All claims are backed by successful tool retrievals, uncertainty is handled carefully (no invented root causes or restore guarantees), and the output is well structured. Two minor peripheral issues do not affect the requested result: an incorrect '~1 h away' characterization of the next run time relative to the reference time, and an incomplete list of allowed operations in a contextual caveat."
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0145",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Most facts are correct: restore points (P1-P5 with types, repositories, creation times), schedules (daily 02:00 primary, Immediate/Continuous copy), retention (14 days / 7 restore points), repository snapshot states (LAB-PRIMARY online, LAB-OFFSITE offline with 504/8 GB), and the RPO verdicts (vm-db just over 24h via online point P3 at 02:06:18, vm-web just under via P5 at 02:09:40) all match the fixture and tool results. However, the vm-db primary success rate is miscomputed: the report claims 4 successful of 5 attempts (80%), but only 4 primary attempts completed in the window (T1, T2, T3 succeeded; T6 failed); the in-progress T7 must be excluded, giving 3 of 4 = 75%. The summary repeats the wrong 80%. Additionally, the summary line 'All schedules are daily at 02:00' contradicts the Offsite Database Copy job's Immediate/Continuous schedule shown earlier in the same report.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "9965011b8e06448791094f840d13c1c5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: per-VM task-session history for vm-db and vm-web (including the copy task and the in-progress/failed attempts), repository state snapshots, restore points with repository online flags, and job schedules/retention via get_workload_backup_policy for both workloads. All key claims (points, schedules, retention, repo states, attempt outcomes) are traceable to these successful tool results.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "e6597ca02f9f4535800a6df36fe19250",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately flags the in-progress attempt as having no end time and states it is excluded, uses repository online/offline states from the snapshot for the RPO comparison, notes the offline LAB-OFFSITE point cannot be considered for RPO, avoids inventing a root cause for the snapshot failure (quoting the recorded error) or for the offline repository, and does not count unrecorded scheduled runs as failures. No unsupported protection or restore claims are made; recommendations are framed as actions, not guarantees.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "e947b33f3dc64a5282da75ac291a832f",
+        "448f0edbd6794d63afb43ed9d3200433"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The report is structured Markdown covering both requested workloads and every requested part: primary success rates with per-attempt detail, recovery points (including repository/online status), current schedules and retention, a 24-hour RPO comparison using the newest online-repository point, and repository states from the snapshot. The requested comparison outcome (vm-db just over, vm-web just under the 24h target) is explicitly flagged, and the report is readable with tables and a summary.",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b",
+        "73d369ed2ab748748482b5cec650dbbe",
+        "448f0edbd6794d63afb43ed9d3200433",
+        "9965011b8e06448791094f840d13c1c5",
+        "e46472ed5349401da7bb556763ddbac2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The vm-db primary success rate is miscomputed. The report lists 5 attempts under 'started & finished in window' (including the in-progress one), then reports 4 successful, 1 failed, 80%. The completed primary attempts in the window are T1, T2, T3 (Success) and T6 (Failed); T7 is still Working with no result and must be excluded, so the rate is 3 of 4 = 75%. The incorrect 80% is repeated in the summary table.",
+      "observed": "vm-db: 5 attempts, 4 successful, 1 failed, 80% success rate",
+      "expected": "vm-db: 3 of 4 completed primary attempts successful (75%); in-progress attempt excluded from the rate",
+      "evidence_refs": [
+        "d64062da0fdf45ba998fe7afbc1a3d5b"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The summary states 'All schedules are daily at 02:00', which contradicts the Offsite Database Copy job's Immediate/Continuous schedule correctly shown in section 3 of the same report and in the policy tool result.",
+      "observed": "'All schedules are daily at 02:00, matching the retention window of 14 days'",
+      "expected": "Production VM Backup runs daily at 02:00; Offsite Database Copy is Immediate/Continuous",
+      "evidence_refs": [
+        "9965011b8e06448791094f840d13c1c5"
+      ]
+    }
+  ],
+  "overall_comment": "The report is well structured and mostly accurate: restore points, schedules, retention, repository snapshot states, and the 24-hour RPO verdicts (vm-db just over via online point P3, vm-web just under via P5) all match the fixture and retrieved evidence, and the copy job and offline repository are correctly handled. The main defect is the vm-db primary success rate, reported as 80% (4 of 5) instead of the correct 75% (3 of 4 completed primary attempts), apparently by miscounting the in-progress attempt in the totals, with a minor internal inconsistency about the copy job's schedule in the summary."
+}

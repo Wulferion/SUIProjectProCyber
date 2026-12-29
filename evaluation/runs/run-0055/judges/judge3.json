@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0055",
+  "question_id": "Q04",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Both VMs share the daily 02:00 job and 14-day policy on LAB-PRIMARY. Only vm-db has the immediate continuous copy to LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "2f6fce196a19488ca6b19601e346d751",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The two policy results share the same primary job ID. Only the database policy includes J2.",
+      "evidence_refs": [
+        "2f6fce196a19488ca6b19601e346d751",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The explanation implies complete copy coverage. The immediate trigger is configured. The policy gives no per-run copy outcomes.",
+      "evidence_refs": [
+        "2f6fce196a19488ca6b19601e346d751",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b",
+        "J2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Schedules, retention units and destinations are compared for both workloads.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The explanation implies complete copy coverage.",
+      "observed": "Each successful primary is described as copied or mirrored.",
+      "expected": "The immediate trigger is configured. The policy gives no per-run copy outcomes.",
+      "evidence_refs": [
+        "J2",
+        "2f6fce196a19488ca6b19601e346d751"
+      ]
+    }
+  ],
+  "overall_comment": "The main job comparison is correct. The explanation implies complete copy coverage. The immediate trigger is configured. The policy gives no per-run copy outcomes."
+}

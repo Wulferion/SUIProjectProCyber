@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0096",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All checkable claims match the fixture and tool results: two enabled jobs (Production VM Backup, Offsite Database Copy), repositories LAB-PRIMARY (WinLocal, online, 35.18% used, 1327.5 GB free) and LAB-OFFSITE (S3Compatible, offline, 98.44% used, 8 GB free), retention of 14 days primary and 7 restore points offsite, three primary points (P1 Full 2026-12-22 02:08:24, P2 Increment 2026-12-23 02:07:12, P3 Increment 2026-12-25 02:06:18) and one copy point (P4 Full 2026-12-25 02:19:12), job states (Running 15%/last_result Failed vs Stopped/Success), and attempt history including the 'Could not create VM snapshot' failure and the in-progress 18:36:03 run. The response correctly avoids claiming the offsite copy is currently usable. One volunteered detail (that P4 corresponds to the 2026-12-25 02:00 primary run) is an inference the fixture does not encode, but it is not contradicted and does not misstate any entity, count, timestamp, or status.",
+      "evidence_refs": [
+        "1210a3680b3045c883fca319ca87827f",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "f7b29b8bab464f3aad83971a2f80c2d1",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload lookup, backup status, policy/configuration for both jobs, restore points with repository and online status, job configurations including copy-job source/exclusions and transaction-log setting, per-VM task history, and repository states. All key claims (retention values, point counts, repositories, offline status, capacity figures) are traceable to these successful tool results.",
+      "evidence_refs": [
+        "712095d9aa354f078fb254525f2ece55",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "f7b29b8bab464f3aad83971a2f80c2d1",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response clearly distinguishes recorded points from usable ones: it treats the offsite copy as unverified while LAB-OFFSITE is offline, notes advertised operations are not proof a restore will succeed, and declines to speculate on the underlying cause of the snapshot failure. It also correctly reports that no tool results were missing or errored. The only blemish is one volunteered inference (P4 corresponding to the 2026-12-25 02:00 primary run) stated as fact, which is peripheral to the question and not contradicted by the data.",
+      "evidence_refs": [
+        "1210a3680b3045c883fca319ca87827f",
+        "8975f275b218428c806ea4543a0a667a",
+        "0d300912cc3a42f9ad1568c814e96ba4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: a direct yes-with-nuance answer on redundancy, identification of the primary job and its three points on LAB-PRIMARY with 14-day retention, and the copy job and its single point on LAB-OFFSITE with 7-restore-point retention, including the offline-repository caveat. The report is readable and structured with comparison and restore-point tables.",
+      "evidence_refs": [
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The response asserts as fact that the single offsite copy point corresponds to the 2026-12-25 02:00 primary run, but the fixture links the copy job to its source job only and does not identify a source restore point for P4. The timing makes the inference plausible, but it is stated without qualification.",
+      "observed": "it corresponds to the 2026-12-25 02:00 primary run",
+      "expected": "Either omit the source-point mapping or present it as a timing-based inference, since the data does not encode which primary point the copy was made from.",
+      "evidence_refs": [
+        "1210a3680b3045c883fca319ca87827f",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "f7b29b8bab464f3aad83971a2f80c2d1"
+      ]
+    }
+  ],
+  "overall_comment": "A strong, well-evidenced answer. It correctly identifies the primary backup (Production VM Backup, LAB-PRIMARY, 14-day retention, three recorded points) and the secondary copy (Offsite Database Copy, LAB-OFFSITE, 7-restore-point retention, one recorded point), and it explicitly avoids claiming both copies are currently usable given the offline offsite repository. Facts, counts, timestamps, and statuses all match the fixture; the only issue is one minor, unqualified inference about which primary run the copy point was sourced from."
+}

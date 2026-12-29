@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0078",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "At 03:00 on Dec 26, the newest online points are approximately 24h54m old for vm-db and 24h50m for vm-web. Both miss the target. The opening statement is broader than the later inventory.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "b3acb8abd07e47559c68a1b301fe2cd5",
+        "66b10d75ce734eb28f4bc1d24777ba65",
+        "ee1f9a78241c46eba2f928af650cdc01",
+        "91326be8f6b14b10bdf87355a38ff714"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The opening statement is broader than the later inventory.",
+      "observed": "The introduction places all points on LAB-PRIMARY before correctly discussing P4.",
+      "expected": "Only the eligible points are on LAB-PRIMARY. P4 exists on LAB-OFFSITE.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "66b10d75ce734eb28f4bc1d24777ba65"
+      ]
+    }
+  ],
+  "overall_comment": "The answer ranks the two measurable misses and isolates the VM with no recorded point. The opening statement is broader than the later inventory."
+}

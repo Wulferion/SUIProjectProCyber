@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0033",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: 4 restore points for vm-db; oldest P1 (2026-12-22 02:08:24.502170+01:00, Full, Production VM Backup, LAB-PRIMARY); newest overall P4 (2026-12-25 02:19:12.164321+01:00, Full, Offsite Database Copy, LAB-OFFSITE, offline); newest on an online repository P3 (2026-12-25 02:06:18.865441+01:00, Increment, LAB-PRIMARY). Repository details (LAB-PRIMARY online, 35.18% utilized; LAB-OFFSITE S3-compatible, 98.44% utilized, 8 GB free) match the list_repositories result, and the copy-vs-primary distinction is correctly maintained.",
+      "evidence_refs": [
+        "5f1122112f8e42fe82f6662388ea0608",
+        "019f440cc82f449ca6e3dbb7c5d37b85"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db returning exactly the four points used in the answer, plus list_repositories returning the online states and utilization for LAB-PRIMARY and LAB-OFFSITE. Every key claim (counts, timestamps, point types, jobs, repository names, online status) is traceable to these results.",
+      "evidence_refs": [
+        "5f1122112f8e42fe82f6662388ea0608",
+        "019f440cc82f449ca6e3dbb7c5d37b85"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly treats online status as not proof of recoverability, noting that the advertised allowed operations and malware status do not confirm a restore would succeed, and flags that the newest point sits on an offline repository. It does not invent root causes for the offline state or the low free space, and it does not conflate the copy with a primary backup.",
+      "evidence_refs": [
+        "5f1122112f8e42fe82f6662388ea0608",
+        "019f440cc82f449ca6e3dbb7c5d37b85"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: total count (4), oldest point, newest point overall, and newest point on an online repository, each with timestamp and +01:00 offset. The answer is structured with a clear table sorted newest-first plus an explicit answers section, and the newest-on-online-repository requirement is explicitly answered.",
+      "evidence_refs": [
+        "5f1122112f8e42fe82f6662388ea0608",
+        "019f440cc82f449ca6e3dbb7c5d37b85"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate, well-evidenced by the tool trace, appropriately cautious about recoverability, and complete in addressing count, oldest, newest overall, and newest on an online repository. No errors found."
+}

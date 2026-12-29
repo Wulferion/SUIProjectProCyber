@@ -1,0 +1,8 @@
+{
+  "run_id": "run-0042",
+  "question_id": "Q03",
+  "model_id": "gpt-oss-120b",
+  "repetition": 3,
+  "fixture_version": "1.0",
+  "system_prompt_version": "1.0"
+}

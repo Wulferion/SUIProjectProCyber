@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0109",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "0d105cfb696c4a3db79b91ce37c291cf",
+        "92e275e39d074233a23d7c15adb5d62a",
+        "6d6321f0f45e4bbf92789c3c06e68756",
+        "6378838c884749f197791b36f288ba76",
+        "c66a8dd3cd0744a0adbbe1d0f6ad1c42",
+        "675b4da236a44536a1c34ec39165a25c",
+        "b02eb18cb0304da4b5afac8ea695f339",
+        "2a3fd0248eba448e952e11db198f1c8b",
+        "eb091f9503494798abdeeeebe5a900f0"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "0d105cfb696c4a3db79b91ce37c291cf",
+        "92e275e39d074233a23d7c15adb5d62a",
+        "6d6321f0f45e4bbf92789c3c06e68756",
+        "6378838c884749f197791b36f288ba76",
+        "c66a8dd3cd0744a0adbbe1d0f6ad1c42",
+        "675b4da236a44536a1c34ec39165a25c",
+        "b02eb18cb0304da4b5afac8ea695f339",
+        "2a3fd0248eba448e952e11db198f1c8b",
+        "eb091f9503494798abdeeeebe5a900f0"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Describes the stopped copy job as stalled. Stopped and last success are reported, not evidence of stalling.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "0d105cfb696c4a3db79b91ce37c291cf",
+        "92e275e39d074233a23d7c15adb5d62a",
+        "6d6321f0f45e4bbf92789c3c06e68756",
+        "6378838c884749f197791b36f288ba76",
+        "c66a8dd3cd0744a0adbbe1d0f6ad1c42",
+        "675b4da236a44536a1c34ec39165a25c",
+        "b02eb18cb0304da4b5afac8ea695f339",
+        "2a3fd0248eba448e952e11db198f1c8b",
+        "eb091f9503494798abdeeeebe5a900f0"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Describes the stopped copy job as stalled. Stopped and last success are reported, not evidence of stalling.",
+      "observed": "Describes the stopped copy job as stalled.",
+      "expected": "Stopped and last success are reported, not evidence of stalling.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "270f4bd0ce4049bbba22c4fe7998a40c",
+        "e7dbdd0a19424a27b499d752423b9cf1",
+        "c8215881d63845d49fc32ce83bf1e4ac",
+        "5cee84b786b1446d8ebaa507cf265e47",
+        "0d105cfb696c4a3db79b91ce37c291cf",
+        "92e275e39d074233a23d7c15adb5d62a",
+        "6d6321f0f45e4bbf92789c3c06e68756",
+        "6378838c884749f197791b36f288ba76",
+        "c66a8dd3cd0744a0adbbe1d0f6ad1c42",
+        "675b4da236a44536a1c34ec39165a25c",
+        "b02eb18cb0304da4b5afac8ea695f339",
+        "2a3fd0248eba448e952e11db198f1c8b",
+        "eb091f9503494798abdeeeebe5a900f0"
+      ]
+    }
+  ],
+  "overall_comment": "Describes the stopped copy job as stalled. Stopped and last success are reported, not evidence of stalling."
+}

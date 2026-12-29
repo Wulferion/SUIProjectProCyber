@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0055",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: both VMs are in the Production VM Backup job (type Backup) with a daily 02:00 Mon-Sun schedule, 14-day (Days) retention, and LAB-PRIMARY (ID 40000000-0000-4000-8000-000000000001) as destination. Only vm-db is covered by the Offsite Database Copy (BackupCopy, enabled) with Immediate/Continuous schedule, 7 restore-points retention, on LAB-OFFSITE (ID 40000000-0000-4000-8000-000000000002). vm-web correctly shown without a copy job. No conflation of jobs, backups, or task results.",
+      "evidence_refs": [
+        "2f6fce196a19488ca6b19601e346d751",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful workload lookups for both VMs and per-workload policy retrievals (get_workload_backup_policy) returning schedules, retention policies, and repository IDs/names. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "fda3c4d32cfc40b59a26b241c76f04e9",
+        "2f6fce196a19488ca6b19601e346d751",
+        "50f620e2c29743cd861e65d20ed4dd64",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response reports only what the retrieved configuration shows, does not invent protection status, restore guarantees, or causes, and does not add unsupported caveats. The absence of a copy job for vm-web is stated from the job membership result rather than guessed.",
+      "evidence_refs": [
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested comparison dimensions (schedule, retention, repository destinations) are addressed for both workloads, including the copy-job differences, in a clear side-by-side table plus summary. No requested element is missing.",
+      "evidence_refs": [
+        "2f6fce196a19488ca6b19601e346d751",
+        "8c32dc8f4dff44d99ee738f7c6c2ff3b"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately compares schedules, retention, and repository destinations for vm-db and vm-web, fully supported by successful tool retrievals, with a clear tabular format and no unsupported claims."
+}

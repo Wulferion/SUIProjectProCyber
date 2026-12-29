@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0015",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The answer states the last successful primary backup task for vm-db finished on 2026-12-25 at 02:07:09 +01:00, exactly matching expected task T3 (end_time 2026-12-25T02:07:09.886090+01:00 in the tool result). It correctly distinguishes the primary backup (BackupJob, backup_kind 'primary') from the later offsite copy (BackupCopyJob ending 02:20:17), correctly reports the failed 06:01–06:04 primary run with the 'Could not create VM snapshot' message, and correctly labels the 18:36 run as Working with no result. Restore point ID 50000000-0000-4000-8000-000000000003 and ~6 minute duration (00:06:05) also match the fixture. No conflation of restore-point creation time or copy completion with the task end time.",
+      "evidence_refs": [
+        "call 0c77b221902449cf9db081130c42613f",
+        "task 80000000-0000-4000-8000-000000000003",
+        "task 80000000-0000-4000-8000-000000000005",
+        "task 80000000-0000-4000-8000-000000000006",
+        "task 80000000-0000-4000-8000-000000000007"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_history call for vm-db, including paginated taskSessions retrieval filtered to vm-db/Backup (requests 239-240, status 200) and per-session detail fetches (requests 241-246, status 200). The returned tool result contains the T3 record with the exact end time, restore point, job type, and backup kind, and all key claims in the answer are traceable to this result.",
+      "evidence_refs": [
+        "call 0c77b221902449cf9db081130c42613f",
+        "request 239",
+        "request 240",
+        "request 244"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly treats the 18:36 run as in progress (Working, no end time or result) rather than inferring an outcome, reports the failed run with its actual error message without inventing a root cause, and makes no unsupported claims about protection or restore guarantees. No caveats beyond the question were required.",
+      "evidence_refs": [
+        "task 80000000-0000-4000-8000-000000000006",
+        "task 80000000-0000-4000-8000-000000000007"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question's single request (finish time of the last successful primary backup task) is answered directly and precisely with date, time, and timezone. The supplementary table of subsequent/related runs is accurate, clearly labeled (primary vs copy, success/failed/in progress), and readable, without padding.",
+      "evidence_refs": [
+        "call 0c77b221902449cf9db081130c42613f"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer gives the exact expected result (2026-12-25 02:07:09 +01:00, task T3), correctly disambiguating the primary backup from the offsite copy, the failed snapshot-error run, and the currently working run. All claims are supported by the successful tool retrieval in the trace; no factual or evidentiary issues found."
+}

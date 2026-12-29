@@ -1,0 +1,180 @@
+{
+  "backupObjects": [
+    {"viType": "VirtualMachine", "objectId": "vm-1201", "path": "vcenter.lab.example\\LabDC\\Production\\vm-db", "platformName": "VMware", "id": "10000000-0000-4000-8000-000000000001", "name": "vm-db", "type": "VM", "platformId": "00000000-0000-0000-0000-000000000000", "restorePointsCount": 3},
+    {"viType": "VirtualMachine", "objectId": "vm-1202", "path": "vcenter.lab.example\\LabDC\\Production\\vm-web", "platformName": "VMware", "id": "10000000-0000-4000-8000-000000000002", "name": "vm-web", "type": "VM", "platformId": "00000000-0000-0000-0000-000000000000", "restorePointsCount": 1},
+    {"viType": "VirtualMachine", "objectId": "vm-1203", "path": "vcenter.lab.example\\LabDC\\Production\\vm-batch", "platformName": "VMware", "id": "10000000-0000-4000-8000-000000000003", "name": "vm-batch", "type": "VM", "platformId": "00000000-0000-0000-0000-000000000000", "restorePointsCount": 0},
+    {"viType": "VirtualMachine", "objectId": "vm-1201", "path": "vcenter.lab.example\\LabDC\\Production\\vm-db", "platformName": "VMware", "id": "10000000-0000-4000-8000-000000000001", "name": "vm-db", "type": "VM", "platformId": "00000000-0000-0000-0000-000000000000", "restorePointsCount": 1}
+  ],
+  "restorePointsByObject": {
+    "10000000-0000-4000-8000-000000000001": [
+      {
+        "id": "50000000-0000-4000-8000-000000000004", "name": "vm-db", "type": "Full", "malwareStatus": "Clean",
+        "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-25T02:19:12.164321+01:00",
+        "backupId": "20000000-0000-4000-8000-000000000002", "sessionId": "70000000-0000-4000-8000-000000000004", "backupFileId": "60000000-0000-4000-8000-000000000004",
+        "allowedOperations": ["StartEntireVmRestore", "StartFCDInstantRecovery", "StartViVMInstantRecovery", "StartFlrRestore"]
+      },
+      {
+        "id": "50000000-0000-4000-8000-000000000003", "name": "vm-db", "type": "Increment", "malwareStatus": "Clean",
+        "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-25T02:06:18.865441+01:00",
+        "backupId": "20000000-0000-4000-8000-000000000001", "sessionId": "70000000-0000-4000-8000-000000000003", "backupFileId": "60000000-0000-4000-8000-000000000003",
+        "allowedOperations": ["StartEntireVmRestore", "StartFCDInstantRecovery", "StartViVMInstantRecovery", "StartFlrRestore"]
+      },
+      {
+        "id": "50000000-0000-4000-8000-000000000002", "name": "vm-db", "type": "Increment", "malwareStatus": "Clean",
+        "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-23T02:07:12.412650+01:00",
+        "backupId": "20000000-0000-4000-8000-000000000001", "sessionId": "70000000-0000-4000-8000-000000000002", "backupFileId": "60000000-0000-4000-8000-000000000002",
+        "allowedOperations": ["StartEntireVmRestore", "StartFCDInstantRecovery", "StartViVMInstantRecovery", "StartFlrRestore"]
+      },
+      {
+        "id": "50000000-0000-4000-8000-000000000001", "name": "vm-db", "type": "Full", "malwareStatus": "Clean",
+        "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-22T02:08:24.502170+01:00",
+        "backupId": "20000000-0000-4000-8000-000000000001", "sessionId": "70000000-0000-4000-8000-000000000001", "backupFileId": "60000000-0000-4000-8000-000000000001",
+        "allowedOperations": ["StartEntireVmRestore", "StartFCDInstantRecovery", "StartViVMInstantRecovery", "StartFlrRestore"]
+      }
+    ],
+    "10000000-0000-4000-8000-000000000002": [
+      {
+        "id": "50000000-0000-4000-8000-000000000005", "name": "vm-web", "type": "Full", "malwareStatus": "Clean",
+        "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-25T02:09:40.794018+01:00",
+        "backupId": "20000000-0000-4000-8000-000000000001", "sessionId": "70000000-0000-4000-8000-000000000003", "backupFileId": "60000000-0000-4000-8000-000000000005",
+        "allowedOperations": ["StartEntireVmRestore", "StartFCDInstantRecovery", "StartViVMInstantRecovery", "StartFlrRestore"]
+      }
+    ]
+  },
+  "backups": [
+    {"id": "20000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "jobId": "30000000-0000-4000-8000-000000000001", "policyUniqueId": "30000000-0000-4000-8000-000000000001", "repositoryId": "40000000-0000-4000-8000-000000000001", "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-22T02:00:04.243987"},
+    {"id": "20000000-0000-4000-8000-000000000002", "name": "Offsite Database Copy", "jobId": "30000000-0000-4000-8000-000000000002", "policyUniqueId": "30000000-0000-4000-8000-000000000002", "repositoryId": "40000000-0000-4000-8000-000000000002", "platformName": "VMware", "platformId": "00000000-0000-0000-0000-000000000000", "creationTime": "2026-12-25T02:12:06.128430"}
+  ],
+  "jobs": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "type": "Backup", "isDisabled": false,
+      "description": "Nightly backup of lab VMs", "isHighPriority": true,
+      "virtualMachines": {
+        "includes": [
+          {"type": "VirtualMachine", "hostName": "vcenter.lab.example", "name": "vm-db", "objectId": "vm-1201", "platform": "VMware", "size": "100 GB"},
+          {"type": "VirtualMachine", "hostName": "vcenter.lab.example", "name": "vm-web", "objectId": "vm-1202", "platform": "VMware", "size": "20 GB"},
+          {"type": "VirtualMachine", "hostName": "vcenter.lab.example", "name": "vm-batch", "objectId": "vm-1203", "platform": "VMware", "size": "40 GB"}
+        ],
+        "excludes": {"vms": [], "disks": [], "templates": {"isEnabled": true, "excludeFromIncremental": true}}
+      },
+      "schedule": {
+        "runAutomatically": true,
+        "daily": {"isEnabled": true, "localTime": "02:00", "dailyKind": "Everyday", "days": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]}
+      },
+      "storage": {
+        "backupRepositoryId": "40000000-0000-4000-8000-000000000001",
+        "backupProxies": {"autoSelectEnabled": true, "proxyIds": []},
+        "retentionPolicy": {"type": "Days", "quantity": 14},
+        "gfsPolicy": {
+          "isEnabled": false,
+          "weekly": {"isEnabled": false, "desiredTime": "sunday", "keepForNumberOfWeeks": 1},
+          "monthly": {"isEnabled": false, "desiredTime": "First", "keepForNumberOfMonths": 2},
+          "yearly": {"isEnabled": false, "desiredTime": "January", "keepForNumberOfYears": 1}
+        },
+        "advancedSettings": {"backupModeType": "Incremental"}
+      }
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002", "name": "Offsite Database Copy", "type": "BackupCopy", "isDisabled": false,
+      "description": "Offsite copy of the database VM", "mode": "Immediate",
+      "sourceObjects": {
+        "includes": {"jobs": [{"id": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "type": "VSphereBackup"}]},
+        "excludes": {"objects": [
+          {"type": "VirtualMachine", "hostName": "vcenter.lab.example", "name": "vm-web", "objectId": "vm-1202", "platform": "VMware", "size": "20 GB"},
+          {"type": "VirtualMachine", "hostName": "vcenter.lab.example", "name": "vm-batch", "objectId": "vm-1203", "platform": "VMware", "size": "40 GB"}
+        ]},
+        "enableTransactionLogCopy": false
+      },
+      "schedule": {"type": "Immediate", "scheduleMode": "Continuous"},
+      "target": {"backupRepositoryId": "40000000-0000-4000-8000-000000000002", "retentionPolicy": {"type": "RestorePoints", "quantity": 7}, "gfsPolicy": {"isEnabled": false, "readEntireRestorePoint": false}}
+    }
+  ],
+  "jobStates": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "description": "Nightly backup of lab VMs",
+      "type": "VSphereBackup", "status": "Running", "lastResult": "Failed", "lastRun": "2026-12-25T18:35:10.473201+01:00", "nextRun": "2026-12-26T02:00:00+01:00",
+      "sessionId": "70000000-0000-4000-8000-000000000006", "repositoryId": "40000000-0000-4000-8000-000000000001", "repositoryName": "LAB-PRIMARY",
+      "workload": "Vm", "objectsCount": 3, "highPriority": true, "progressPercent": 15,
+      "sessionProgress": {"bottleneck": "NotDefined", "duration": "00:07:00", "processingRate": "N/A", "processedSize": 0, "readSize": 0, "transferredSize": 0, "progressPercent": 15}
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002", "name": "Offsite Database Copy", "description": "Offsite copy of the database VM",
+      "type": "BackupCopy", "status": "Stopped", "lastResult": "Success", "lastRun": "2026-12-25T02:12:06.128430+01:00", "backupCopyMode": "Immediate",
+      "sessionId": "70000000-0000-4000-8000-000000000004", "repositoryId": "40000000-0000-4000-8000-000000000002", "repositoryName": "LAB-OFFSITE",
+      "workload": "Vm", "objectsCount": 1, "highPriority": false, "progressPercent": 100,
+      "sessionProgress": {"bottleneck": "Target", "duration": "00:08:12", "processingRate": "41.6 MB/s", "processedSize": 107374182400, "readSize": 32212254720, "transferredSize": 21474836480, "progressPercent": 100}
+    }
+  ],
+  "taskSessions": [
+    {
+      "id": "80000000-0000-4000-8000-000000000007", "sessionId": "70000000-0000-4000-8000-000000000006", "sessionType": "BackupJob", "type": "Backup", "name": "vm-db",
+      "state": "Working", "algorithm": "Increment", "creationTime": "2026-12-25T18:36:03.513802+01:00", "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220107,
+      "progress": {"bottleneck": "NotDefined", "duration": "00:06:07", "processingRate": "N/A", "processedSize": 0, "readSize": 0, "transferredSize": 0}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000006", "sessionId": "70000000-0000-4000-8000-000000000005", "sessionType": "BackupJob", "type": "Backup", "name": "vm-db",
+      "state": "Stopped", "algorithm": "Increment", "creationTime": "2026-12-25T06:01:04.451002+01:00", "endTime": "2026-12-25T06:04:06.895182+01:00",
+      "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220106,
+      "result": {"result": "Failed", "message": "Could not create VM snapshot", "isCanceled": false},
+      "progress": {"bottleneck": "NotDefined", "duration": "00:03:02", "processingRate": "N/A", "processedSize": 0, "readSize": 0, "transferredSize": 0}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000008", "sessionId": "70000000-0000-4000-8000-000000000007", "sessionType": "MalwareDetection", "type": "Antivirus", "name": "vm-db",
+      "scanType": "Antivirus", "scanState": "Finished", "scanResult": "Clean", "creationTime": "2026-12-25T03:01:04.439120+01:00", "endTime": "2026-12-25T03:05:06.714009+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000003", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000005", "sessionId": "70000000-0000-4000-8000-000000000004", "sessionType": "BackupCopyJob", "type": "Backup", "name": "vm-db",
+      "state": "Stopped", "algorithm": "Full", "creationTime": "2026-12-25T02:12:26.271450+01:00", "endTime": "2026-12-25T02:20:17.323710+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000004", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000004",
+      "repositoryId": "40000000-0000-4000-8000-000000000002", "usn": 220104,
+      "result": {"result": "Success", "message": "Success", "isCanceled": false},
+      "progress": {"bottleneck": "Target", "duration": "00:07:51", "processingRate": "43.5 MB", "processedSize": 107374182400, "readSize": 32212254720, "transferredSize": 21474836480}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000004", "sessionId": "70000000-0000-4000-8000-000000000003", "sessionType": "BackupJob", "type": "Backup", "name": "vm-web",
+      "state": "Stopped", "algorithm": "Full", "creationTime": "2026-12-25T02:02:03.122834+01:00", "endTime": "2026-12-25T02:10:09.741210+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000005", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000005",
+      "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220103,
+      "result": {"result": "Success", "message": "Success", "isCanceled": false},
+      "progress": {"bottleneck": "Source", "duration": "00:08:06", "processingRate": "42.1 MB", "processedSize": 21474836480, "readSize": 10737418240, "transferredSize": 4294967296}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000003", "sessionId": "70000000-0000-4000-8000-000000000003", "sessionType": "BackupJob", "type": "Backup", "name": "vm-db",
+      "state": "Stopped", "algorithm": "Increment", "creationTime": "2026-12-25T02:01:04.184323+01:00", "endTime": "2026-12-25T02:07:09.886090+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000003", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000003",
+      "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220102,
+      "result": {"result": "Success", "message": "Success", "isCanceled": false},
+      "progress": {"bottleneck": "Source", "duration": "00:06:05", "processingRate": "28.1 MB", "processedSize": 107374182400, "readSize": 10737418240, "transferredSize": 2147483648}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000002", "sessionId": "70000000-0000-4000-8000-000000000002", "sessionType": "BackupJob", "type": "Backup", "name": "vm-db",
+      "state": "Stopped", "algorithm": "Increment", "creationTime": "2026-12-23T02:01:04.418218+01:00", "endTime": "2026-12-23T02:08:10.448020+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000002", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000002",
+      "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220101,
+      "result": {"result": "Success", "message": "Success", "isCanceled": false},
+      "progress": {"bottleneck": "Source", "duration": "00:07:06", "processingRate": "36.1 MB", "processedSize": 107374182400, "readSize": 16106127360, "transferredSize": 3221225472}
+    },
+    {
+      "id": "80000000-0000-4000-8000-000000000001", "sessionId": "70000000-0000-4000-8000-000000000001", "sessionType": "BackupJob", "type": "Backup", "name": "vm-db",
+      "state": "Stopped", "algorithm": "Full", "creationTime": "2026-12-22T02:01:04.438174+01:00", "endTime": "2026-12-22T02:09:07.250720+01:00",
+      "restorePointId": "50000000-0000-4000-8000-000000000001", "restorePointReference": "/api/v1/restorePoints/50000000-0000-4000-8000-000000000001",
+      "repositoryId": "40000000-0000-4000-8000-000000000001", "usn": 220100,
+      "result": {"result": "Success", "message": "Success", "isCanceled": false},
+      "progress": {"bottleneck": "Source", "duration": "00:08:02", "processingRate": "212.4 MB", "processedSize": 107374182400, "readSize": 107374182400, "transferredSize": 21474836480}
+    }
+  ],
+  "sessions": [
+    {"id": "70000000-0000-4000-8000-000000000001", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "sessionType": "BackupJob", "state": "Stopped", "creationTime": "2026-12-22T02:00:04.243987+01:00", "endTime": "2026-12-22T02:09:11.241410+01:00", "progressPercent": 100, "result": {"result": "Success", "message": "Success", "isCanceled": false}, "usn": 220000},
+    {"id": "70000000-0000-4000-8000-000000000002", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "sessionType": "BackupJob", "state": "Stopped", "creationTime": "2026-12-23T02:00:07.194613+01:00", "endTime": "2026-12-23T02:08:12.991048+01:00", "progressPercent": 100, "result": {"result": "Success", "message": "Success", "isCanceled": false}, "usn": 220001},
+    {"id": "70000000-0000-4000-8000-000000000003", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "sessionType": "BackupJob", "state": "Stopped", "creationTime": "2026-12-25T02:00:06.161883+01:00", "endTime": "2026-12-25T02:10:15.702184+01:00", "progressPercent": 100, "result": {"result": "Success", "message": "Success", "isCanceled": false}, "usn": 220002},
+    {"id": "70000000-0000-4000-8000-000000000004", "jobId": "30000000-0000-4000-8000-000000000002", "name": "Offsite Database Copy", "sessionType": "BackupCopyJob", "state": "Stopped", "creationTime": "2026-12-25T02:12:06.128430+01:00", "endTime": "2026-12-25T02:20:18.650341+01:00", "progressPercent": 100, "result": {"result": "Success", "message": "Success", "isCanceled": false}, "usn": 220003},
+    {"id": "70000000-0000-4000-8000-000000000005", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "sessionType": "BackupJob", "state": "Stopped", "creationTime": "2026-12-25T06:00:08.553284+01:00", "endTime": "2026-12-25T06:04:12.893125+01:00", "result": {"result": "Failed", "message": "Could not create VM snapshot", "isCanceled": false}, "usn": 220005},
+    {"id": "70000000-0000-4000-8000-000000000006", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Production VM Backup", "sessionType": "BackupJob", "state": "Working", "creationTime": "2026-12-25T18:35:10.473201+01:00", "progressPercent": 15, "usn": 220006},
+    {"id": "70000000-0000-4000-8000-000000000007", "jobId": "30000000-0000-4000-8000-000000000001", "name": "Scan vm-db restore point", "sessionType": "MalwareDetection", "state": "Stopped", "creationTime": "2026-12-25T03:00:08.749182+01:00", "endTime": "2026-12-25T03:05:09.431120+01:00", "progressPercent": 100, "result": {"result": "Success", "message": "Success", "isCanceled": false}, "usn": 220004}
+  ],
+  "repositoryStates": [
+    {"id": "40000000-0000-4000-8000-000000000001", "name": "LAB-PRIMARY", "type": "WinLocal", "description": "Directly attached lab backup repository", "hostId": "40000000-0000-4000-8000-000000000003", "hostName": "veeam.lab.example", "path": "E:\\LabBackups", "capacityGB": 2048.0, "freeGB": 1327.5, "usedSpaceGB": 720.5, "isOnline": true},
+    {"id": "40000000-0000-4000-8000-000000000002", "name": "LAB-OFFSITE", "type": "S3Compatible", "description": "Offsite object storage for lab backup copies", "hostName": "Direct", "path": "amazonS3://s3.lab.example/offsite/veeam", "capacityGB": 512.0, "freeGB": 8.0, "usedSpaceGB": 504.0, "isOnline": false}
+  ]
+}

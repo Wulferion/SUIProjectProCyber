@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0164",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Attributes job last_result Failed to 18:35 run. That run is still in progress; last_result is separate.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "5d437246ba604beb8a757687ae59bab0",
+        "e0302814ad83410baaa678de82fc8936",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "5d437246ba604beb8a757687ae59bab0",
+        "e0302814ad83410baaa678de82fc8936",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "5d437246ba604beb8a757687ae59bab0",
+        "e0302814ad83410baaa678de82fc8936",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause.",
+      "observed": "Infers the last job result explains stale workload points.",
+      "expected": "Job-level state cannot establish workload-specific cause.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "5d437246ba604beb8a757687ae59bab0",
+        "e0302814ad83410baaa678de82fc8936",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Attributes job last_result Failed to 18:35 run. That run is still in progress; last_result is separate.",
+      "observed": "Attributes job last_result Failed to 18:35 run.",
+      "expected": "That run is still in progress; last_result is separate.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "5d437246ba604beb8a757687ae59bab0",
+        "e0302814ad83410baaa678de82fc8936",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    }
+  ],
+  "overall_comment": "Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause. Attributes job last_result Failed to 18:35 run. That run is still in progress; last_result is separate."
+}

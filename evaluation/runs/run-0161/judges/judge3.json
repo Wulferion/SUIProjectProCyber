@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0161",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Only vm-db crosses the cutoff. P3 is about 101 seconds over, P5 about 101 seconds under, and vm-batch has no point.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "c5a0c3a88f114d2aa385e14add7a3623",
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "c5a0c3a88f114d2aa385e14add7a3623",
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The report conflates the age reference with the observation time. The snapshot supplies the states. Dec 26 at 02:08 is the comparison time only.",
+      "evidence_refs": [
+        "c5a0c3a88f114d2aa385e14add7a3623",
+        "c2c02d67f4ea4e2eb7f104c81f8cb475",
+        "8233c62e8b7a4688a38c30763d935357",
+        "ad300983b5824b4b80cdbb7378dc0ea7",
+        "R1",
+        "R2",
+        "cbd8a080654a48a6afe2f641c547b1cb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The report conflates the age reference with the observation time.",
+      "observed": "It claims all data were taken at the requested instant.",
+      "expected": "The snapshot supplies the states. Dec 26 at 02:08 is the comparison time only.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "cbd8a080654a48a6afe2f641c547b1cb"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The report conflates the age reference with the observation time. The snapshot supplies the states. Dec 26 at 02:08 is the comparison time only."
+}

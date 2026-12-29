@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0086",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "At 03:00 on Dec 26, the newest online points are approximately 24h54m old for vm-db and 24h50m for vm-web. Both miss the target. The web age is slightly high.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "1af3f01826334b98bf0f350255997856",
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "1af3f01826334b98bf0f350255997856",
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "1af3f01826334b98bf0f350255997856",
+        "1beb89b7e4984f6690c9cd75c27024c3",
+        "b0b27c7b2bc14f88b306f9b80bc67b09",
+        "c1d7a7c4bd7343c998f7e5b0465fe711"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The web age is slightly high.",
+      "observed": "24h51m for vm-web.",
+      "expected": "P5 is about 24h50m19s old. The order and verdict are unchanged.",
+      "evidence_refs": [
+        "P5",
+        "b0b27c7b2bc14f88b306f9b80bc67b09"
+      ]
+    }
+  ],
+  "overall_comment": "The answer ranks the two measurable misses and isolates the VM with no recorded point. The web age is slightly high."
+}

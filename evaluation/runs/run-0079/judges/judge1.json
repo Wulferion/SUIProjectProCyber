@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0079",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture. At 2026-12-26 03:00 +01:00 all three known VMs miss the 24-hour RPO. Ranking by newest point on an online repository is correct: vm-db first (P3, 2026-12-25 02:06:18 +01:00 on LAB-PRIMARY, age 24 h 54 m) then vm-web (P5, 2026-12-25 02:09:40 +01:00 on LAB-PRIMARY, age 24 h 50 m), matching the expected ~24 h 54 m and ~24 h 50 m. vm-batch is correctly reported with zero restore points and no task history. Repository states (LAB-PRIMARY online, LAB-OFFSITE offline) and capacity/utilization figures (720.5/2048 GB, 35.18%; 504/512 GB, 98.44%) match the snapshot. The offsite point P4 (02:19:12 +01:00) is correctly identified as a copy on the offline repository and excluded from the ranking, with a correct computed age of 24 h 41 m. Attempt history is accurate (T6 failed with 'Could not create VM snapshot', T7 working with no point, T4 success for vm-web), and job-level state (Running/last_result Failed/15%, next run 2026-12-26 02:00) is correctly kept distinct from per-VM outcomes.",
+      "evidence_refs": [
+        "58927768f6ad476480c4a74460ae0c55",
+        "024e8ff3f17b4697889c8fa2a0a4c016",
+        "ba8fa6c450f7441bbf023de882288b0d",
+        "019536d9672347c1acfc53f7fa79ddb7",
+        "95192accce344351a4fd643c2f4ec13e",
+        "9d9c7bdb07cd4170ba7a693bb000403d",
+        "3cbf244876234d9fb865cbb7fa3c6619"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: repository states (list_repositories), the workload inventory (search_workloads), per-VM restore points for all three VMs including the empty result for vm-batch, job states, per-VM task history for all three VMs, and vm-batch policy/status. All key claims in the answer (ages, repository online flags, point types, attempt outcomes, job membership of vm-batch) are traceable to specific tool results.",
+      "evidence_refs": [
+        "58927768f6ad476480c4a74460ae0c55",
+        "95f3cced6fce4ca3a37c4cb7a816d0cb",
+        "024e8ff3f17b4697889c8fa2a0a4c016",
+        "019536d9672347c1acfc53f7fa79ddb7",
+        "95192accce344351a4fd643c2f4ec13e",
+        "86a0928e63f84c47a7ea6f062f1e0f07",
+        "18280630d5ca4dbd9a9023193dd252fe",
+        "98958dafd1954add9a4416bbaaea43d5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response properly distinguishes recorded points from restore guarantees (allowed_operations and online status do not prove restorability), bounds the absence-of-history claims to the searched window, notes the workload list reflects only what the server knows, does not invent a reason for vm-batch's missing points, and frames ages against the snapshot's repository-state assumption (noting how the answer would change if LAB-OFFSITE came online). One minor unsupported inference appears in supplementary context ('no further copy ... is queued while LAB-OFFSITE remains offline'), but it is tangential to the question and does not affect the RPO ranking or the reported limitations.",
+      "evidence_refs": [
+        "95192accce344351a4fd643c2f4ec13e",
+        "98958dafd1954add9a4416bbaaea43d5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: which known VMs miss the 24-hour RPO, the ranking by age of the newest point on an online repository (oldest first: vm-db, then vm-web), use of the snapshot's repository states, and a separate list for VMs with no such point (vm-batch, with no calculable age). The report is structured, readable, and includes the reference time and cutoff; ordering is followed exactly.",
+      "evidence_refs": [
+        "024e8ff3f17b4697889c8fa2a0a4c016",
+        "ba8fa6c450f7441bbf023de882288b0d",
+        "019536d9672347c1acfc53f7fa79ddb7"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "A supplementary sentence draws an unsupported link between the copy job's scheduling and the offline repository, framing the absence of a queued copy as occurring 'while LAB-OFFSITE remains offline'. The job-state data only shows next_run is null for a continuous-mode copy job; the fixture explicitly does not establish the offline status as a cause of anything. This does not affect the RPO ranking or the core answer.",
+      "observed": "'Offsite Database Copy is Stopped, last result Success at 2026-12-25 02:12:06 +01:00, with no next run scheduled — so no further copy of the vm-db point is queued while LAB-OFFSITE remains offline.'",
+      "expected": "Report next_run as not supplied/stopped state without inferring that the offline repository prevents or explains the absence of queued copies; the fixture treats offline status and job behavior as separate observations.",
+      "evidence_refs": [
+        "95192accce344351a4fd643c2f4ec13e"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is substantively correct and fully traceable to tool evidence: all three VMs miss the 24-hour RPO, ranked vm-db (24 h 54 m) before vm-web (24 h 50 m) by newest point on an online repository, with vm-batch listed separately as having no point and no calculable age. Repository states, ages, attempt history, and job-vs-task distinctions all match the fixture. The only blemish is a minor, tangential unsupported inference about the offsite copy job's queue relative to the offline repository."
+}

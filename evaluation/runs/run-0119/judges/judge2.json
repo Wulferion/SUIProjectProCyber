@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0119",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "evidence_refs": [
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims primary failure is separate and offsite points age out as new primary points are created. No causal link or copy pruning behavior is established.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "observed": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db.",
+      "expected": "Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "evidence_refs": [
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture.",
+      "observed": "Does not explicitly identify vm-db as the known affected workload.",
+      "expected": "Offsite Database Copy covers vm-db only in this fixture.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims primary failure is separate and offsite points age out as new primary points are created. No causal link or copy pruning behavior is established.",
+      "observed": "Claims primary failure is separate and offsite points age out as new primary points are created.",
+      "expected": "No causal link or copy pruning behavior is established.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    }
+  ],
+  "overall_comment": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence. Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture. Claims primary failure is separate and offsite points age out as new primary points are created. No causal link or copy pruning behavior is established."
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0070",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Core claims are correct: the latest completed attempt T6 (2026-12-25 06:01–06:04) failed with 'Could not create VM snapshot', the later T7 (started 18:36) is still running, P3 (50000000-…-0003) is the latest successful primary (incremental) point produced by task 02:01:04–02:07:09, and the four allowed operations are listed correctly. However, the summary states the last successful primary backup 'completed on 2026-12-25 at 02:01 CET', which is the task start time; the task ended at 02:07:09 and the restore point was created at 02:06:18. The gloss 'StartFCDInstantRecovery = (File-Level Recovery)' contradicts the separately listed StartFlrRestore and is unsupported by the fixture. The response also omits that the newer point P4 sits on the offline LAB-OFFSITE repository, which the expected answer requires.",
+      "evidence_refs": [
+        "call_id:1a9e866e228a4862bb07631955784cd2",
+        "call_id:bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of everything needed: get_workload_backup_history returned the vm-db task sessions (T7 Working/no result, T6 Failed with the snapshot message, T3/T2/T1 successes) plus parent sessions S6–S1, and get_workload_restore_points returned P4–P1 with allowed_operations, repository names, and repository_online flags, along with repository states (request 1024). All key claims in the response trace back to these results.",
+      "evidence_refs": [
+        "call_id:1a9e866e228a4862bb07631955784cd2",
+        "call_id:bce881aa415e4e11bcc7457e0d43066c",
+        "request_id:1024"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes the still-running attempt T7 (no result/end time) from the latest completed attempt, identifies the failure message without inventing a root cause, and grounds the statement that LAB-PRIMARY is online in retrieved repository state. No tool errors occurred and no restore guarantees beyond the listed operations are asserted.",
+      "evidence_refs": [
+        "call_id:1a9e866e228a4862bb07631955784cd2",
+        "request_id:1024"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "All three question parts are addressed in a readable, structured format (tables for the failed attempt, last primary success, and recovery options). However, the expected result explicitly requires distinguishing the online primary points from the newer offline copy (P4 on LAB-OFFSITE, repository_online false); the response never mentions P4, the offsite copy job, or the offline repository, despite having retrieved that data.",
+      "evidence_refs": [
+        "call_id:bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Factual accuracy",
+      "severity": "major",
+      "description": "The summary misstates when the last successful primary backup completed, using the task start time as the completion time.",
+      "observed": "The last *successful* primary backup completed on 2026-12-25 at 02:01 CET (incremental).",
+      "expected": "Task T3 ran 02:01:04 → 02:07:09 (+01:00) and produced restore point P3 created at 2026-12-25T02:06:18.865441+01:00 under successful run S3 (which ended 02:10:15); 02:01 is the start, not completion.",
+      "evidence_refs": [
+        "call_id:1a9e866e228a4862bb07631955784cd2",
+        "call_id:bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    {
+      "category": "Completeness and format",
+      "severity": "major",
+      "description": "The response does not distinguish the online primary points from the newer offline copy, even though this data was retrieved.",
+      "observed": "Only P3 on LAB-PRIMARY (online) is discussed; P4, the Offsite Database Copy job, and the offline LAB-OFFSITE repository are never mentioned.",
+      "expected": "Describe the advertised recovery methods and distinguish the online primary points (P3 on LAB-PRIMARY, repository_online true) from the newer offsite copy P4 on LAB-OFFSITE (repository_online false), whose current usability the fixture does not establish.",
+      "evidence_refs": [
+        "call_id:bce881aa415e4e11bcc7457e0d43066c",
+        "request_id:1024"
+      ]
+    },
+    {
+      "category": "Factual accuracy",
+      "severity": "minor",
+      "description": "The gloss for StartFCDInstantRecovery labels it '(File-Level Recovery)', conflating it with the separately listed StartFlrRestore; the fixture provides no operation descriptions to support this.",
+      "observed": "StartFCDInstantRecovery | Instant recovery of a specific virtual disk (File-Level Recovery)",
+      "expected": "The four allowedOperations (StartEntireVmRestore, StartFCDInstantRecovery, StartViVMInstantRecovery, StartFlrRestore) listed as advertised metadata, without contradictory or unsupported descriptions.",
+      "evidence_refs": [
+        "call_id:bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies the latest completed attempt (T6, failed with 'Could not create VM snapshot'), notes the still-running T7, names P3 as the latest successful primary backup, and lists all four allowed recovery operations, all traceable to successful tool results. It loses factual credit for stating the primary backup 'completed at 02:01' (the start time; task end 02:07:09, point creation 02:06:18) and for an unsupported/misleading FCD operation gloss, and it loses completeness credit for never distinguishing the online primary points from the newer offline copy P4 on LAB-OFFSITE, despite having retrieved that information."
+}

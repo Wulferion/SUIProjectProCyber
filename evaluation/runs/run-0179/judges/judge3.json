@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0179",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4b822ff11e8c4a7799278849e8500262",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4b822ff11e8c4a7799278849e8500262",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response extends the empty history to all time. No attempts are recorded in the supplied history.",
+      "evidence_refs": [
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4b822ff11e8c4a7799278849e8500262",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "O3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses primary membership, the absence of copy coverage and the empty point and task records.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response extends the empty history to all time.",
+      "observed": "It says no backup has ever been attempted or completed.",
+      "expected": "No attempts are recorded in the supplied history.",
+      "evidence_refs": [
+        "O3",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "c53a80a492df4b3695ad8579e2074f93"
+      ]
+    }
+  ],
+  "overall_comment": "The answer identifies the primary policy and the absence of recorded recovery points. The response extends the empty history to all time. No attempts are recorded in the supplied history."
+}

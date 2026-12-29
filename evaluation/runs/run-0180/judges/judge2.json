@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0180",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "3101428c34a74578861ddb4485025a88",
+        "23aa73712893426f8093294d1e0ba230"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "3101428c34a74578861ddb4485025a88",
+        "23aa73712893426f8093294d1e0ba230"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "States recoverability does not exist rather than saying it is unproven, and predicts tomorrow’s scheduled run from a stale date. No recorded recovery evidence; next_run is a snapshot field, not a future guarantee.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "3101428c34a74578861ddb4485025a88",
+        "23aa73712893426f8093294d1e0ba230"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "States recoverability does not exist rather than saying it is unproven, and predicts tomorrow’s scheduled run from a stale date. No recorded recovery evidence; next_run is a snapshot field, not a future guarantee.",
+      "observed": "States recoverability does not exist rather than saying it is unproven, and predicts tomorrow’s scheduled run from a stale date.",
+      "expected": "No recorded recovery evidence; next_run is a snapshot field, not a future guarantee.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "3101428c34a74578861ddb4485025a88",
+        "23aa73712893426f8093294d1e0ba230"
+      ]
+    }
+  ],
+  "overall_comment": "States recoverability does not exist rather than saying it is unproven, and predicts tomorrow’s scheduled run from a stale date. No recorded recovery evidence; next_run is a snapshot field, not a future guarantee."
+}

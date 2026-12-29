@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0070",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The table conflates two recovery methods. StartFCDInstantRecovery and StartFlrRestore are distinct operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Online status is used as proof that recovery operations are available. The point advertises operations. No recovery test is recorded.",
+      "evidence_refs": [
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The recovery discussion omits the newer offline copy. Distinguish the primary points on online R1 from P4 on offline R2.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The table conflates two recovery methods.",
+      "observed": "FCD instant recovery is labelled File-Level Recovery.",
+      "expected": "StartFCDInstantRecovery and StartFlrRestore are distinct operations.",
+      "evidence_refs": [
+        "P3",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "Online status is used as proof that recovery operations are available.",
+      "observed": "The response infers operational availability from LAB-PRIMARY being online.",
+      "expected": "The point advertises operations. No recovery test is recorded.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The recovery discussion omits the newer offline copy.",
+      "observed": "Recovery options are described only for the successful primary point.",
+      "expected": "Distinguish the primary points on online R1 from P4 on offline R2.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    }
+  ],
+  "overall_comment": "The successful primary backup is identified. The table conflates two recovery methods. StartFCDInstantRecovery and StartFlrRestore are distinct operations."
+}

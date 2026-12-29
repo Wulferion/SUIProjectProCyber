@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0089",
+  "question_id": "Q06",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly ranks vm-db (~24 h 54 min) ahead of vm-web (~24 h 50 min), with no calculable age for vm-batch.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8b65af659ffc4c0bb75e26215f81ca35",
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload discovery and per-VM restore-point results establish the inventory and online-point ages.",
+      "evidence_refs": [
+        "8b65af659ffc4c0bb75e26215f81ca35",
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Uses snapshot availability and treats missing points separately from stale points.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8b65af659ffc4c0bb75e26215f81ca35",
+        "24c89feb6c154d2892ea72a7c0cc8198",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Gives the requested ranking, reference time and separate no-point VM.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

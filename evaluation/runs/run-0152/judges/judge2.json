@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0152",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "ee0ebcef91b249ce9a07d1ef5e309dba",
+        "9b3b3d98255c438a9aaa426e5e67a095",
+        "5404ec70017a44cd8ec7c75cd34a4493",
+        "9805ad7e1184434ea7a5c12a62765125",
+        "7c0b6cb003744f2babddd58cb83574ac"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "ee0ebcef91b249ce9a07d1ef5e309dba",
+        "9b3b3d98255c438a9aaa426e5e67a095",
+        "5404ec70017a44cd8ec7c75cd34a4493",
+        "9805ad7e1184434ea7a5c12a62765125",
+        "7c0b6cb003744f2babddd58cb83574ac"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Excludes the newer offline copy and avoids equating a point age with verified recoverability.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "ee0ebcef91b249ce9a07d1ef5e309dba",
+        "9b3b3d98255c438a9aaa426e5e67a095",
+        "5404ec70017a44cd8ec7c75cd34a4493",
+        "9805ad7e1184434ea7a5c12a62765125",
+        "7c0b6cb003744f2babddd58cb83574ac"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty.",
+      "observed": "States an empty vm-batch history/point lookup means no matching backup object.",
+      "expected": "O3 is a known backup object; only its history and point lists are empty.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "ee0ebcef91b249ce9a07d1ef5e309dba",
+        "9b3b3d98255c438a9aaa426e5e67a095",
+        "5404ec70017a44cd8ec7c75cd34a4493",
+        "9805ad7e1184434ea7a5c12a62765125",
+        "7c0b6cb003744f2babddd58cb83574ac"
+      ]
+    }
+  ],
+  "overall_comment": "States an empty vm-batch history/point lookup means no matching backup object. O3 is a known backup object; only its history and point lists are empty."
+}

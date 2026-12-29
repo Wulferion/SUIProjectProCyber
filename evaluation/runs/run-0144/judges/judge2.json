@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0144",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Reports vm-db 23h01m41s and incorrectly classifies both VMs as meeting the RPO. vm-db is 24h01m41s old and misses the target; vm-web meets it.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Counts recorded completed primary attempts only; distinguishes offline points and configuration from recoverability.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Reports vm-db 23h01m41s and incorrectly classifies both VMs as meeting the RPO. vm-db is 24h01m41s old and misses the target; vm-web meets it.",
+      "observed": "Reports vm-db 23h01m41s and incorrectly classifies both VMs as meeting the RPO.",
+      "expected": "vm-db is 24h01m41s old and misses the target; vm-web meets it.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "fff91a6a17bf460bbd6959326df9123e",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6"
+      ]
+    }
+  ],
+  "overall_comment": "Reports vm-db 23h01m41s and incorrectly classifies both VMs as meeting the RPO. vm-db is 24h01m41s old and misses the target; vm-web meets it."
+}

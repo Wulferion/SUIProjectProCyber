@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0143",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary rates are 3/4 and 1/1. The report correctly places vm-db over and vm-web under 24 hours and describes the point and policy data.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8",
+        "761aaca9ae304a6f9fc89d4de69074b8"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8",
+        "761aaca9ae304a6f9fc89d4de69074b8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report uses recorded outcomes, excludes the offline copy from the age comparison and avoids treating schedule gaps as failures.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8",
+        "761aaca9ae304a6f9fc89d4de69074b8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The report uses the correct primary denominators and resolves both close RPO decisions."
+}

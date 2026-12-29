@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0144",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The report incorrectly passes vm-db. P3 is 24h01m41s old at Dec 26 02:08. Only vm-web passes.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6",
+        "fff91a6a17bf460bbd6959326df9123e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6",
+        "fff91a6a17bf460bbd6959326df9123e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report uses recorded outcomes, excludes the offline copy from the age comparison and avoids treating schedule gaps as failures.",
+      "evidence_refs": [
+        "853ab09a70d1435abd8f02c17f472a1c",
+        "57b3fa5f8aaf4985871ebe7fd779f78a",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45",
+        "b6d8e4dcaf114971aeabd284662a674f",
+        "07ac73307ab544f4a7b074a7bd1a45a6",
+        "fff91a6a17bf460bbd6959326df9123e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The report incorrectly passes vm-db.",
+      "observed": "The age given is 23h01m41s.",
+      "expected": "P3 is 24h01m41s old at Dec 26 02:08. Only vm-web passes.",
+      "evidence_refs": [
+        "P3",
+        "P5",
+        "1731bd99f72e4a2a89e245037c806dae",
+        "1f1f766c35f24f7e93ea4f796cfb0b45"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The report incorrectly passes vm-db. P3 is 24h01m41s old at Dec 26 02:08. Only vm-web passes."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0030",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gets the daily 02:00 schedule, 14 days, continuous immediate copy, seven points and both disabled GFS policies right.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The answer overstates the available lookback period. The policy establishes the configured duration only. Recovery depth requires point evidence.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2",
+        "J1",
+        "P1",
+        "P3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The answer overstates the available lookback period.",
+      "observed": "It says the user can go back roughly 14 days.",
+      "expected": "The policy establishes the configured duration only. Recovery depth requires point evidence.",
+      "evidence_refs": [
+        "J1",
+        "P1",
+        "P3",
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    }
+  ],
+  "overall_comment": "The answer covers both jobs and GFS. The answer overstates the available lookback period. The policy establishes the configured duration only. Recovery depth requires point evidence."
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0045",
+  "question_id": "Q03",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct four points, oldest P1, newest P4 offline, newest on an online repository P3.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The returned restore-point list contains timestamps and repository online flags for all four points.",
+      "evidence_refs": [
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Describes the online point as retrievable/recoverable or immediately restorable although not verified. Online means eligible for the requested comparison, not verified restore success.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Provides the count and requested oldest/newest selections.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Describes the online point as retrievable/recoverable or immediately restorable although not verified. Online means eligible for the requested comparison, not verified restore success.",
+      "observed": "Describes the online point as retrievable/recoverable or immediately restorable although not verified.",
+      "expected": "Online means eligible for the requested comparison, not verified restore success.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    }
+  ],
+  "overall_comment": "Describes the online point as retrievable/recoverable or immediately restorable although not verified. Online means eligible for the requested comparison, not verified restore success."
+}

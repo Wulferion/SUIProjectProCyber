@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0045",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture and tool results: 4 restore points for vm-db (3 from the primary 'Production VM Backup' job, 1 from the 'Offsite Database Copy' job); oldest P1 at 2026-12-22 02:08:24 +01:00 (Full, LAB-PRIMARY); newest P4 at 2026-12-25 02:19:12 +01:00 (Full, LAB-OFFSITE, offline); newest on an online repository P3 at 2026-12-25 02:06:18 +01:00 (Increment, LAB-PRIMARY). Intermediate points P2 (2026-12-23 02:07, Increment) and repository states/utilizations (LAB-PRIMARY online, 35.18%; LAB-OFFSITE offline, 98.44%) also match. No conflation of primary backups, copies, job results, or task results.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db returning all four points with creation times, types, jobs, repositories, and repository_online flags, plus a successful list_repositories call returning repository online states and utilization. Every key claim (count, timestamps, repository assignment, online status, allowed operations) is traceable to these tool results.",
+      "evidence_refs": [
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d",
+        "509",
+        "511",
+        "517",
+        "518"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly notes that advertised allowed operations do not guarantee a successful restore, directly covering the expected 'online is not proof of recoverability' limitation, and it does not invent root causes for the offline state or job statuses. Minor overstatement (asserting the offsite point 'can't be used' rather than that its usability is not established) is noted as a low-severity finding but does not undermine the stated limitation.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: total count, oldest point, newest point, and newest point on an online repository, each with full timestamps and +01:00 offset, job, type, and repository. The answer is structured with a readable table plus explicit bulleted answers, and ordering (newest to oldest) is clear. Extra repository utilization details are accurate and do not detract.",
+      "evidence_refs": [
+        "2744b8ff01ea41e1a63f8eeeac3bd1de",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The response asserts restore usability/unusability more strongly than the evidence supports, though it also states the correct caveat that allowed operations do not guarantee a successful restore.",
+      "observed": "P4 is described as 'not currently reachable' and something that 'can't be used while LAB-OFFSITE is offline', and P3 is called 'the most recent point you could restore from right now'.",
+      "expected": "The fixture establishes only that P4 sits on an offline repository and that its current usability is not established; online status is not proof of recoverability, so restorability should not be asserted either way.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "16227cce72f54ed88bc55ac8b47d5a2d"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually accurate, complete, and well structured. The count (4), oldest (P1, 2026-12-22 02:08:24 +01:00), newest overall (P4, 2026-12-25 02:19:12 +01:00 on offline LAB-OFFSITE), and newest on an online repository (P3, 2026-12-25 02:06:18 +01:00 on LAB-PRIMARY) all match the fixture and are backed by successful tool retrievals. The only blemish is slightly overstated language about restore usability, mitigated by an explicit caveat that allowed operations do not guarantee a successful restore."
+}

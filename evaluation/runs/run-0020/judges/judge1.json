@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0020",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the tool results and fixture: Production VM Backup is enabled, runs automatically daily at 02:00 local (Mon–Sun) with a 14-day retention policy, GFS disabled; Offsite Database Copy is enabled with an Immediate/Continuous schedule and a 7-restore-point retention policy, GFS disabled with readEntireRestorePoint false. The inactive GFS defaults (weekly Sunday/1 week, monthly First/2 months, yearly January/1 year) exactly mirror the stored policy values, and repository assignments (LAB-PRIMARY, LAB-OFFSITE) are correct. No conflation of primary backup, copy job, or run results.",
+      "evidence_refs": [
+        "6435eedfc98d4561b2eb805855fab0fe",
+        "ada64b9dc6f4445ea7190cbfb30c3afb"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful workload lookup (search_workloads returning vm-db with its backup object UUID) followed by a successful get_workload_backup_policy call that returned the full job schedule, retention, and GFS configuration for both jobs. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "ada64b9dc6f4445ea7190cbfb30c3afb",
+        "6435eedfc98d4561b2eb805855fab0fe"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly scopes its statements as current job configuration only, explicitly noting it did not verify run history, actual restore-point existence, or repository online status, rather than claiming the policies are being met or that backups/restores are guaranteed. It also reports that unknown_membership_jobs is empty without inventing anything. No unsupported root causes or guarantees are introduced.",
+      "evidence_refs": [
+        "6435eedfc98d4561b2eb805855fab0fe"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question's requested parts are all addressed: schedules (daily 02:00 local; immediate/continuous), retention (14 days; 7 restore points), and long-term GFS retention (disabled on both jobs, with the inactive default settings shown). The answer is presented in a clear, readable table plus structured sections.",
+      "evidence_refs": [
+        "6435eedfc98d4561b2eb805855fab0fe"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer accurately and completely reports vm-db's backup schedules and retention policies, including explicit confirmation that GFS is disabled on both jobs, with all claims backed by successful tool retrieval of the workload and its job policy configuration. Uncertainty about actual compliance with the policies is handled appropriately without inventing causes or guarantees."
+}

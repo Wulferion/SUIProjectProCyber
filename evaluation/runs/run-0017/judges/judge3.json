@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0017",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The summary changes the primary retention unit. J1 uses a duration of 14 days. The point count can vary.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer describes the settings without claiming a verified recovery window.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The summary changes the primary retention unit.",
+      "observed": "The table gives 14 days but the explanation says 14 daily restore points.",
+      "expected": "J1 uses a duration of 14 days. The point count can vary.",
+      "evidence_refs": [
+        "J1",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    }
+  ],
+  "overall_comment": "The answer covers both jobs and GFS. The summary changes the primary retention unit. J1 uses a duration of 14 days. The point count can vary."
+}

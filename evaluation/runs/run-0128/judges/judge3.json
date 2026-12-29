@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0128",
+  "question_id": "Q09",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "A search for s-nonexistent1 returned no matching object. The answer gives no invented backup time.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The successful name search returned an empty list for the requested identifier.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response scopes the negative lookup to this connected server and allows for other names or environments.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses both protection and the lack of a verifiable backup date.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The negative lookup is reported with the appropriate server scope."
+}

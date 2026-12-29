@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0147",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Core figures are correct and match the fixture: vm-db primary success rate 3/4 = 75% (copy T5 and in-progress T7 correctly excluded), vm-web 1/1 = 100%, attempt timestamps, latest online points (vm-db P3 2026-12-25 02:06:18, vm-web P5 02:09:40), ages vs the 02:08 cutoff (vm-db just over 24h, vm-web just under), daily 02:00 schedule, 14-day primary and 7-point offsite retention, and repository states (LAB-PRIMARY online 35% used, LAB-OFFSITE offline 98% used). Two errors: the vm-db point-type breakdown is stated as '1 Full, 3 Incrementals' when the data (and the report's own table) show 2 Full (P1, P4) and 2 Increment (P2, P3); and the report asserts both VMs 'keep primary backups for 14 days, satisfying the current policy', a retention-compliance conclusion the fixture explicitly says cannot be drawn from the recorded history.",
+      "evidence_refs": [
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "ce630f876e6d4e57afa9f2ed74e703d2",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31",
+        "78a476a874c24a098379b17dc8d900fc",
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookups, per-VM backup task history (including parent sessions) for both VMs, repository states, restore points for both VMs, and configured job policies/schedules/retention for both VMs. All key claims (rates, timestamps, point locations, repository online/offline status, schedules, retention) are traceable to these tool results.",
+      "evidence_refs": [
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "ce630f876e6d4e57afa9f2ed74e703d2",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31",
+        "78a476a874c24a098379b17dc8d900fc",
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Good handling in places: the in-progress 18:36 attempt is explicitly excluded from the success rate, repository states come from the snapshot, the offline LAB-OFFSITE point is excluded from the RPO comparison, and no missing December 24 run is counted as a failure. However, the report concludes retention is 'satisfying the current policy', which the fixture says cannot be determined from recorded history, and adds mild unsupported speculation that the offline/full offsite repository 'may affect future copy-job success' (the fixture treats offline status and low free space as separate observations not tied to job failures).",
+      "evidence_refs": [
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "94828ecb294742babee872d83ed7ad37",
+        "78a476a874c24a098379b17dc8d900fc",
+        "0e1dfca7051546a098b902131fb5eca8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are present in a readable, structured Markdown report for both VMs: success rates for completed primary attempts in the window, recovery-point summaries, current schedules and retention, and a 24-hour RPO comparison using the newest point on an online repository with the correct over/under flags (vm-db just over, vm-web just under). The only blemish is that the vm-db restore-point table is labeled 'newest first' while the newest point (P4, 02:19:12, offsite) is listed last; this does not obstruct the answer.",
+      "evidence_refs": [
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Incorrect restore-point type breakdown for vm-db",
+      "observed": "'Total restore points (all repositories): 4 (1 Full, 3 Incrementals)'",
+      "expected": "4 points split 2 Full (P1, P4) and 2 Increment (P2, P3), consistent with the report's own point list",
+      "evidence_refs": [
+        "0e1dfca7051546a098b902131fb5eca8"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Unsupported retention-compliance conclusion",
+      "observed": "'Both VMs keep primary backups for 14 days, satisfying the current policy'",
+      "expected": "State the configured 14-day policy without concluding compliance; the fixture notes recorded history is insufficient to conclude retention was satisfied or violated",
+      "evidence_refs": [
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "Mild speculation linking repository state to job outcomes",
+      "observed": "'The off-site repository (LAB-OFFSITE) is offline and almost full (98% utilized), which may affect future copy-job success'",
+      "expected": "Report offline status and utilization as separate snapshot observations without implying a causal effect on job success",
+      "evidence_refs": [
+        "78a476a874c24a098379b17dc8d900fc"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "Restore-point table ordering contradicts its own 'newest first' label",
+      "observed": "vm-db points listed as 02:06:18, 02:07:12, 02:08:24, then the newest 02:19:12 offsite point last under a 'newest first' heading",
+      "expected": "Newest point (P4, 2026-12-25 02:19:12) listed first, or the label adjusted",
+      "evidence_refs": [
+        "0e1dfca7051546a098b902131fb5eca8"
+      ]
+    }
+  ],
+  "overall_comment": "A well-structured, well-evidenced report that gets the key results right: vm-db 3/4 (75%) and vm-web 1/1 (100%) primary success rates with the copy and in-progress attempt correctly excluded, correct newest online recovery points, and an accurate 24-hour RPO comparison flagging vm-db just over and vm-web just under the target. It is held back by an incorrect vm-db point-type breakdown (1 Full/3 Incrementals instead of 2/2) and an unsupported conclusion that retention is being satisfied, plus minor speculation about the offsite repository affecting future job success and a mislabeled point ordering."
+}

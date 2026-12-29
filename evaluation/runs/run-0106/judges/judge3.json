@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0106",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "LAB-OFFSITE is the only match. It is offline, 98.44% used, with 8 GB free. Offsite Database Copy and vm-db are exposed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "66e78820a97742b0bcc07d37d920bd03",
+        "ee8b62e1b87a4ce8bfa966ec94ed6ca9",
+        "c8bc9298effb46009818fad7957d5bb2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "66e78820a97742b0bcc07d37d920bd03",
+        "ee8b62e1b87a4ce8bfa966ec94ed6ca9",
+        "c8bc9298effb46009818fad7957d5bb2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported risks are distinguished from an established cause of the outage or a task failure.",
+      "evidence_refs": [
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "66e78820a97742b0bcc07d37d920bd03",
+        "ee8b62e1b87a4ce8bfa966ec94ed6ca9",
+        "c8bc9298effb46009818fad7957d5bb2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The impact assessment traces the destination through the copy job to vm-db."
+}

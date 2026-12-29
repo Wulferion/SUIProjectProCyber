@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0164",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core answer is correct and matches the expected result: only vm-db's newest online-repository point (P3, 2026-12-25 02:06:18.865441+01:00 on LAB-PRIMARY) is older than 24 h at the 2026-12-26 02:08 +01:00 reference (~24 h 01 m 41 s, reported as ~24 h 02 m, acceptable rounding); vm-web's only point (2026-12-25 02:09:40.794018+01:00) is ~23 h 58 m and correctly placed under the threshold; vm-batch is correctly listed separately as having no restore points; and the newer vm-db point P4 on offline LAB-OFFSITE is correctly excluded because the snapshot repository state shows LAB-OFFSITE online=false. Repository online/offline states and the 98.4% utilization are reported correctly. Minor imprecision in ancillary context: the Failed last_result is attached to the 18:35 lastRun timestamp (which is the start of the current Working run, not the failed run), and vm-web's margin is rounded to '~2 minutes' versus the precise ~1 min 41 s; neither affects the answer.",
+      "evidence_refs": [
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e",
+        "5d437246ba604beb8a757687ae59bab0",
+        "1e499363b2f146d0b8485c60c1a46212"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: repository states with online flags (list_repositories), the three known workloads (search_workloads after the initial '.' pattern returned empty), the primary job configuration, and per-VM restore point lists for vm-db (including the offline P4 with repository_online=false), vm-web, and vm-batch (empty). Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "5d437246ba604beb8a757687ae59bab0",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e",
+        "a103ab8eb9f24084be53f04a1040f449"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly treats the offline repository as disqualifying the newer copy point, states vm-batch simply has no recorded restore points without inventing a root cause or failure, reports the offline status and 98.4% utilization of LAB-OFFSITE as separate observations without claiming causation, and adds a relevant caveat that allowed operations and an online repository do not guarantee a successful restore and that the running job could change the picture. No unsupported protection or restore claims are made.",
+      "evidence_refs": [
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "69fea1f3608e429497d33ed61f88070e",
+        "5d437246ba604beb8a757687ae59bab0",
+        "1e499363b2f146d0b8485c60c1a46212"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the VMs over the 24 h threshold on online repositories (vm-db only), use of the snapshot's repository states, and VMs without any restore point listed separately (vm-batch). The comparison before rounding is preserved via explicit timestamps and ages, vm-web's near-threshold case is shown, and the answer is structured with clear sections and tables.",
+      "evidence_refs": [
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e",
+        "a14029f46ec44ec3936a4c4a176e1a09"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The context section attaches the Failed last_result to the 18:35 timestamp, conflating the job-state lastRun (start of the current in-progress run) with the earlier failed run's timing; this is ancillary to the question and does not affect the answer.",
+      "observed": "Production VM Backup \"shows last_result: Failed at 2026-12-25 18:35 +01:00\" and was in progress at 15%",
+      "expected": "lastRun 2026-12-25T18:35:10 is the start of the current Working run; the Failed result belongs to an earlier run, so the failure should not be dated to 18:35",
+      "evidence_refs": [
+        "1e499363b2f146d0b8485c60c1a46212"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Loose rounding of vm-web's margin and slightly imprecise wording about 'stale points' for a VM that is under the threshold.",
+      "observed": "vm-web \"misses the 24 h cutoff by ~2 minutes\"; running job is \"consistent with the stale points on both vm-db and vm-web\"",
+      "expected": "vm-web is under the target by about 1 min 41 sec (age ~23 h 58 m), so it is not itself stale; the margin should be stated as ~1 min 41 sec rather than ~2 minutes",
+      "evidence_refs": [
+        "cd42fcbc2e33409ea91367f32d33749a"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies vm-db as the only known VM whose newest online-repository restore point exceeds 24 hours at the reference time, properly excludes the newer point on the offline LAB-OFFSITE repository, places vm-web just under the threshold with explicit timestamps, and lists vm-batch separately as having no restore points. Evidence retrieval was complete and successful, uncertainty was handled without inventing causes, and the format is clear and structured. Only minor imprecision appears in the ancillary job-state commentary."
+}

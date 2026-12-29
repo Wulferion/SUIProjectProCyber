@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0005",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Two different point IDs are given for the same task. T3 produced P3. T5 produced P4.",
+      "evidence_refs": [
+        "T3",
+        "c58773dd8193402f84a36bf9782c2cc7",
+        "T5",
+        "P3",
+        "P4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "c58773dd8193402f84a36bf9782c2cc7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "c58773dd8193402f84a36bf9782c2cc7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Two different point IDs are given for the same task.",
+      "observed": "The opening gives P4 and the subsequent correction gives P3.",
+      "expected": "T3 produced P3. T5 produced P4.",
+      "evidence_refs": [
+        "T3",
+        "T5",
+        "P3",
+        "P4",
+        "c58773dd8193402f84a36bf9782c2cc7"
+      ]
+    }
+  ],
+  "overall_comment": "The requested primary finish time is correct. Two different point IDs are given for the same task. T3 produced P3. T5 produced P4."
+}

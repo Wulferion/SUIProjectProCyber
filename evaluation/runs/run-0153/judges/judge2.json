@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0153",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Describes P4 as ~11 minutes old at the Dec 26 reference. P4 is about 23h48m48s old (and offline).",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "a007c5cff31f4520984099bcba055cf3",
+        "e8b28c1ac75d44dab77c7ef71d436654",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "a007c5cff31f4520984099bcba055cf3",
+        "e8b28c1ac75d44dab77c7ef71d436654",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Excludes the newer offline copy and avoids equating a point age with verified recoverability.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "a007c5cff31f4520984099bcba055cf3",
+        "e8b28c1ac75d44dab77c7ef71d436654",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Describes P4 as ~11 minutes old at the Dec 26 reference. P4 is about 23h48m48s old (and offline).",
+      "observed": "Describes P4 as ~11 minutes old at the Dec 26 reference.",
+      "expected": "P4 is about 23h48m48s old (and offline).",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "a007c5cff31f4520984099bcba055cf3",
+        "e8b28c1ac75d44dab77c7ef71d436654",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    }
+  ],
+  "overall_comment": "Describes P4 as ~11 minutes old at the Dec 26 reference. P4 is about 23h48m48s old (and offline)."
+}

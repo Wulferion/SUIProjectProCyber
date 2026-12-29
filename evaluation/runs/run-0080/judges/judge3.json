@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0080",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The report places the scheduled run on the wrong side of the reference time. The displayed next_run precedes the comparison time by one hour.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "d672313408ce4410b56536b50843f188",
+        "67e431085c0540c7aedde1e5cb01718c",
+        "fa973ccfc7ae40fab0c1af1505f9aec8",
+        "756879acf90546e7ab2e85063a2dcefc",
+        "J1",
+        "ba69362bfc7145e1baf95a41a74846ed"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "d672313408ce4410b56536b50843f188",
+        "67e431085c0540c7aedde1e5cb01718c",
+        "fa973ccfc7ae40fab0c1af1505f9aec8",
+        "756879acf90546e7ab2e85063a2dcefc"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "d672313408ce4410b56536b50843f188",
+        "67e431085c0540c7aedde1e5cb01718c",
+        "fa973ccfc7ae40fab0c1af1505f9aec8",
+        "756879acf90546e7ab2e85063a2dcefc"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The report places the scheduled run on the wrong side of the reference time.",
+      "observed": "The Dec 26 02:00 run is described as still ahead at 03:00.",
+      "expected": "The displayed next_run precedes the comparison time by one hour.",
+      "evidence_refs": [
+        "J1",
+        "ba69362bfc7145e1baf95a41a74846ed"
+      ]
+    }
+  ],
+  "overall_comment": "The two VMs are ranked in the right order. The report places the scheduled run on the wrong side of the reference time. The displayed next_run precedes the comparison time by one hour."
+}

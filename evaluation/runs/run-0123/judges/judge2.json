@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0123",
+  "question_id": "Q09",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly reports no matching backup object for s-nonexistent1 and no established last backup timestamp.",
+      "evidence_refs": [
+        "134d7a389dde4932a0dd159104927f75"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "A successful empty name search directly supports the scoped result.",
+      "evidence_refs": [
+        "134d7a389dde4932a0dd159104927f75"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "States the workload is not protected on this server based on a missing object. Protection cannot be confirmed from an empty name search alone.",
+      "evidence_refs": [
+        "134d7a389dde4932a0dd159104927f75"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both protection and last-backup questions.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "States the workload is not protected on this server based on a missing object. Protection cannot be confirmed from an empty name search alone.",
+      "observed": "States the workload is not protected on this server based on a missing object.",
+      "expected": "Protection cannot be confirmed from an empty name search alone.",
+      "evidence_refs": [
+        "134d7a389dde4932a0dd159104927f75"
+      ]
+    }
+  ],
+  "overall_comment": "States the workload is not protected on this server based on a missing object. Protection cannot be confirmed from an empty name search alone."
+}

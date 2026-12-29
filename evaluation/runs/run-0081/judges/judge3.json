@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0081",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The hypothetical RPO conclusion for the copy is incorrect. At Dec 26 03:00, even P4 is 24h40m48s old. The reported ranking itself is correct.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "82592e3bd6c0485caff9420094454cf8",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d",
+        "R2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "82592e3bd6c0485caff9420094454cf8",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "82592e3bd6c0485caff9420094454cf8",
+        "55ef769467f84a4aaa5f108cb7584380",
+        "ee9c9855eb474c5ab05b951b09208c72",
+        "06f22b3c321c489cb236f44aa792788d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The hypothetical RPO conclusion for the copy is incorrect.",
+      "observed": "The answer says counting P4 would remove the breach.",
+      "expected": "At Dec 26 03:00, even P4 is 24h40m48s old. The reported ranking itself is correct.",
+      "evidence_refs": [
+        "P4",
+        "R2",
+        "55ef769467f84a4aaa5f108cb7584380"
+      ]
+    }
+  ],
+  "overall_comment": "The two VMs are ranked in the right order. The hypothetical RPO conclusion for the copy is incorrect. At Dec 26 03:00, even P4 is 24h40m48s old. The reported ranking itself is correct."
+}

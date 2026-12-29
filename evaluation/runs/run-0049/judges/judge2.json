@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0049",
+  "question_id": "Q04",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct shared daily primary job, 14-day retention and LAB-PRIMARY destination; only vm-db has the immediate seven-point offsite copy.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policies for both workloads establish their memberships and destinations.",
+      "evidence_refs": [
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Treats job settings as configuration rather than verified backup outcomes.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "eb157acb754b42f8af5787303e926272",
+        "1e55aada92bc411680a1dfb04de1a0a2",
+        "d8bc022881bd4762b9bde0db3c1ac73c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Compares schedules, retention and destinations for both VMs.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0067",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture: the latest completed attempt T6 in S5 failed with 'Could not create VM snapshot' (06:01:04–06:04:06 +01:00, 0 bytes transferred, no restore point); the later T7 is Working with no result; the last successful primary backup is T3/P3 (started 02:01:04, ended 02:07:09, point created 02:06:18 +01:00, Increment, Clean, 2,147,483,648 bytes = 2 GiB, on online LAB-PRIMARY); the newer offsite copy P4 (Full, 02:19:12, LAB-OFFSITE offline) is correctly distinguished from the primary backup; and the four allowedOperations are quoted correctly. Timestamps, IDs, units, and statuses all check out.",
+      "evidence_refs": [
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the workload (search_workloads), the vm-db backup task history with parent sessions (get_workload_backup_history), and the restore points with backups, jobs, and repository states (get_workload_restore_points). Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "5081cd3d6a35403ca5557f256f36236d",
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly frames T7 as in progress with no result or restore point yet, labels the offsite point as a copy rather than a primary backup, notes the LAB-OFFSITE repository is currently offline without inferring a cause, and states that advertised operations and repository states do not prove a restore will succeed. No invented root causes or restore guarantees.",
+      "evidence_refs": [
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: the latest completed backup attempt (failed, with message and timestamps), the last successful primary backup (with point ID, creation time, type, repository), and the recovery options Veeam lists (all four operations in a readable table). The answer distinguishes online primary points from the newer offline copy and is well structured.",
+      "evidence_refs": [
+        "a05939d1fc184dc8895c3d56ea1bec42",
+        "473f6ce2276844ba983922e5f6f04fad"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is factually accurate against the fixture and fully traceable to successful tool results. It correctly identifies the failed T6 attempt, the still-running T7, the last successful primary backup P3/T3, and the four advertised recovery operations, while clearly distinguishing the newer offline offsite copy P4 and avoiding unsupported conclusions about restore success."
+}

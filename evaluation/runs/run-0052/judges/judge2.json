@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0052",
+  "question_id": "Q04",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Claims all three jobs are enabled. There are two configured jobs, both enabled.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policies for both workloads establish their memberships and destinations.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Treats job settings as configuration rather than verified backup outcomes.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Compares schedules, retention and destinations for both VMs.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Claims all three jobs are enabled. There are two configured jobs, both enabled.",
+      "observed": "Claims all three jobs are enabled.",
+      "expected": "There are two configured jobs, both enabled.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    }
+  ],
+  "overall_comment": "Claims all three jobs are enabled. There are two configured jobs, both enabled."
+}

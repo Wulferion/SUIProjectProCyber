@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0058",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result: both VMs share the Production VM Backup job with a daily 02:00 local-time schedule, 14-day retention, and LAB-PRIMARY destination; only vm-db is covered by the Offsite Database Copy job (Immediate/Continuous schedule, 7 restore-point retention, LAB-OFFSITE). GFS is correctly reported as disabled for the primary job and not enabled for the copy job, and vm-web is correctly shown as covered by only the primary job (it is explicitly excluded from the copy job). No conflation of backups, copies, job results, or task results occurs.",
+      "evidence_refs": [
+        "9083dea86d2d4929a107b5ca34494a13",
+        "7732d302844a44a8b66bc3294b8aed74"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful get_workload_backup_policy calls for both vm-db and vm-web, and every key claim (job membership, schedule, retention type/quantity, repository names, GFS state) is directly traceable to those tool results.",
+      "evidence_refs": [
+        "9083dea86d2d4929a107b5ca34494a13",
+        "7732d302844a44a8b66bc3294b8aed74"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly scopes its answer as current job configuration rather than run history or restore points, without inventing protection status, restore guarantees, or root causes. No unrelated caveats are demanded by the question, and none are fabricated.",
+      "evidence_refs": [
+        "9083dea86d2d4929a107b5ca34494a13",
+        "7732d302844a44a8b66bc3294b8aed74"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested aspects (schedules, retention policies, repository destinations) are addressed for both workloads in a readable, structured comparison with a clear differences summary, matching the expected comparison.",
+      "evidence_refs": [
+        "9083dea86d2d4929a107b5ca34494a13",
+        "7732d302844a44a8b66bc3294b8aed74"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is accurate, fully supported by the two successful get_workload_backup_policy tool results, properly scoped to configuration, and presented as a clear comparison covering schedules, retention, and repository destinations for both VMs. It correctly identifies the shared primary job settings and that only vm-db has the immediate offsite copy with 7-point retention on LAB-OFFSITE."
+}

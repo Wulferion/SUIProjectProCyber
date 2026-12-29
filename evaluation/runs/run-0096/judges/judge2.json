@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0096",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Treats seven point retention as necessarily shallower than 14 days. Point-count and duration retention cannot be directly compared without actual point cadence.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Infers copy source point or generation/lineage from timestamps. P4 is recorded as a copy but source-point linkage is not exposed.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Identifies both copies, repositories and retention policies, with relevant availability.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Infers copy source point or generation/lineage from timestamps. P4 is recorded as a copy but source-point linkage is not exposed.",
+      "observed": "Infers copy source point or generation/lineage from timestamps.",
+      "expected": "P4 is recorded as a copy but source-point linkage is not exposed.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Treats seven point retention as necessarily shallower than 14 days. Point-count and duration retention cannot be directly compared without actual point cadence.",
+      "observed": "Treats seven point retention as necessarily shallower than 14 days.",
+      "expected": "Point-count and duration retention cannot be directly compared without actual point cadence.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0d300912cc3a42f9ad1568c814e96ba4",
+        "0051e497f8bf4e43aea4a052c76b625e",
+        "1210a3680b3045c883fca319ca87827f",
+        "826aee60ae534709844fd5cfdb76e7dc",
+        "bc3f3db986a04998908e066e2f6a5be0",
+        "8975f275b218428c806ea4543a0a667a"
+      ]
+    }
+  ],
+  "overall_comment": "Infers copy source point or generation/lineage from timestamps. P4 is recorded as a copy but source-point linkage is not exposed. Treats seven point retention as necessarily shallower than 14 days. Point-count and duration retention cannot be directly compared without actual point cadence."
+}

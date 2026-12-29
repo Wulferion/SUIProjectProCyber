@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0120",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The description implies the copy job needs enabling. J2 is enabled and its runtime status is Stopped.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response treats transfer volume as the required repository footprint. T5 transferred 20 GiB. Actual stored size and future capacity needs are unknown.",
+      "evidence_refs": [
+        "cbeff6f22a374d4f9ba7eed2dd237e95",
+        "19f7fb15761e4cc08b48d13e44f09514",
+        "04994936a9824368a661d82f07ec99ee",
+        "f024603ad1ed4b2abb1ac9e10d18f255",
+        "T5",
+        "R2",
+        "f6ae1578188b4b58a586b1d60af8d649"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The description implies the copy job needs enabling.",
+      "observed": "The recommendations refer to re-enabling the copy.",
+      "expected": "J2 is enabled and its runtime status is Stopped.",
+      "evidence_refs": [
+        "J2",
+        "f024603ad1ed4b2abb1ac9e10d18f255"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response treats transfer volume as the required repository footprint.",
+      "observed": "It projects about 140 GB for seven copies and says copying cannot realistically resume.",
+      "expected": "T5 transferred 20 GiB. Actual stored size and future capacity needs are unknown.",
+      "evidence_refs": [
+        "T5",
+        "R2",
+        "f6ae1578188b4b58a586b1d60af8d649",
+        "cbeff6f22a374d4f9ba7eed2dd237e95"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The response treats transfer volume as the required repository footprint. T5 transferred 20 GiB. Actual stored size and future capacity needs are unknown."
+}

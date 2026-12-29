@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0137",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All expected results are delivered correctly: vm-db 3 of 4 completed primary attempts (75%) and vm-web 1 of 1 (100%), with the copy task (backup_kind=copy) and the in-progress attempt (no end time, no point) explicitly excluded, and unrecorded scheduled days not counted as failures. Restore-point inventories, creation times, types, repositories and online flags, job schedules/retention (daily 02:00, 14 days; Immediate/Continuous, 7 points), job-state values, repository capacities/utilization, and GiB conversions of transferred bytes all match the tool results and fixture, and the RPO verdicts (vm-db just over by ~1 m 42 s, vm-web just under by ~1 m 40 s) are correct. Two minor defects keep this from being flawless but do not change any requested conclusion: the vm-db newest-online-point age at the reference time is misstated as 25 h 01 m 42 s (correct: 24 h 01 m 42 s), contradicting the correctly stated 1 m 42 s overrun in the same row, and the claimed retrieval time 2026-12-28T18:39:28+01:00 has no support in any tool result.",
+      "evidence_refs": [
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8",
+        "b5fafeff0c8c46d4abbba0bed3bcd563",
+        "6f32ee5f0c2343919aea8800ee50b454"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookups for both VMs, repository states (snapshot), in-window task-session history for both VMs with correctly converted UTC window bounds (2026-11-26T01:08:00Z / 2026-12-26T01:08:00Z = 02:08+01:00), restore points with repository_online flags, backup policies (schedule/retention), full job configurations including copy-job exclusions, and job states. Every substantive claim (rates, points, schedules, retention, repository states, RPO inputs) is traceable to these results; no answer rests on unsupported guesses.",
+      "evidence_refs": [
+        "8894e915d75e4a6baacbee555d03c56c",
+        "446865eda36a4b61a2a1cd5c18de9bcb",
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8",
+        "b5fafeff0c8c46d4abbba0bed3bcd563",
+        "6f32ee5f0c2343919aea8800ee50b454",
+        "4ba7edf277034e50b0677db7a0fbc152",
+        "852c4d7b06d64b46ad1e55e425abf00e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response cleanly separates primary vs copy attempts and completed vs in-progress runs, reports the pre-Dec-22 history gap as a property of the query results without inferring failures or causes, explicitly declines to assert why LAB-OFFSITE is offline or near-full, separates the copy job's historical success from current repository availability, distinguishes job-level state (Running/last_result Failed) from per-workload attempt results, and treats restore points and allowed_operations as advertised metadata rather than proof of restorability. No root causes, protection status, or restore guarantees are invented.",
+      "evidence_refs": [
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "4ba7edf277034e50b0677db7a0fbc152",
+        "b5fafeff0c8c46d4abbba0bed3bcd563",
+        "6f32ee5f0c2343919aea8800ee50b454",
+        "1ddb46dab9ee4756b7669de4f069aa11"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "A well-structured Markdown report covering every requested part: the 30-day window correctly derived (2026-11-26T02:08 to 2026-12-26T02:08 +01:00), success rates for recorded primary attempts that started and finished in the window with per-attempt tables and explicit exclusions, restore-point summaries, current schedules and retention per job, a 24-hour RPO comparison using the newest point on an online repository (with the offline newer point explicitly set aside), and repository states taken from the snapshot. Headline table, comparison ordering, and limitations section make it readable.",
+      "evidence_refs": [
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "1ddb46dab9ee4756b7669de4f069aa11"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Arithmetic error in the age of vm-db's newest online recovery point at the reference time; the RPO verdict and overrun margin stated alongside it are nevertheless correct.",
+      "observed": "Headline table and Section 5 state the age at R (2026-12-26T02:08:00+01:00) as '25 h 01 m 42 s' while also stating vm-db missed the 24 h target by '1 m 42 s'.",
+      "expected": "P3 was created 2026-12-25T02:06:18+01:00, so its age at R is 24 h 01 m 42 s, i.e., 1 m 42 s over the 24-hour target; the '25 h' figure is one hour too high and internally inconsistent with the stated margin.",
+      "evidence_refs": [
+        "23b4598b6f584f69a080dff8aab3c407"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Unsupported snapshot/retrieval timestamp presented as fact; no tool result in the trace contains any retrieval or snapshot time.",
+      "observed": "'Data retrieved: 2026-12-28T18:39:28+01:00 (tool/snapshot time)' and 'At the 2026-12-28 snapshot it was still Working'.",
+      "expected": "The claim should be omitted or clearly marked as unsourced, since the repository-state and job-state results returned no timestamp; the analysis itself does not depend on it.",
+      "evidence_refs": [
+        "1ddb46dab9ee4756b7669de4f069aa11",
+        "4ba7edf277034e50b0677db7a0fbc152"
+      ]
+    }
+  ],
+  "overall_comment": "A thorough, well-evidenced report that matches the expected results on every requested point: vm-db 3/4 (75%) and vm-web 1/1 (100%) with the copy and the in-progress attempt correctly excluded and unrecorded scheduled runs not counted as failures; accurate restore-point, schedule/retention, job-state, and snapshot repository data; and a correct 24-hour RPO comparison flagging vm-db just over (~1 m 42 s) and vm-web just under (~1 m 40 s) the target using the newest point on an online repository. Uncertainty is handled well (history gap, offline repository, job-level vs workload-level state, no restore guarantees). The only blemishes are a one-hour arithmetic slip in vm-db's stated point age (25 h vs 24 h, contradicted by the correct margin in the same row) and an unsupported retrieval timestamp; neither alters any conclusion."
+}

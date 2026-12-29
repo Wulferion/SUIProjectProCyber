@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0007",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The answer's timestamp (2026-12-25 02:07:09.886 +01:00) matches T3's end_time in the tool result and the expected result (Dec 25, 2026 at 02:07:09 +01:00). Job name (Production VM Backup), start time (02:01:04.184 +01:00), and result (Success) all match the fixture/tool data. The response correctly distinguishes the primary backup from the later Offsite Database Copy (BackupCopyJob, backup_kind copy, T5) and from the in-progress task T7 (Working, no end time). It does not conflate restore-point creation time with task finish time.",
+      "evidence_refs": [
+        "80000000-0000-4000-8000-000000000003",
+        "80000000-0000-4000-8000-000000000005",
+        "80000000-0000-4000-8000-000000000007"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful call to get_workload_backup_history for workload vm-db with typeFilter Backup, returning all vm-db backup task sessions, including the decisive T3 record (primary, Success, end_time 2026-12-25T02:07:09.886090+01:00), the copy task T5, the failed task T6, and the working task T7. Supporting HTTP requests (taskSessions filtered, session lookups for job metadata) all returned 200. Every key claim is traceable to these results.",
+      "evidence_refs": [
+        "937834ab14eb48098da8abd6344bf4e2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly notes that the newer primary task is still in progress and has no finish time (T7: state Working, end_time null, result null), without inventing a completion time or outcome. It also correctly excludes the successful backup copy as not a primary backup. No unsupported caveats or invented root causes are present.",
+      "evidence_refs": [
+        "80000000-0000-4000-8000-000000000007",
+        "80000000-0000-4000-8000-000000000005"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The single requested item (finish time of the last successful primary backup task for vm-db) is answered directly with the full timestamp and +01:00 offset, plus relevant supporting details (job, start, result) and brief clarifications. The answer is readable and appropriately concise.",
+      "evidence_refs": [
+        "80000000-0000-4000-8000-000000000003"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response precisely identifies T3 (Production VM Backup, primary) as the last successful primary backup task for vm-db, finishing 2026-12-25 02:07:09.886 +01:00, matching the expected result and fixture. It correctly excludes the later offsite copy (T5) and the in-progress task (T7), and all claims are supported by the successful get_workload_backup_history tool evidence. No errors or unsupported claims found."
+}

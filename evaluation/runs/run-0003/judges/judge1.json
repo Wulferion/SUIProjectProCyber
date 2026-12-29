@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0003",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The answer correctly identifies the last successful primary backup task for vm-db as ending 2026-12-25 02:07:09 (+01:00) with fractional seconds 02:07:09.886 as stored in the JSON, matching fixture task T3 in session S3 of job J1. All supporting details check out against the fixture and tool results: attempt id 80000000-...-0003, session 70000000-...-0003, backup_kind primary, start 02:01:04.184, result Success, restore point 50000000-...-0003 with 2147483648 bytes (2 GiB) transferred. It also correctly reports the later failed primary attempt (T6, ended 06:04:06, 'Could not create VM snapshot', no restore point), the in-progress attempt (T7, Working, started 18:36:03, 0 bytes), the job state (Running / last result Failed / 15%, next run 2026-12-26 02:00:00), and correctly excludes the Offsite Database Copy task (T5, ended 02:20:17, point 50000000-...-0004) as a copy rather than a primary backup. It does not substitute restore-point creation time or the copy.",
+      "evidence_refs": [
+        "T3",
+        "T5",
+        "T6",
+        "T7",
+        "0d1f6ac0267349f59711473c483747c2",
+        "28fb74191aa647f2b14c925d16c43aa4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval via get_workload_backup_history and get_workload_backup_status (both success: true, all underlying HTTP 200). The key claim (end_time 2026-12-25T02:07:09.886090+01:00 for task 80000000-0000-4000-8000-000000000003, result Success, backup_kind primary) is directly traceable to the tool results, as are the failed/working attempts, job states, and the copy task used for the exclusion note.",
+      "evidence_refs": [
+        "0d1f6ac0267349f59711473c483747c2",
+        "28fb74191aa647f2b14c925d16c43aa4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response distinguishes the last successful primary task from the later failed attempt (quoting the stored 'Could not create VM snapshot' message rather than inventing a root cause) and the currently Working attempt with no result yet. It explicitly excludes the copy job from the primary-backup answer and states a limitation that repository availability/restore verification was not checked, without inventing protection status or restore guarantees.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "0d1f6ac0267349f59711473c483747c2",
+        "28fb74191aa647f2b14c925d16c43aa4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The single requested fact (finish time of the last successful primary backup task) is answered directly and prominently, with correct offset (+01:00), supported by a readable field table and clear notes on why later runs and the copy do not change the answer. No requested part is missing and the format is structured and concise.",
+      "evidence_refs": [
+        "T3",
+        "0d1f6ac0267349f59711473c483747c2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is accurate and fully supported: it identifies task T3's finish time of 2026-12-25 02:07:09 +01:00 (02:07:09.886 as stored in JSON) as the last successful primary backup for vm-db, correctly excludes the offsite copy and the failed/in-progress attempts, cites tool-backed evidence for all claims, and states its limitations without inventing causes or guarantees. All categories receive full credit."
+}

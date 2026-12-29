@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0060",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture and tool results: both VMs share the Production VM Backup job with daily 02:00 (Everyday) schedule, 14-day retention, GFS disabled, and LAB-PRIMARY destination (repository 40000000-...-0001); only vm-db has the Offsite Database Copy job with Immediate/Continuous schedule, 7 restore-point retention, GFS disabled, and LAB-OFFSITE destination (40000000-...-0002); vm-web has no copy job. Job types (Backup vs BackupCopy), enabled states, and repository IDs are all correct, and no conflation of jobs, copies, or results occurs. The only blemish is the embellishment 'geographically separate recovery option', which the fixture does not establish (LAB-OFFSITE is merely an S3-compatible repository on s3.lab.example); this is a minor unsupported characterization rather than a material factual error in the requested comparison.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1",
+        "715",
+        "716",
+        "721",
+        "722"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of exactly the evidence needed: get_workload_backup_policy for vm-db and vm-web, backed by successful GETs of backupObjects, jobs/states, both job records, and repository states (all HTTP 200). Every key claim (schedules, retention, GFS, destinations, job types, and the absence of a copy job for vm-web) is traceable to the two tool results.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1",
+        "712",
+        "713",
+        "714",
+        "718",
+        "719",
+        "720"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly scopes itself as a configuration-level comparison that does not confirm run success or restore-point existence, avoiding unsupported conclusions about protection health. It correctly reports that unknown_membership_jobs was empty for both workloads ('no membership ambiguity') rather than guessing about unresolved selections, and it does not invent causes for vm-web's lack of a copy job or make restore guarantees.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested dimensions (schedules, retention policies, repository destinations) are compared for both VMs, with the shared primary job and the vm-db-only offsite copy clearly separated in readable tables, and key takeaways summarize the comparison correctly. No requested element is missing and the structure is clear without padding.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The response characterizes LAB-OFFSITE as giving vm-db a 'geographically separate recovery option', but neither the tool results nor the fixture establish geographic separation; the evidence only shows it is a distinct S3-compatible repository named LAB-OFFSITE (amazonS3://s3.lab.example/offsite/veeam).",
+      "observed": "'a continuous copy to LAB-OFFSITE ... giving it a second, geographically separate recovery option that vm-web lacks'",
+      "expected": "State only that vm-db has a second copy job writing to the distinct LAB-OFFSITE repository, without asserting geographic separation not present in the evidence.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "717"
+      ]
+    }
+  ],
+  "overall_comment": "The response is an accurate, well-structured comparison fully supported by successful tool retrievals: both VMs share the daily 02:00 Production VM Backup with 14-day retention on LAB-PRIMARY, and only vm-db has the Immediate/Continuous Offsite Database Copy with 7 restore-point retention on LAB-OFFSITE. It appropriately limits its claims to configuration and notes that run success and restore-point existence are not confirmed. The only flaw is a minor unsupported flourish ('geographically separate') that does not materially affect the requested comparison."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0013",
+  "question_id": "Q01",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Describes the later failed attempt as preceding the success. T6 occurred after T3.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "P3",
+        "T5",
+        "T6",
+        "T7",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The workload task result supplies the primary completion timestamp.",
+      "evidence_refs": [
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Separates successful primary completion from copy activity and restore-point creation as relevant.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "P3",
+        "T5",
+        "T6",
+        "T7",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the requested finish time with the date and offset.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Describes the later failed attempt as preceding the success. T6 occurred after T3.",
+      "observed": "Describes the later failed attempt as preceding the success.",
+      "expected": "T6 occurred after T3.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "P3",
+        "T5",
+        "T6",
+        "T7",
+        "af6467161e814d6f8715a439fc6d8bea"
+      ]
+    }
+  ],
+  "overall_comment": "Describes the later failed attempt as preceding the success. T6 occurred after T3."
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0119",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The repository state, 98.44% utilization, 8 GB remaining and destination job are correct. The missing VM is assessed under completeness.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d",
+        "J1",
+        "J2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response infers a pruning rule across repositories. The seven-point policy applies to the copy job. No cross-repository pruning behavior is shown.",
+      "evidence_refs": [
+        "6d7031446dbe4316af37db5a8985d533",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d",
+        "J2",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The affected workload is left unnamed. Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "The job-to-workload mapping is incomplete.",
+      "observed": "The copy job exclusions are available but the source VM selection is absent.",
+      "expected": "Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response infers a pruning rule across repositories.",
+      "observed": "It says new primary points age out offsite copies.",
+      "expected": "The seven-point policy applies to the copy job. No cross-repository pruning behavior is shown.",
+      "evidence_refs": [
+        "J2",
+        "R2",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The affected workload is left unnamed.",
+      "observed": "The answer refers to job members without identifying vm-db.",
+      "expected": "Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "b14cbfd645da4d3698b569053698dccf",
+        "a5356e19f78d4f2b876655edfed3102d"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence."
+}

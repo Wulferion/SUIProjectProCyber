@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0104",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Core claims match the fixture: primary backup 'Production VM Backup' (type Backup) to LAB-PRIMARY with 14-day retention, secondary 'Offsite Database Copy' (type BackupCopy) to LAB-OFFSITE with 7-restore-point retention, GFS disabled for both. Restore point inventory is correct: Full 2026-12-22 02:08, increments 2026-12-23 and 2026-12-25 on LAB-PRIMARY (three primary points) and one Full copy point from the 2026-12-25 02:12–02:20 run on offline LAB-OFFSITE (~20 GiB transferred matches 21474836480 bytes). Repository facts are correct: LAB-PRIMARY online, 2048 GB, ~35% utilized (1,327.5 GB free); LAB-OFFSITE offline, 512 GB, 98.4% (8 GB free). The response does not claim both copies are currently usable, matching the expected result. One minor imprecision: the failed 06:01–06:04 run is called the 'most recent primary attempt' even though a newer run is in progress (the response notes the in-progress run in the next bullet, so the overall picture is correct and primary/copy/job/task results are not conflated).",
+      "evidence_refs": [
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8",
+        "968d8257ba714e20a30964dda961eaae"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all needed evidence: workload lookup (search_workloads), job configuration with retention policies and repository mapping (get_workload_backup_policy), run/attempt status including the failed and in-progress attempts and latest copy (get_workload_backup_status), the four restore points with repository names and online flags (get_workload_restore_points), and repository capacity/utilization/online state (list_repositories). All key claims (jobs, types, schedules, retention, repositories, point counts/types/dates, offline status, utilization) are traceable to these tool results.",
+      "evidence_refs": [
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e",
+        "5c264a51774c486599c3b5d4ef5793d8",
+        "968d8257ba714e20a30964dda961eaae",
+        "e3013428846047b1aa57adbeaf082802"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly flags that LAB-OFFSITE is offline, that this limits actual redundancy, that the copy point is not currently usable, and that advertised restore operations do not prove recoverability — all appropriate and supported. However, it makes an unsupported causal/predictive claim that the ~98% full repository 'will likely block the next copy even once it comes back online' and that redundancy is degraded 'until ... its capacity freed up.' The fixture explicitly states the offline status and low free space are separate observations and neither is given as a cause of any failure; the fixture contains no basis for predicting the next copy job's outcome. This is an invented root-cause-style prediction, so the category is only partially met.",
+      "evidence_refs": [
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: whether vm-db has redundant backups (yes, configured, with the offline caveat), identification of the primary copy (Production VM Backup) and secondary copy (Offsite Database Copy), their repositories (LAB-PRIMARY, LAB-OFFSITE), and their retention policies (14 days, 7 restore points). The answer is structured with clear tables and sections and is readable. Extra context (job state, failed/in-progress attempts) does not replace or obscure the requested items.",
+      "evidence_refs": [
+        "75efe18b1d5042b4ace38b4ffd80bea7",
+        "8cf49f068ad94b5c8b3ebb6e34dbce9e"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "medium",
+      "description": "Unsupported predictive/causal claim linking repository capacity to future copy-job failure.",
+      "observed": "'The LAB-OFFSITE repository being ~98% full will likely block the next copy even once it comes back online' and redundancy degraded 'until LAB-OFFSITE is brought back online and its capacity freed up.'",
+      "expected": "The offline status and low free space are separate observations; the fixture gives no causal link or basis for predicting the next copy outcome. The answer should state the offline limitation without inventing causes or future failures.",
+      "evidence_refs": [
+        "5c264a51774c486599c3b5d4ef5793d8"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The failed 06:01–06:04 run is labeled 'the most recent primary attempt,' although a newer attempt (T7 in S6, started 18:36) is in progress; the next bullet does note the running job, so the overall picture is correct.",
+      "observed": "'The most recent primary attempt (2026-12-25 06:01–06:04 CET) failed ... A new primary run is currently in progress (started 2026-12-25 18:36 CET, ~15% progress).'",
+      "expected": "The latest attempt is the still-working T7 in S6; T6 in S5 is the latest completed attempt, which failed with 'Could not create VM snapshot.'",
+      "evidence_refs": [
+        "968d8257ba714e20a30964dda961eaae"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly answers the question: vm-db is covered by a primary backup (Production VM Backup, 14-day retention, LAB-PRIMARY) and a secondary copy (Offsite Database Copy, 7 restore points, LAB-OFFSITE), with three primary points and one copy point, and it properly avoids claiming both copies are currently usable given the offline offsite repository. All claims are backed by successful tool calls. The main weakness is a speculative prediction that the nearly full offsite repository will block future copies, which the fixture does not support, plus a minor mislabel of the failed run as the 'most recent' attempt."
+}

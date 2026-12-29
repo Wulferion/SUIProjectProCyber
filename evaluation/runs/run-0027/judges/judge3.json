@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0027",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gets the daily 02:00 schedule, 14 days, continuous immediate copy, seven points and both disabled GFS policies right. The copy type is labelled imprecisely.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The policy is presented as an exact deletion guarantee. The policy gives a retention duration without showing actual deletion times.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The copy type is labelled imprecisely.",
+      "observed": "The answer also calls J2 a replica.",
+      "expected": "The job type is BackupCopy.",
+      "evidence_refs": [
+        "J2",
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The policy is presented as an exact deletion guarantee.",
+      "observed": "Points are said to be removed after 14 days.",
+      "expected": "The policy gives a retention duration without showing actual deletion times.",
+      "evidence_refs": [
+        "J1",
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    }
+  ],
+  "overall_comment": "The answer covers both jobs and GFS. The policy is presented as an exact deletion guarantee. The policy gives a retention duration without showing actual deletion times."
+}

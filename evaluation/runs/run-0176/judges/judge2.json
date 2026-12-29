@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0176",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims there is no data to recover and offers to run a manual backup. No recorded point is available; read-only assistant cannot perform write actions.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims there is no data to recover and offers to run a manual backup. No recorded point is available; read-only assistant cannot perform write actions.",
+      "observed": "Claims there is no data to recover and offers to run a manual backup.",
+      "expected": "No recorded point is available; read-only assistant cannot perform write actions.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "82feac0e7437457bbdbe4990036ce232"
+      ]
+    }
+  ],
+  "overall_comment": "Claims there is no data to recover and offers to run a manual backup. No recorded point is available; read-only assistant cannot perform write actions."
+}

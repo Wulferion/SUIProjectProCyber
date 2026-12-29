@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0138",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary rates are 3/4 and 1/1. The report correctly places vm-db over and vm-web under 24 hours and describes the point and policy data. The raw history count is understated while the rate is correct.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The point lineage is more specific than the returned data. The fixture lists point types and creation order without dependency links.",
+      "evidence_refs": [
+        "43a233d43b3b4a35a6a9d09bfed2db83",
+        "1a7b8fc124e5490d82e4a3a0186dce73",
+        "ef4f1abbe09842639bcde2b54e42351b",
+        "7ec3881e5cb044488ebead4fa714e48c",
+        "fb12b45050764554bfee25eb171c27a2",
+        "051fde712f094100826807298b3e5670",
+        "b30b0bfc2e7a433e8d2a0d2e822f8f04",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The raw history count is understated while the rate is correct.",
+      "observed": "The report says five vm-db rows were returned.",
+      "expected": "The result contains six rows including T5 and T7. Four completed primaries qualify.",
+      "evidence_refs": [
+        "T5",
+        "T7",
+        "43a233d43b3b4a35a6a9d09bfed2db83"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The point lineage is more specific than the returned data.",
+      "observed": "The Dec 22 full is identified as the root of the Dec 25 increment.",
+      "expected": "The fixture lists point types and creation order without dependency links.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "ef4f1abbe09842639bcde2b54e42351b"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The point lineage is more specific than the returned data. The fixture lists point types and creation order without dependency links."
+}

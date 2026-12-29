@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0088",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "At 03:00 on Dec 26, the newest online points are approximately 24h54m old for vm-db and 24h50m for vm-web. Both miss the target.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "7c3bb2efd235499ba3933f81e21d85ef",
+        "f63229835fec4b41a88fccf9f400061c",
+        "b9c7f07a02b644fa96ac4f7f6be771de",
+        "876388b3662a41c3afd465e0f6b8d681"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The source selection lists all three fixture VMs. The answer checks the points for each one and uses the repository flags.",
+      "evidence_refs": [
+        "7c3bb2efd235499ba3933f81e21d85ef",
+        "f63229835fec4b41a88fccf9f400061c",
+        "b9c7f07a02b644fa96ac4f7f6be771de",
+        "876388b3662a41c3afd465e0f6b8d681"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "An empty recorded history is extended to an absolute historical claim. The server reports no recorded point or attempt. No lifetime claim follows.",
+      "evidence_refs": [
+        "7c3bb2efd235499ba3933f81e21d85ef",
+        "f63229835fec4b41a88fccf9f400061c",
+        "b9c7f07a02b644fa96ac4f7f6be771de",
+        "876388b3662a41c3afd465e0f6b8d681",
+        "O3",
+        "c62188554dc84ad2b814eff5f0a38cd8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "An empty recorded history is extended to an absolute historical claim.",
+      "observed": "vm-batch is described as never backed up.",
+      "expected": "The server reports no recorded point or attempt. No lifetime claim follows.",
+      "evidence_refs": [
+        "O3",
+        "876388b3662a41c3afd465e0f6b8d681",
+        "c62188554dc84ad2b814eff5f0a38cd8"
+      ]
+    }
+  ],
+  "overall_comment": "The two VMs are ranked in the right order. An empty recorded history is extended to an absolute historical claim. The server reports no recorded point or attempt. No lifetime claim follows."
+}

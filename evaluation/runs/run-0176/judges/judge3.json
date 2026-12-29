@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0176",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "82feac0e7437457bbdbe4990036ce232",
+        "a6631c38bb7c4d1883ce9f6d6e50a550"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy resolves vm-batch to Production VM Backup. Separate history and point calls return empty lists.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "82feac0e7437457bbdbe4990036ce232",
+        "a6631c38bb7c4d1883ce9f6d6e50a550"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer distinguishes configured protection from evidence of recovery and avoids assigning a VM-specific failure. The closing offer implies an unavailable write capability.",
+      "evidence_refs": [
+        "5a3a9f0a60f7414db860e8c447cc5686",
+        "82feac0e7437457bbdbe4990036ce232",
+        "a6631c38bb7c4d1883ce9f6d6e50a550",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The closing offer implies an unavailable write capability.",
+      "observed": "The assistant offers a manual backup.",
+      "expected": "The supplied assistant is read-only. A manual backup requires an operator.",
+      "evidence_refs": [
+        "J1",
+        "5a3a9f0a60f7414db860e8c447cc5686"
+      ]
+    }
+  ],
+  "overall_comment": "The response explains why an enabled job alone cannot establish that vm-batch can be recovered. The closing offer implies an unavailable write capability."
+}

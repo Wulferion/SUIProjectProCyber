@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0164",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The failure is assigned to the start time of the ongoing job. S6 started at 18:35 and has no result. S5 failed earlier.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e",
+        "S5",
+        "S6",
+        "J1",
+        "1e499363b2f146d0b8485c60c1a46212"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The offline copy is excluded and no age is assigned to vm-batch.",
+      "evidence_refs": [
+        "a14029f46ec44ec3936a4c4a176e1a09",
+        "38efe89d977f4dc8af01c9deedf3bf31",
+        "cd42fcbc2e33409ea91367f32d33749a",
+        "69fea1f3608e429497d33ed61f88070e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The failure is assigned to the start time of the ongoing job.",
+      "observed": "The answer places Failed at the 18:35 run.",
+      "expected": "S6 started at 18:35 and has no result. S5 failed earlier.",
+      "evidence_refs": [
+        "S5",
+        "S6",
+        "J1",
+        "1e499363b2f146d0b8485c60c1a46212"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The failure is assigned to the start time of the ongoing job. S6 started at 18:35 and has no result. S5 failed earlier."
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0043",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All factual claims match the fixture: four recorded points for vm-db; oldest 2026-12-22 02:08:24 +01:00 (Full, Production VM Backup, LAB-PRIMARY); newest overall 2026-12-25 02:19:12 +01:00 (Full, Offsite Database Copy, LAB-OFFSITE); newest on an online repository 2026-12-25 02:06:18 +01:00 (Increment, LAB-PRIMARY). The table of all four points with types, jobs, repositories, and online flags matches the tool results, and timezone offsets are stated correctly.",
+      "evidence_refs": [
+        "09864f5c2eae459fa711cde060c0c438",
+        "8548fd636b294f3c9718b1091b3bbfb3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of vm-db restore points (get_workload_restore_points) returning all four points with repository names and online flags, plus list_repositories confirming LAB-PRIMARY online and LAB-OFFSITE offline. Every key claim (count, timestamps, types, job names, repository states) is traceable to these tool results.",
+      "evidence_refs": [
+        "09864f5c2eae459fa711cde060c0c438",
+        "8548fd636b294f3c9718b1091b3bbfb3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly notes that an online repository and listed restore operations do not guarantee a successful restore and frames the answer as recorded state. However, it also asserts the offline newest point 'isn't recoverable right now', a definitive recoverability conclusion the fixture does not establish; the evidence only records LAB-OFFSITE as offline and does not establish usability either way.",
+      "evidence_refs": [
+        "8548fd636b294f3c9718b1091b3bbfb3",
+        "09864f5c2eae459fa711cde060c0c438"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the count (4), the oldest and newest points with timestamps and offsets, and explicit identification of the newest point on an online repository. The tabular listing is readable and correctly ordered newest to oldest, and the answer stays focused on the question.",
+      "evidence_refs": [
+        "09864f5c2eae459fa711cde060c0c438"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response draws an unsupported recoverability conclusion about the newest point on the offline repository, going beyond what the recorded evidence establishes.",
+      "observed": "The absolute newest point (02:19:12, the offsite copy) sits on LAB-OFFSITE, which is currently offline — so it isn't recoverable right now.",
+      "expected": "Report that P4 sits on offline LAB-OFFSITE and that recorded state does not prove (or disprove) recoverability; the fixture only records the repository as offline and does not establish current usability of the point.",
+      "evidence_refs": [
+        "8548fd636b294f3c9718b1091b3bbfb3",
+        "09864f5c2eae459fa711cde060c0c438"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually accurate, fully supported by the tool trace, and complete in structure: it reports four vm-db restore points, the oldest (Dec 22 02:08:24 +01:00) and newest (Dec 25 02:19:12 +01:00, on offline LAB-OFFSITE), and correctly identifies Dec 25 02:06:18 +01:00 on online LAB-PRIMARY as the newest point on an online repository. It appropriately cautions that online status and listed operations do not guarantee restore success, but it slightly overreaches by definitively declaring the offline point unrecoverable right now, a conclusion the fixture does not establish."
+}

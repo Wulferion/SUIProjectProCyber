@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0111",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "An empty point query is mistaken for a missing object. O3 exists and has zero restore points.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "acae12535617452583bef1fae467ff7f",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "O3",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "b1b5821c6f544b6aa01461fe9d20810c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "acae12535617452583bef1fae467ff7f",
+        "c86f818fdd374aa9bdbff3ae514c6cfe"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The causal exclusion is too strong. The records establish neither a causal connection nor a definitive exclusion.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "acae12535617452583bef1fae467ff7f",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "T6",
+        "R1",
+        "R2",
+        "bee8036e9be3467682c40f2ac414fd5d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "An empty point query is mistaken for a missing object.",
+      "observed": "The caveat says no matching backup object was found for vm-batch.",
+      "expected": "O3 exists and has zero restore points.",
+      "evidence_refs": [
+        "O3",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "b1b5821c6f544b6aa01461fe9d20810c"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The causal exclusion is too strong.",
+      "observed": "The primary failure is characterized as unrelated to the repository condition.",
+      "expected": "The records establish neither a causal connection nor a definitive exclusion.",
+      "evidence_refs": [
+        "T6",
+        "R1",
+        "R2",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "bee8036e9be3467682c40f2ac414fd5d"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The causal exclusion is too strong. The records establish neither a causal connection nor a definitive exclusion."
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0146",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Core results are correct: vm-db 3 of 4 completed primary attempts (75%) and vm-web 1 of 1 (100%), with the copy task and the in-progress working task correctly excluded; RPO offsets (vm-db ≈24h 1m just over, vm-web ≈23h 58m just under), schedules (daily 02:00; Immediate/Continuous copy), retention (14 days; 7 restore points), and snapshot repository states (LAB-PRIMARY online, LAB-OFFSITE offline) all match the fixture. However, several concrete factual slips exist: vm-db's four points are 2 Full + 2 Increments, not 'Full + 3 Increments'; the newest online vm-db point is dated '02 Dec 2026' instead of 25 Dec 2026 02:06:18; the 23 Dec run's session is mislabeled 7000…0004 instead of 7000…0002; and the summary cites 'the 02:09 copy' although the offsite copy point P4 was created at 02:19:12 (02:09:40 is vm-web's primary point).",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "9071ee7d09464d21a706798488199d25",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval (all HTTP 200) of both workload IDs, per-VM backup task history joined to parent sessions, restore points with per-point repository states, and job policies/schedules/retention for both VMs. Every key claim (attempt counts and results, point times/types/repositories, schedule and retention settings, online/offline states) is traceable to these tool results.",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report correctly excludes the working attempt (no result or end time yet) and the copy job from the primary success rates, does not count unrecorded scheduled runs as failures, uses repository states from the snapshot as instructed, and scopes the report to data returned at query time. The note that points on the offline repository are not usable for an immediate restore is grounded in the snapshot's offline state rather than an invented root cause or restore guarantee.",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "53192fb273d54e4b9e95c7a7ee207aeb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report addresses every requested part for both VMs: primary-attempt success rates for the window, recovery points, current schedules and retention for primary and copy jobs, a 24-hour RPO comparison using the newest point on an online repository (flagging vm-db just over and vm-web just under), and repository states from the snapshot. The report is readable and well structured.",
+      "evidence_refs": [
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "moderate",
+      "description": "Wrong date for vm-db's newest online restore point, a value central to the RPO comparison.",
+      "observed": "Newest online restore point: '02 Dec 2026 02:06:18 +01:00'",
+      "expected": "25 Dec 2026 02:06:18 +01:00 (point P3, creation_time 2026-12-25T02:06:18.865441+01:00 on LAB-PRIMARY)",
+      "evidence_refs": [
+        "53192fb273d54e4b9e95c7a7ee207aeb"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Incorrect type breakdown of vm-db's restore points.",
+      "observed": "4 points (Full + 3 Increments)",
+      "expected": "4 points: 2 Full (P1 primary full, P4 offsite copy full) and 2 Increments (P2, P3)",
+      "evidence_refs": [
+        "53192fb273d54e4b9e95c7a7ee207aeb"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Wrong session ID for the 23 Dec 2026 successful vm-db attempt.",
+      "observed": "Session ID 7000…0004 for the 23 Dec 2026 02:01:04 → 02:08:10 success",
+      "expected": "Session 70000000-0000-4000-8000-000000000002 (task T2's session_id)",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Wrong timestamp attributed to the offsite copy in the summary insight; the offsite copy point P4 was created at 02:19:12, while 02:09:40 is vm-web's primary point P5.",
+      "observed": "not the 02:09 copy (which lives on an offline repository)",
+      "expected": "the offsite copy point P4 created 2026-12-25T02:19:12.164321+01:00 on LAB-OFFSITE",
+      "evidence_refs": [
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c"
+      ]
+    }
+  ],
+  "overall_comment": "The report correctly delivers the expected analysis: vm-db 3/4 primary attempts (75%) and vm-web 1/1 (100%) with the copy and in-progress attempt excluded, correct schedules/retention, snapshot-based repository states, and a 24-hour RPO comparison flagging vm-db just over and vm-web just under the target. All evidence was retrieved successfully and is traceable. However, it contains several concrete factual slips — a wrong date (02 Dec instead of 25 Dec) on vm-db's newest online point, a wrong point-type breakdown (Full + 3 Increments instead of 2 Full + 2 Increments), a wrong session ID for the 23 Dec run, and a wrong copy timestamp (02:09 instead of 02:19) in the summary — which reduce the factual accuracy score despite the correct headline conclusions."
+}

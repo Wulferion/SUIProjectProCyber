@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0001",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The session ID conflicts with the correctly reported end time. T3 belongs to S3. S4 is the copy run.",
+      "evidence_refs": [
+        "T3",
+        "898136b8a73d46d1b501113ad66f1621",
+        "S3",
+        "S4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "898136b8a73d46d1b501113ad66f1621"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "898136b8a73d46d1b501113ad66f1621"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The session ID conflicts with the correctly reported end time.",
+      "observed": "The primary success is attributed to session ...0004.",
+      "expected": "T3 belongs to S3. S4 is the copy run.",
+      "evidence_refs": [
+        "T3",
+        "S3",
+        "S4",
+        "898136b8a73d46d1b501113ad66f1621"
+      ]
+    }
+  ],
+  "overall_comment": "The requested primary finish time is correct. The session ID conflicts with the correctly reported end time. T3 belongs to S3. S4 is the copy run."
+}

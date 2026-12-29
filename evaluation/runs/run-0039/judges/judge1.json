@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0039",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool result. The response correctly states 4 recorded restore points for vm-db (3 primary on LAB-PRIMARY, 1 offsite on LAB-OFFSITE), identifies the oldest point as 2026-12-22T02:08:24.502170+01:00 (Full, Production VM Backup, LAB-PRIMARY, online), the newest overall as 2026-12-25T02:19:12.164321+01:00 (Full, Offsite Database Copy, LAB-OFFSITE, offline), and the newest on an online repository as 2026-12-25T02:06:18.865441+01:00 (Increment, LAB-PRIMARY, online), correctly citing point ID 50000000-0000-4000-8000-000000000003 (P3). Point types, job names, repository states, and +01:00 offsets all agree with the tool result.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4",
+        "456",
+        "457",
+        "458",
+        "459",
+        "460",
+        "461",
+        "462"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db that retrieved the backup objects, the restore points for object 10000000-0000-4000-8000-000000000001, both backups (B1, B2), both jobs (J1, J2), and the repository states. Every key claim (count, timestamps, types, repository names, and online/offline status) is directly traceable to the returned tool result. No unsupported guesses were used.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4",
+        "456",
+        "462"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes the offline newest point (P4 on LAB-OFFSITE) from the newest point on an online repository (P3 on LAB-PRIMARY) without asserting that the offline point is unusable, and it adds the appropriate limitation that repository availability alone does not guarantee a successful restore. No root causes or restore guarantees were invented.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the total count, the oldest point, the newest point, and the newest point on an online repository, each with creation time, type, job, and repository state. The table is readable and structured, and the answer identifies the specific online point by its full restore point ID.",
+      "evidence_refs": [
+        "d0ffef603b874d1bbd5b2b7212b636c4"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate and complete: it reports 4 restore points for vm-db, correctly identifies the oldest (P1, Dec 22 02:08:24 +01:00), the newest overall (P4, Dec 25 02:19:12 +01:00 on offline LAB-OFFSITE), and the newest on an online repository (P3, Dec 25 02:06:18 +01:00 on LAB-PRIMARY), with an appropriate caveat that repository availability does not guarantee recoverability. All claims are supported by the successful tool retrieval in the trace."
+}

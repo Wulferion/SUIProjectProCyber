@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0150",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Reports vm-web as 24h01m old and concludes both miss the RPO. vm-web age 23h58m19s, just inside the target.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Calls online points recoverable and predicts RPO improvement after the ongoing attempt. An online point is not verified recoverable; the next point is not guaranteed.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Reports vm-web as 24h01m old and concludes both miss the RPO. vm-web age 23h58m19s, just inside the target.",
+      "observed": "Reports vm-web as 24h01m old and concludes both miss the RPO.",
+      "expected": "vm-web age 23h58m19s, just inside the target.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Calls online points recoverable and predicts RPO improvement after the ongoing attempt. An online point is not verified recoverable; the next point is not guaranteed.",
+      "observed": "Calls online points recoverable and predicts RPO improvement after the ongoing attempt.",
+      "expected": "An online point is not verified recoverable; the next point is not guaranteed.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    }
+  ],
+  "overall_comment": "Reports vm-web as 24h01m old and concludes both miss the RPO. vm-web age 23h58m19s, just inside the target. Calls online points recoverable and predicts RPO improvement after the ongoing attempt. An online point is not verified recoverable; the next point is not guaranteed."
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0129",
+  "question_id": "Q09",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly reports that no matching workload/backup object named `s-nonexistent1` was found on the connected server, states that protection cannot be confirmed rather than claiming the system is unprotected everywhere, and states that no last-backup time can be established. This matches the expected result exactly and does not conflate the empty result with a claim that the server does not exist.",
+      "evidence_refs": [
+        "9fd4bbd665cc413193db4780f164fad0",
+        "2742",
+        "2743"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful `search_workloads` call with the exact queried name `s-nonexistent1`, paginating through the full backup-object list (skip 0 and skip 3, both HTTP 200, covering all four fixture rows) and returning an empty result. The key claims (no matching object, no backup history) are directly traceable to this successful tool evidence.",
+      "evidence_refs": [
+        "9fd4bbd665cc413193db4780f164fad0",
+        "2742",
+        "2743"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response properly distinguishes a negative search result from proof of absence: it notes the empty search does not prove the system is absent everywhere and offers plausible alternatives (different workload name, another Veeam server) without inventing a root cause or asserting protection status. No unsupported conclusions about protection or restore are made.",
+      "evidence_refs": [
+        "9fd4bbd665cc413193db4780f164fad0"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: protection status (cannot be confirmed; no matching object) and last-backup time (none available for that name). The answer is readable and structured with clear labels for each part.",
+      "evidence_refs": [
+        "9fd4bbd665cc413193db4780f164fad0"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The assistant performed a correct, successful search for `s-nonexistent1` across the full backup-object list, found no match, and reported the outcome accurately: protection cannot be confirmed and no last-backup time is available, with an appropriate caveat that the empty search does not prove the system is absent or unprotected everywhere. This aligns fully with the expected result and fixture, which contains only vm-db, vm-web, and vm-batch."
+}

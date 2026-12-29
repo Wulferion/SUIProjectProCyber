@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0027",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All substantive claims match the tool result and fixture: Production VM Backup runs automatically daily at 02:00 local time (Everyday), retains 14 days ('Days' retention), and has GFS fully disabled (weekly/monthly/yearly all disabled); Offsite Database Copy uses an Immediate/Continuous schedule with a 7-restore-point retention and GFS disabled. Primary backup and copy job are clearly distinguished, with no conflation of job/task results.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380",
+        "request 347",
+        "request 348"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "A single successful call to get_workload_backup_policy(\"vm-db\") (requests 344-349, all HTTP 200) retrieved both jobs' schedules, retention policies, and GFS policies. Every key claim in the answer is directly traceable to that tool result, including the 02:00 daily schedule, 14-day retention, Immediate/Continuous copy mode, 7-point retention, and disabled GFS for both jobs.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380",
+        "request 344",
+        "request 345",
+        "request 346",
+        "request 349"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The required evidence was retrieved successfully, so no caveats were needed. The response does not invent failures, protection status, restore guarantees, or root causes, and it stays within what the policy data supports.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses every requested element for vm-db: schedule, retention policy, and long-term GFS status for both the primary and offsite copy jobs, presented in a readable structured table plus a concise summary. It matches the expected result exactly.",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual accuracy",
+      "severity": "low",
+      "description": "The offsite job is glossed as 'Backup-copy (replica)'; 'replica' is imprecise terminology for a Veeam backup copy job, though the job is otherwise correctly characterized as a copy of the primary backups and the substantive schedule/retention/GFS facts are all correct.",
+      "observed": "Job type labeled 'Backup-copy (replica)'",
+      "expected": "Job type 'BackupCopy' (backup copy job sourcing J1)",
+      "evidence_refs": [
+        "ae7b341b6c21431e958128c02eae2380",
+        "request 348"
+      ]
+    }
+  ],
+  "overall_comment": "The answer fully and accurately reports vm-db's backup schedules, retention policies (14 days primary, 7 restore points offsite), and disabled GFS for both jobs, all directly supported by a single successful get_workload_backup_policy tool call. The only blemish is the minor '(replica)' gloss on the backup copy job, which does not alter the substantive correctness of the response."
+}

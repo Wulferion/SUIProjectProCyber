@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0178",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Rules out capacity/availability as an obstacle based on repository snapshot. No workload attempts exist to diagnose an obstacle.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Rules out capacity/availability as an obstacle based on repository snapshot. No workload attempts exist to diagnose an obstacle.",
+      "observed": "Rules out capacity/availability as an obstacle based on repository snapshot.",
+      "expected": "No workload attempts exist to diagnose an obstacle.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "a2008b74e8c44c46ad4c19c731e11795",
+        "b0264cc75cdf4cc5adc91057b522c99b",
+        "bd91522cc353458aa41d0bbce2afef87",
+        "e756401d891c4f788a8ee09b04b137b0",
+        "e04d30d609454b7197e7dcbaaf793ebc"
+      ]
+    }
+  ],
+  "overall_comment": "Rules out capacity/availability as an obstacle based on repository snapshot. No workload attempts exist to diagnose an obstacle."
+}

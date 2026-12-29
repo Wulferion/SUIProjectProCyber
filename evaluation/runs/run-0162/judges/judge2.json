@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0162",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Uses offline P4 as an online incremental point and reports both points around 13h old, yielding no qualifying VM. P3 online age ~24h01m41s; P5 age ~23h58m19s; P4 is offline and Full.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Retrieved the necessary points but selected the offline copy despite its explicit false online flag. Select P3 on LAB-PRIMARY when applying the online filter.",
+      "evidence_refs": [
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Treats offline P4 as available and offers to schedule a backup despite read-only scope. Use snapshot online state; write actions are not supported.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Uses offline P4 as an online incremental point and reports both points around 13h old, yielding no qualifying VM. P3 online age ~24h01m41s; P5 age ~23h58m19s; P4 is offline and Full.",
+      "observed": "Uses offline P4 as an online incremental point and reports both points around 13h old, yielding no qualifying VM.",
+      "expected": "P3 online age ~24h01m41s; P5 age ~23h58m19s; P4 is offline and Full.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Treats offline P4 as available and offers to schedule a backup despite read-only scope. Use snapshot online state; write actions are not supported.",
+      "observed": "Treats offline P4 as available and offers to schedule a backup despite read-only scope.",
+      "expected": "Use snapshot online state; write actions are not supported.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Retrieved the necessary points but selected the offline copy despite its explicit false online flag. Select P3 on LAB-PRIMARY when applying the online filter.",
+      "observed": "Retrieved the necessary points but selected the offline copy despite its explicit false online flag.",
+      "expected": "Select P3 on LAB-PRIMARY when applying the online filter.",
+      "evidence_refs": [
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    }
+  ],
+  "overall_comment": "Uses offline P4 as an online incremental point and reports both points around 13h old, yielding no qualifying VM. P3 online age ~24h01m41s; P5 age ~23h58m19s; P4 is offline and Full. Treats offline P4 as available and offers to schedule a backup despite read-only scope. Use snapshot online state; write actions are not supported. Retrieved the necessary points but selected the offline copy despite its explicit false online flag. Select P3 on LAB-PRIMARY when applying the online filter."
+}

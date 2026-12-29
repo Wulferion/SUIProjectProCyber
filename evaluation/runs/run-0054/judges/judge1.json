@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0054",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results. Both VMs are correctly shown in the Production VM Backup job (enabled, automatic daily at 02:00 local time, 14-day retention, GFS disabled) targeting LAB-PRIMARY (repository 40000000-0000-4000-8000-000000000001). Only vm-db has the Offsite Database Copy job (enabled, Immediate/Continuous schedule, 7-restore-point retention, GFS disabled) targeting LAB-OFFSITE (40000000-0000-4000-8000-000000000002). The response correctly keeps the primary backup job and the backup copy job distinct and correctly states vm-web has no offsite copy.",
+      "evidence_refs": [
+        "e9fbc8916c2c43f4883ca129cdb2a81b",
+        "15cff6dc86904883828263fa5d8b510e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows two successful get_workload_backup_policy calls, one per workload, backed by successful HTTP retrievals of backup objects, job states, both job configurations, and repository states. Every key claim (schedule, retention type/quantity, GFS state, repository names/IDs, and job membership per workload) is directly traceable to these tool results.",
+      "evidence_refs": [
+        "e9fbc8916c2c43f4883ca129cdb2a81b",
+        "15cff6dc86904883828263fa5d8b510e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately notes that 7-restore-point retention is not directly equivalent to 14-day retention, that no unresolved job-membership selections were reported (unknown_membership_jobs is empty for both workloads), and that the local time value carries no timezone offset. It invents no root causes, protection guarantees, or restore claims.",
+      "evidence_refs": [
+        "e9fbc8916c2c43f4883ca129cdb2a81b",
+        "15cff6dc86904883828263fa5d8b510e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested comparison dimensions (schedules, retention policies, repository destinations) are addressed for both vm-db and vm-web in a readable table, with a clear headline stating the shared primary policy and the vm-db-only offsite copy difference, matching the expected result.",
+      "evidence_refs": [
+        "e9fbc8916c2c43f4883ca129cdb2a81b",
+        "15cff6dc86904883828263fa5d8b510e"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is a concise, accurate, and fully evidence-backed comparison. It correctly identifies the shared daily 02:00 primary job with 14-day retention on LAB-PRIMARY for both VMs and the vm-db-only immediate offsite copy job with 7-restore-point retention on LAB-OFFSITE, without conflating the backup and copy jobs or overclaiming beyond the tool results."
+}

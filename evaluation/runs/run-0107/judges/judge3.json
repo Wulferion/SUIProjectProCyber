@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0107",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "LAB-OFFSITE is the only match. It is offline, 98.44% used, with 8 GB free. Offsite Database Copy and vm-db are exposed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "3d04fc3300604113bc11bb5cc53885db"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The repository listing and both job selections connect R2 to J2 and resolve the remaining source VM after exclusions.",
+      "evidence_refs": [
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "3d04fc3300604113bc11bb5cc53885db"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The causal exclusion is too strong. The records establish neither a causal connection nor a definitive exclusion.",
+      "evidence_refs": [
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "3d04fc3300604113bc11bb5cc53885db",
+        "T6",
+        "R1",
+        "R2",
+        "347d564627e049f9bbf039e0f845bc57"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Repository condition, space remaining, job and affected workload are all addressed.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The causal exclusion is too strong.",
+      "observed": "The primary failure is characterized as unrelated to the repository condition.",
+      "expected": "The records establish neither a causal connection nor a definitive exclusion.",
+      "evidence_refs": [
+        "T6",
+        "R1",
+        "R2",
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "347d564627e049f9bbf039e0f845bc57"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The causal exclusion is too strong. The records establish neither a causal connection nor a definitive exclusion."
+}

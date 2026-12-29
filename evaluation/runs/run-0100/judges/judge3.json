@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0100",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The primary backup mode is misstated. J1 uses incremental mode. P2 and P3 are increments.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831",
+        "J1",
+        "J2",
+        "P3",
+        "P4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The policy is treated as proof of data availability. The retrieved policy and repository states alone do not verify those outcomes.",
+      "evidence_refs": [
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831",
+        "J1",
+        "J2",
+        "R1",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The distinction between configured retention and the recorded inventory is missing. Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The primary backup mode is misstated.",
+      "observed": "The job is described as writing full backups daily.",
+      "expected": "J1 uses incremental mode. P2 and P3 are increments.",
+      "evidence_refs": [
+        "J1",
+        "P1",
+        "P2",
+        "P3",
+        "9bbd47ef652946d4a2d082d690d99e4d"
+      ]
+    },
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Evidence for actual copies is incomplete.",
+      "observed": "The trace provides the policy and destination states, without point records.",
+      "expected": "Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P3",
+        "P4",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The policy is treated as proof of data availability.",
+      "observed": "The local copy is described as accessible and every new backup as copied.",
+      "expected": "The retrieved policy and repository states alone do not verify those outcomes.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The distinction between configured retention and the recorded inventory is missing.",
+      "observed": "The answer gives retention limits without establishing the three primary points and one copy.",
+      "expected": "Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R2",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks."
+}

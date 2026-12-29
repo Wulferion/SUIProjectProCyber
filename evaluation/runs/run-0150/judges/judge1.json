@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0150",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Most claims match the fixture: vm-db 3/4 (75%) and vm-web 1/1 (100%) with the copy and in-progress attempt correctly excluded; restore point counts, types, timestamps, repositories, schedules, retention (14 days / 7 points, GFS disabled), job status (Running 15%, lastResult Failed, next run 2026-12-26 02:00), and repository capacities/utilization (35.18%, 98.44%) are all correct. However, the 24-hour RPO comparison contains a material calculation error: vm-web's newest online point (2026-12-25T02:09:40+01:00) is 23 h 58 min 20 s old at the 2026-12-26 02:08 reference, i.e., just UNDER the 24-hour target, but the report states '24 h 01 min', 'No (marginal)', and 'Both workloads are just past a 24-hour RPO.' The expected result requires flagging vm-db just over (correctly done at 24 h 02 min) and vm-web just under, so one of the two comparison verdicts is wrong.",
+      "evidence_refs": [
+        "6e72ebaab3b2439994123a85954c204c",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup for both VMs, backup task history filtered to the exact 30-day window for both VMs, restore points with repository online status, backup policies (schedule/retention/GFS), job states via infrastructure health, and repository states. Success rates, point inventories, policies, and repository figures are all traceable to these tool results. The vm-web RPO error is an arithmetic mistake on correctly retrieved data, not an evidence-selection failure.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "9ad93b275d4f4d4a9165e67b4981b994",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response properly excludes the in-progress attempt from the success rate rather than counting it as a failure, notes that missing earlier vm-web history is not proof no earlier runs existed (not treating unrecorded scheduled runs as failures), states that advertised operations do not prove restore success, treats the offline LAB-OFFSITE point as not currently usable, and avoids inventing root causes for the snapshot failure. The 'manual/extra' characterization of the 18:35 run is a minor unsupported label (hedged with '/extra'), but it does not invent protection status, root cause, or restore guarantees.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "9ad93b275d4f4d4a9165e67b4981b994"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response is a readable, structured Markdown report covering every requested part: success rates for completed primary attempts in the window (with exclusions noted), recovery points, current schedules and retention, a 24-hour RPO comparison using newest points on online repositories with the snapshot reference time stated, and repository states from the snapshot. Window boundaries are explicitly defined and the comparison follows the requested method.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "high",
+      "description": "The vm-web RPO age is miscalculated, flipping the comparison verdict. The newest online vm-web point was created 2026-12-25T02:09:40.794018+01:00, which is 23 h 58 min 20 s before the 2026-12-26T02:08:00+01:00 reference time, so vm-web is just UNDER the 24-hour target, not over it.",
+      "observed": "vm-web newest online point aged '24 h 01 min', verdict 'No (marginal)', and the summary 'Both workloads are just past a 24-hour RPO.'",
+      "expected": "vm-db just over the 24-hour target (newest online point 2026-12-25T02:06:18+01:00, age ≈ 24 h 02 min) and vm-web just under (age ≈ 23 h 58 min), per the fixture answer key.",
+      "evidence_refs": [
+        "6e72ebaab3b2439994123a85954c204c",
+        "09ea832df0f0439a8285504e6bf31a5f"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The report labels the 18:35 run a 'manual/extra 18:36 attempt'. The snapshot shows only that the run started off-schedule (daily 02:00) and is Running; the reason it started is not recorded. The hedge '/extra' keeps this minor and it does not affect any scored conclusion.",
+      "observed": "'the job is currently Running (15%) after a manual/extra 18:36 attempt'",
+      "expected": "Describe the 18:35 run as an off-schedule/in-progress run without asserting an unrecorded trigger, or omit the characterization.",
+      "evidence_refs": [
+        "9ad93b275d4f4d4a9165e67b4981b994",
+        "2619cfb3b5b841e09914c1bdd530fa63"
+      ]
+    }
+  ],
+  "overall_comment": "A well-structured, evidence-backed report: success rates (vm-db 3/4 = 75%, vm-web 1/1 = 100%), restore point inventories, schedules/retention, job state, and repository snapshot values all match the fixture, with sound handling of the in-progress attempt and missing history. Its one material defect is the vm-web RPO arithmetic: the point is 23 h 58 min old at the reference time (just under 24 h), but the report computes 24 h 01 min and concludes both workloads exceed the 24-hour RPO, contradicting the expected 'vm-db just over, vm-web just under' comparison."
+}

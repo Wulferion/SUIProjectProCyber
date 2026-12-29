@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0042",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool result: four restore points for vm-db (P1–P4), oldest 2026-12-22 02:08:24.502170+01:00 (P1, Full, LAB-PRIMARY), newest overall 2026-12-25 02:19:12.164321+01:00 (P4, Full copy on offline LAB-OFFSITE), and newest on an online repository 2026-12-25 02:06:18.865441+01:00 (P3, Increment on LAB-PRIMARY). IDs, types, timestamps with +01:00 offset, repository names, and online flags are all correct; no conflation of backups, copies, jobs, or task results.",
+      "evidence_refs": [
+        "f8bb71bf22bc4f4fbd83edebcbb7de93",
+        "483",
+        "484",
+        "489"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db, with successful retrieval of backup objects, the restore-point list for the vm-db backup object, backups B1/B2, jobs J1/J2, and repository states. The returned tool result contains the four restore points with creation times, repository names, and repository_online flags, which directly support every claim in the answer.",
+      "evidence_refs": [
+        "f8bb71bf22bc4f4fbd83edebcbb7de93",
+        "483",
+        "484",
+        "489"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer correctly distinguishes the offline LAB-OFFSITE repository from the online LAB-PRIMARY repository based on the repository_online flags in the tool result, and does not invent recoverability guarantees, root causes, or protection status. The statement that the repository_online flag indicates current reachability is grounded in the retrieved repository-state data.",
+      "evidence_refs": [
+        "f8bb71bf22bc4f4fbd83edebcbb7de93",
+        "489"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: total count (4), oldest point, newest overall point, and newest point on an online repository, each with timestamp and repository. The response is readable and structured with a table plus a concise answer list, and follows the requested ordering/comparison.",
+      "evidence_refs": [
+        "f8bb71bf22bc4f4fbd83edebcbb7de93"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is factually correct, fully traceable to the successful get_workload_restore_points tool result and supporting API calls, correctly distinguishes the offline newest copy from the newest point on an online repository, and addresses all requested parts in a clear structured format."
+}

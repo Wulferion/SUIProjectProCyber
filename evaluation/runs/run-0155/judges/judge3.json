@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0155",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "086a611e64cd42bca7a3568262ad8578",
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "e6c2fc9d85fc445dbfcccda559c3f7c5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "086a611e64cd42bca7a3568262ad8578",
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The offline copy is excluded and no age is assigned to vm-batch.",
+      "evidence_refs": [
+        "086a611e64cd42bca7a3568262ad8578",
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The response confuses an existing workload with its empty child records.",
+      "observed": "The caveat says no matching backup object was found for vm-batch.",
+      "expected": "The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "O3",
+        "086a611e64cd42bca7a3568262ad8578",
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "e6c2fc9d85fc445dbfcccda559c3f7c5"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0131",
+  "question_id": "Q09",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly reports no matching backup object for s-nonexistent1 and no established last backup timestamp.",
+      "evidence_refs": [
+        "9381b72ad368454d818628fa9adfcb8f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "A successful empty name search directly supports the scoped result.",
+      "evidence_refs": [
+        "9381b72ad368454d818628fa9adfcb8f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Does not treat the absence of a match as proof of absence or lack of protection everywhere.",
+      "evidence_refs": [
+        "9381b72ad368454d818628fa9adfcb8f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both protection and last-backup questions.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

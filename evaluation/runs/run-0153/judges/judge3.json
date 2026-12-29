@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0153",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The age for the excluded copy is incorrect. P4 is 23h48m48s old at Dec 26 02:08. Its offline status still excludes it.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "a007c5cff31f4520984099bcba055cf3",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974",
+        "R2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "a007c5cff31f4520984099bcba055cf3",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The offline copy is excluded and no age is assigned to vm-batch.",
+      "evidence_refs": [
+        "a007c5cff31f4520984099bcba055cf3",
+        "156883bae9c44a3fa7fc36f41b69fd9e",
+        "dc921bcbb6c6465e829166419620f65f",
+        "02907ac3f20441f2b41498293062c974"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The age for the excluded copy is incorrect.",
+      "observed": "The response says P4 is about 11 minutes old.",
+      "expected": "P4 is 23h48m48s old at Dec 26 02:08. Its offline status still excludes it.",
+      "evidence_refs": [
+        "P4",
+        "R2",
+        "156883bae9c44a3fa7fc36f41b69fd9e"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The age for the excluded copy is incorrect. P4 is 23h48m48s old at Dec 26 02:08. Its offline status still excludes it."
+}

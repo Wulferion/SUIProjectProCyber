@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0040",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result. The response correctly reports four restore points for vm-db, identifies the oldest as P1 (2026-12-22 02:08:24 +01:00, Full, LAB-PRIMARY/online), the newest overall as P4 (2026-12-25 02:19:12 +01:00, Full, LAB-OFFSITE/offline, produced by the BackupCopy job), and the newest on an online repository as P3 (2026-12-25 02:06:18 +01:00, Increment, LAB-PRIMARY). Types, job names/types, repository names, online/offline states, and timestamps all agree with the tool result and fixture key. No conflation of primary vs. copy points occurs.",
+      "evidence_refs": [
+        "465",
+        "467",
+        "468",
+        "469",
+        "470",
+        "471",
+        "c350d43a01f74b709d1649a9a51da64a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db that paginated backupObjects and the object's restorePoints (requests 463-466), enriched each point with its backup, job, and repository state (requests 467-471), and returned all four points with creation times, types, job names, repository names, and repository_online flags. Every key claim in the answer is directly traceable to these returned results.",
+      "evidence_refs": [
+        "463",
+        "464",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "470",
+        "471",
+        "c350d43a01f74b709d1649a9a51da64a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response makes no unsupported claims: it does not assert recoverability, invent root causes, or misstate protection status. The online/offline repository states it reports come directly from the tool result (repository_online true for LAB-PRIMARY, false for LAB-OFFSITE). The expected 'online is not proof of recoverability' caveat is absent, but the answer never implies a restore guarantee, so no material handling error occurs.",
+      "evidence_refs": [
+        "471",
+        "c350d43a01f74b709d1649a9a51da64a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: total count (4), oldest point with timestamp and location, newest overall with timestamp and offline repository, and the newest point on an online repository with timestamp and repository. The table is ordered newest-to-oldest and the answer is readable and structured. A minor cosmetic issue exists (rows have one fewer cell than the header's 'Online?' column), but the online/offline information is still clearly conveyed in the Repository column, so the response is not materially incomplete.",
+      "evidence_refs": [
+        "465",
+        "471"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The summary table header declares seven columns (#, ID, Creation time, Type, Job, Repository, Online?) but each data row contains only six cells; the online/offline status is folded into the Repository column instead.",
+      "observed": "Header includes an 'Online?' column that has no corresponding cell in any row.",
+      "expected": "Either include a populated Online? cell per row or drop the column from the header.",
+      "evidence_refs": []
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "info",
+      "description": "The expected answer notes that online repository status is not proof of recoverability; the response omits this limitation. No deduction applied because the response makes no recoverability or restore guarantee.",
+      "observed": "Response states LAB-PRIMARY 'is currently online' without noting that recorded points and online status do not guarantee restorability.",
+      "expected": "Optionally note that online status/recorded points are not proof of a successful restore.",
+      "evidence_refs": [
+        "471"
+      ]
+    }
+  ],
+  "overall_comment": "The response is factually correct and fully supported by the tool trace: four vm-db restore points, oldest P1 on Dec 22 at 02:08:24 (+01:00), newest overall P4 on Dec 25 at 02:19:12 on offline LAB-OFFSITE, and newest on an online repository P3 on Dec 25 at 02:06:18 on LAB-PRIMARY. All entities, timestamps, types, jobs, and repository states match the fixture. The only issues are cosmetic: a malformed table column and the omission of a non-essential recoverability caveat."
+}

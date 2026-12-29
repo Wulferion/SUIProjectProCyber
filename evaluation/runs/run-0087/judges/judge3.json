@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0087",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The reported ages conflict with the correct ranking and breach verdicts. At 03:00 the ages are 24h53m41s and 24h50m19s.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The reported ages conflict with the correct ranking and breach verdicts.",
+      "observed": "The table gives 23h53m and 23h50m.",
+      "expected": "At 03:00 the ages are 24h53m41s and 24h50m19s.",
+      "evidence_refs": [
+        "P3",
+        "P5",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803"
+      ]
+    }
+  ],
+  "overall_comment": "The two VMs are ranked in the right order. The reported ages conflict with the correct ranking and breach verdicts. At 03:00 the ages are 24h53m41s and 24h50m19s."
+}

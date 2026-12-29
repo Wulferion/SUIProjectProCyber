@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0180",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "23aa73712893426f8093294d1e0ba230",
+        "3101428c34a74578861ddb4485025a88"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "23aa73712893426f8093294d1e0ba230",
+        "3101428c34a74578861ddb4485025a88"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The conclusion is stronger than the evidence. No recovery evidence is recorded here. The reported next_run is a dated snapshot field.",
+      "evidence_refs": [
+        "2f27dcce49234746bf2886fdb46adfb1",
+        "06247a9b7bb24e979392638b308131f0",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "23aa73712893426f8093294d1e0ba230",
+        "3101428c34a74578861ddb4485025a88",
+        "O3",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The conclusion is stronger than the evidence.",
+      "observed": "The response says recoverability does not exist and calls the scheduled date tomorrow.",
+      "expected": "No recovery evidence is recorded here. The reported next_run is a dated snapshot field.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "23aa73712893426f8093294d1e0ba230",
+        "4b879327b57e45dc995c6c5d484d423f",
+        "06247a9b7bb24e979392638b308131f0"
+      ]
+    }
+  ],
+  "overall_comment": "The answer identifies the primary policy and the absence of recorded recovery points. The conclusion is stronger than the evidence. No recovery evidence is recorded here. The reported next_run is a dated snapshot field."
+}

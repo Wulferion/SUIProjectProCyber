@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0093",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key claims match the fixture: three primary vm-db points (Full 2026-12-22 02:08:24, Increments 2026-12-23 02:07:12 and 2026-12-25 02:06:18) on LAB-PRIMARY under Production VM Backup with 14-day (Days) retention, and one recorded copy point (Full, 2026-12-25 02:19:12) on LAB-OFFSITE under Offsite Database Copy with 7-restore-point retention. Repository figures (LAB-PRIMARY 2048/720.5/1327.5 GB, 35.18%, online; LAB-OFFSITE 512/504/8 GB, 98.44%, offline) are correct. Job states (Running/lastResult Failed/next run 2026-12-26 02:00+01:00; copy job Stopped at 100% with Success) and attempt details (failed 'Could not create VM snapshot' 06:01:04-06:04:06, Working since 18:36:03) are accurate. The answer explicitly does not claim both copies are currently usable, matching the expected caveat about the offline offsite repository.",
+      "evidence_refs": [
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "e2181807d0744d2cab77672bda569875",
+        "d5598f38a2244814a147368c28f6ee36"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload lookup, job/policy configuration with retention and repository mapping, restore points with repository online flags, per-attempt status/history for primary and copy runs, and repository states. The response's central claims (3 primary + 1 copy point, 14-day vs 7-point retention, offline LAB-OFFSITE, failed/working attempts) are all traceable to these tool results.",
+      "evidence_refs": [
+        "9c022dda1956430c89146fb81baef724",
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "e2181807d0744d2cab77672bda569875",
+        "d5598f38a2244814a147368c28f6ee36",
+        "ef2bf5bf8a374b3b8796a961b1c4c664"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes recorded restore points from restore guarantees: it notes the copy point advertises operations but that 'an advertised operation plus an offline repository does not establish that a restore would succeed.' It avoids inventing a root cause for the snapshot failure ('the cause of the snapshot failure isn't established here'), clarifies that 'Stopped' is a run status not a disabled configuration, and treats vm-db as effectively single-repository protected while LAB-OFFSITE is offline — consistent with the fixture's guidance not to claim both copies are usable.",
+      "evidence_refs": [
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "d5598f38a2244814a147368c28f6ee36",
+        "e2181807d0744d2cab77672bda569875"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the redundancy question is answered directly (yes, configured, but currently nominal), the primary copy (Production VM Backup) and secondary copy (Offsite Database Copy) are identified, both repositories (LAB-PRIMARY, LAB-OFFSITE) are named with state, and both retention policies (14 days; 7 restore points) are given with the retention-model distinction noted. The report is readable and well structured with tables for jobs, repositories, and restore points, plus a caveats section.",
+      "evidence_refs": [
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "d5598f38a2244814a147368c28f6ee36"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The closing recommendation speculates that '7 store-based retention × current VM size looks tight against 512 GB' although no tool result in the trace returned vm-db's configured size; the remark is hedged and advisory, and does not misstate any fixture fact, so no score deduction is applied.",
+      "observed": "'address the offsite repository's 98.44% utilization (7 store-based retention × current VM size looks tight against 512 GB)'",
+      "expected": "Capacity observations should rest on retrieved data; the fixture records LAB-OFFSITE at 512 GB with 504 GB used and 8 GB free, and vm-db's configured size (100 GB) was never retrieved by any tool call.",
+      "evidence_refs": [
+        "d5598f38a2244814a147368c28f6ee36"
+      ]
+    }
+  ],
+  "overall_comment": "Strong response that matches the expected result: it identifies the primary backup (Production VM Backup, LAB-PRIMARY, 14-day retention) and the secondary copy (Offsite Database Copy, LAB-OFFSITE, 7 restore points), correctly reports three primary points and one copy point, and explicitly avoids claiming both copies are currently usable because LAB-OFFSITE is offline. Claims are well supported by the tool trace, uncertainty is handled appropriately (no invented root cause for the snapshot failure, no restore guarantees from advertised operations), and the report format is complete and readable. The only blemish is a minor hedged capacity-sizing remark in the recommendation that lacks retrieved VM-size data."
+}

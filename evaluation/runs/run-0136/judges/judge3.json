@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0136",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The stated interval covers 31 days. Thirty days before Dec 26 at 02:08 +01:00 is Nov 26 at 02:08 +01:00. The extra day happens to contain no tasks. The narrative overlooks a later completed failure. T6 also completed at 06:04 without producing a point.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03",
+        "628343ec0e3a4f84a0527ac7d7b7f58b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03",
+        "628343ec0e3a4f84a0527ac7d7b7f58b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The report invents a transition time for the outage. The snapshot reports offline state without a transition timestamp.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "45208cad5c95451e8c70769d5d58ce03",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "R2",
+        "T5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The stated interval covers 31 days.",
+      "observed": "The report starts on Nov 25 at 02:08.",
+      "expected": "Thirty days before Dec 26 at 02:08 +01:00 is Nov 26 at 02:08 +01:00. The extra day happens to contain no tasks.",
+      "evidence_refs": [
+        "T1",
+        "T4",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The narrative overlooks a later completed failure.",
+      "observed": "It says only the running attempt followed the 02:00 cycle.",
+      "expected": "T6 also completed at 06:04 without producing a point.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "69304a32a4a54ad488fe956842580963"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The report invents a transition time for the outage.",
+      "observed": "It states the copy succeeded before LAB-OFFSITE went offline.",
+      "expected": "The snapshot reports offline state without a transition timestamp.",
+      "evidence_refs": [
+        "R2",
+        "T5",
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The stated interval covers 31 days. Thirty days before Dec 26 at 02:08 +01:00 is Nov 26 at 02:08 +01:00. The extra day happens to contain no tasks."
+}

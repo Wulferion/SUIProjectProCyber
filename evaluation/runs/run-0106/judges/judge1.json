@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0106",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All answer-relevant claims match the fixture and tool results: LAB-OFFSITE is offline, 512 GB capacity, 504 GB used, 8 GB free, 98.44% utilization; LAB-PRIMARY is online, 2048/720.5/1327.5 GB, 35.18%. Job states (Offsite Database Copy Stopped/Success at 2026-12-25 02:12:06 +01:00 with null next_run; Production VM Backup Running with lastResult Failed and last_run 2026-12-25 18:35:10 +01:00) match. Workload scoping is correct (copy job sources J1 and excludes vm-web/vm-batch, leaving vm-db), and restore-point/task timestamps, types, and the 20 GiB transferred figure are accurate. Crucially, the response does not attribute the repository outage or the primary job's 'Could not create VM snapshot' failure to capacity, matching the expected result. Minor slip: the failed lookup ID (20000000-...-0002) is mislabeled as a 'backup object ID' when it is the backup (B2) ID.",
+      "evidence_refs": [
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "66e78820a97742b0bcc07d37d920bd03",
+        "c8bc9298effb46009818fad7957d5bb2",
+        "07c41672d9644786894b505ddc978e89",
+        "0baf3873a3b142578fbe3afb5eb6905d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed for the answer: repository states (list_repositories), job configurations/states for both jobs, infrastructure health, and per-workload status, policy, history, and restore points for vm-db, vm-web, and vm-batch. Key claims (repository capacity/usage/online flags, job-to-repository mapping, copy-job exclusions, restore-point locations and online flags) are traceable to these results. The one failed call (wrong ID type passed to get_workload_restore_points) is disclosed, and the offsite point count was recovered via the workload-name restore-point listing for vm-db.",
+      "evidence_refs": [
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "c8bc9298effb46009818fad7957d5bb2",
+        "8eb92728320744b1a8bf162416352df9",
+        "07c41672d9644786894b505ddc978e89",
+        "32a63ea7cc154d4fb40be2871bdf727d",
+        "ec109abe4aaa425c92de1ad335614bef",
+        "dc05a5d12df445768816eff4668f0b95"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Strong on the question's core uncertainties: it notes the copy job's historical success does not make the destination currently online, states the tools give no basis for attributing the snapshot failure to the repository, and discloses the failed lookup with its implication ('not proof the points do not exist elsewhere'). However, it presents a fabricated/unsupported reference time ('2026-12-28 18:15 +01:00') as fact even though no tool in the trace returns a current time, and builds further assertions on it ('open for roughly three days', next run 'already earlier than the current reference time') without flagging them as unverified.",
+      "evidence_refs": [
+        "8eb92728320744b1a8bf162416352df9",
+        "ee8b62e1b87a4ce8bfa966ec94ed6ca9",
+        "dc05a5d12df445768816eff4668f0b95"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: which repositories are over 80% utilized or offline (LAB-OFFSITE flagged on both counts, LAB-PRIMARY explicitly cleared), which jobs and workloads could be affected (Offsite Database Copy directly, Production VM Backup indirectly as source, vm-db in copy scope, vm-web/vm-batch excluded), and remaining free space (8 GB on LAB-OFFSITE, plus 1327.5 GB on LAB-PRIMARY). The report is readable and structured with clear tables and no requested ordering was violated.",
+      "evidence_refs": [
+        "ac2c89b18c9c4b638a0c66f65ba8f686",
+        "c8bc9298effb46009818fad7957d5bb2",
+        "07c41672d9644786894b505ddc978e89"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "medium",
+      "description": "The response states a specific reference time and derived statements as fact, but no tool in the trace returns a current or reference time, so these claims are unsupported by the supplied evidence.",
+      "observed": "'Reference time for this report: 2026-12-28 18:15 +01:00 (Europe/Prague) / 17:15 UTC'; the working attempt is 'open for roughly three days as of the reference time'; the next run is 'already earlier than the current reference time'.",
+      "expected": "Either omit a reference time or clearly mark it as unverified; the fixture and tool results provide no current-time value, and the latest recorded timestamps end at the job state's next_run of 2026-12-26 02:00 +01:00.",
+      "evidence_refs": [
+        "8eb92728320744b1a8bf162416352df9",
+        "ee8b62e1b87a4ce8bfa966ec94ed6ca9"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The failed lookup argument is mislabeled as the 'copy backup object ID'. Per the fixture's ID scheme, 20000000-...-0002 is the backup (B2) ID; backup objects use the 10000000-... family, which is why the workload lookup failed. Additionally, the quoted error text ('No backup object found for ...') is not visible in the trace, which records only a generic ToolError.",
+      "observed": "'querying restore points by the copy backup object ID 20000000-0000-4000-8000-000000000002 returned \"No backup object found for ...\"'",
+      "expected": "Identify 20000000-0000-4000-8000-000000000002 as the backup ID for the Offsite Database Copy backup, not a backup object ID.",
+      "evidence_refs": [
+        "dc05a5d12df445768816eff4668f0b95",
+        "07c41672d9644786894b505ddc978e89"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies LAB-OFFSITE as both over 80% utilized (98.44%) and offline with 8 GB free, correctly maps the affected job (Offsite Database Copy) and workload (vm-db only, via the copy job's exclusions), and appropriately refuses to attribute the outage or the primary job's snapshot failure to capacity, matching the expected result. Evidence retrieval was comprehensive and the one failed lookup was disclosed and worked around. The main weakness is an invented, unsupported reference time (2026-12-28 18:15 +01:00) and the derivative claims built on it, which are presented as fact without any tool support; there is also a minor mislabeling of the backup ID as a backup object ID."
+}

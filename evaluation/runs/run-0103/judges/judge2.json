@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0103",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy evidence establishes configured redundancy and workload point/status evidence establishes recorded copies.",
+      "evidence_refs": [
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Predicts that the next copy is likely to fail based on free space and treats offline copy as conclusively unrecoverable. Capacity is a risk, not proof of the next task outcome; recovery is unverified.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Establishes both copies but does not quantify the three primary points and one recorded secondary point. Fixture records three primary and one copy point.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Predicts that the next copy is likely to fail based on free space and treats offline copy as conclusively unrecoverable. Capacity is a risk, not proof of the next task outcome; recovery is unverified.",
+      "observed": "Predicts that the next copy is likely to fail based on free space and treats offline copy as conclusively unrecoverable.",
+      "expected": "Capacity is a risk, not proof of the next task outcome; recovery is unverified.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Establishes both copies but does not quantify the three primary points and one recorded secondary point. Fixture records three primary and one copy point.",
+      "observed": "Establishes both copies but does not quantify the three primary points and one recorded secondary point.",
+      "expected": "Fixture records three primary and one copy point.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "7ea216d9b02246268ef365f024365dc7",
+        "12776df3154d405fa949a9dda759eaec",
+        "6051029edb4741febdb420a215d2f58e",
+        "7056c7896acc40418e68daad26c0bdee",
+        "dffca1ec43af4bb0be260b8e43b72e34",
+        "cfd9c3e52be0422ab450ac3063c16ebb"
+      ]
+    }
+  ],
+  "overall_comment": "Predicts that the next copy is likely to fail based on free space and treats offline copy as conclusively unrecoverable. Capacity is a risk, not proof of the next task outcome; recovery is unverified. Establishes both copies but does not quantify the three primary points and one recorded secondary point. Fixture records three primary and one copy point."
+}

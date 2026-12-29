@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0091",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points. The elapsed time between points is understated.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "26bb0dc794df4ad095dbcc602648281f",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "d1d40191ad0142998551eccef7c01b15"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "26bb0dc794df4ad095dbcc602648281f",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "d1d40191ad0142998551eccef7c01b15"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link.",
+      "evidence_refs": [
+        "26bb0dc794df4ad095dbcc602648281f",
+        "eea94dc43a2b4422967ff4a48b9c1d65",
+        "d1d40191ad0142998551eccef7c01b15",
+        "J2",
+        "P3",
+        "P4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The elapsed time between points is understated.",
+      "observed": "The copy point is described as seven minutes after the primary.",
+      "expected": "P3 to P4 is about 12m53s.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "eea94dc43a2b4422967ff4a48b9c1d65"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The source point for the copy is inferred from timing.",
+      "observed": "The copy is said to rest on the 02:06 point.",
+      "expected": "J2 references J1 at job level. P4 has no recorded source-point link.",
+      "evidence_refs": [
+        "J2",
+        "P3",
+        "P4",
+        "26bb0dc794df4ad095dbcc602648281f",
+        "eea94dc43a2b4422967ff4a48b9c1d65"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link."
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0177",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All stated facts match the fixture: vm-batch (object 10000000-0000-4000-8000-000000000003, vm-1203) is a member of the enabled 'Production VM Backup' job with a daily 02:00 local schedule, 14-day retention, and the LAB-PRIMARY repository; restore-point and backup-history queries for vm-batch returned empty results. No failure, cause, or restore possibility is asserted.",
+      "evidence_refs": [
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29",
+        "0311bec7a2b9493a80e1820647cf62d7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of exactly the evidence needed: workload identification, job membership/configuration/schedule/retention/repository, empty restore-point list, and empty backup task history. The key claims are traceable to these tool results.",
+      "evidence_refs": [
+        "0311bec7a2b9493a80e1820647cf62d7",
+        "58e2203d448441348a40b46f5a920b18",
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly limits itself to what the data shows: no restore points and no recorded backup attempts, hence no concrete evidence that a recovery can be performed. It does not invent a failure, a root cause, or a restore guarantee, and suggests verifying after a future run rather than asserting recoverability.",
+      "evidence_refs": [
+        "9bf5014b72884502a2617f60c4658cc2",
+        "165db0661a9f471d9315f660f1732b29"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The answer is well structured and addresses both parts of the question (policy coverage and recoverability evidence), but it omits the expected detail that vm-batch is explicitly excluded from the Offsite Database Copy job, leaving its protection-coverage picture incomplete relative to the expected result.",
+      "evidence_refs": [
+        "58e2203d448441348a40b46f5a920b18"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The response does not mention that vm-batch is excluded from the offsite copy job, which is part of the expected answer about its backup-policy coverage.",
+      "observed": "The response states only that vm-batch is a member of the Production VM Backup job and says nothing about the Offsite Database Copy job or its explicit exclusion of vm-batch.",
+      "expected": "Expected answer: vm-batch is configured in the primary job and explicitly excluded from the offsite copy, with no recorded backup tasks or restore points.",
+      "evidence_refs": [
+        "58e2203d448441348a40b46f5a920b18"
+      ]
+    }
+  ],
+  "overall_comment": "The response is factually accurate and fully traceable to successful tool results: it correctly identifies vm-batch as covered by the enabled Production VM Backup job (daily 02:00, 14-day retention, LAB-PRIMARY) and correctly reports no restore points and no recorded backup attempts, without inferring a failure, cause, or guaranteed restorability. The main gap is the omission of the offsite copy exclusion that appears in the expected result."
+}

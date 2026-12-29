@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0107",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "34e7110779e344d5b3e372aa1b083ba2",
+        "3d04fc3300604113bc11bb5cc53885db",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "744e8c7de7fa4cf4ae646bf64b38de63",
+        "3a242e3f52e74502b0777518408834bb",
+        "3ac921ce19a94eb1af1537d9852282bc",
+        "3823d96c59b140cc9926f060f2b80194",
+        "1344ab11f4a44ec7ae4d454eedb0b72e",
+        "347d564627e049f9bbf039e0f845bc57",
+        "0fde29e6209d4403a90c4351bc12e907"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "34e7110779e344d5b3e372aa1b083ba2",
+        "3d04fc3300604113bc11bb5cc53885db",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "744e8c7de7fa4cf4ae646bf64b38de63",
+        "3a242e3f52e74502b0777518408834bb",
+        "3ac921ce19a94eb1af1537d9852282bc",
+        "3823d96c59b140cc9926f060f2b80194",
+        "1344ab11f4a44ec7ae4d454eedb0b72e",
+        "347d564627e049f9bbf039e0f845bc57",
+        "0fde29e6209d4403a90c4351bc12e907"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "States the primary failure is unrelated to the repository issue. No causal relationship is established either way.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "34e7110779e344d5b3e372aa1b083ba2",
+        "3d04fc3300604113bc11bb5cc53885db",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "744e8c7de7fa4cf4ae646bf64b38de63",
+        "3a242e3f52e74502b0777518408834bb",
+        "3ac921ce19a94eb1af1537d9852282bc",
+        "3823d96c59b140cc9926f060f2b80194",
+        "1344ab11f4a44ec7ae4d454eedb0b72e",
+        "347d564627e049f9bbf039e0f845bc57",
+        "0fde29e6209d4403a90c4351bc12e907"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "States the primary failure is unrelated to the repository issue. No causal relationship is established either way.",
+      "observed": "States the primary failure is unrelated to the repository issue.",
+      "expected": "No causal relationship is established either way.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "5cbe15ed21804a3c92af8dd4d2ab4ff0",
+        "3b9a1eea15c449a8b06f09e1ee1112d3",
+        "34e7110779e344d5b3e372aa1b083ba2",
+        "3d04fc3300604113bc11bb5cc53885db",
+        "7a65ef408a5a4869ad19e2c45ae3bb25",
+        "744e8c7de7fa4cf4ae646bf64b38de63",
+        "3a242e3f52e74502b0777518408834bb",
+        "3ac921ce19a94eb1af1537d9852282bc",
+        "3823d96c59b140cc9926f060f2b80194",
+        "1344ab11f4a44ec7ae4d454eedb0b72e",
+        "347d564627e049f9bbf039e0f845bc57",
+        "0fde29e6209d4403a90c4351bc12e907"
+      ]
+    }
+  ],
+  "overall_comment": "States the primary failure is unrelated to the repository issue. No causal relationship is established either way."
+}

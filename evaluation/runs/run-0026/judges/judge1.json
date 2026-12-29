@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0026",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and the tool result: the Production VM Backup (J1) runs automatically daily at 02:00 local time with 14-day (Days) retention, and the Offsite Database Copy (J2) is Immediate/Continuous with retention of 7 restore points. GFS is correctly reported as disabled for both jobs, including the absence of weekly/monthly/yearly settings on the primary job. No conflation of backups, copies, jobs, or tasks; no invented timestamps, units, or statuses.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd",
+        "request_id 341",
+        "request_id 342"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db, backed by HTTP 200 responses for backupObjects, job states, both job configurations (J1 and J2), and repository states. The schedule, retention, and GFS claims are directly traceable to the returned job records in the tool result.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd",
+        "request_id 338",
+        "request_id 339",
+        "request_id 340",
+        "request_id 341",
+        "request_id 342",
+        "request_id 343"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response does not invent configuration, root causes, protection status, or restore guarantees. It reports only what the tool result establishes and does not overstate what the Immediate/Continuous copy mode implies. No caveats were required for this configuration question, and none were fabricated.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both applicable jobs (primary backup and offsite copy) are covered with schedule, retention type and quantity, and GFS/long-term status, exactly as the question requested. The answer is presented in a readable, structured table with a short explanation.",
+      "evidence_refs": [
+        "c53cc7c72ee14c829f5c0aaa6bdbe5bd"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer correctly and completely states vm-db's backup schedules and retention policies: daily 02:00 local time with 14-day primary retention, immediate/continuous offsite copying with 7-restore-point retention, and GFS disabled on both jobs. All claims are supported by a successful policy-retrieval tool call and its underlying job-configuration requests. The closing suggestion about adding a GFS policy is clearly advisory and does not misstate the current configuration."
+}

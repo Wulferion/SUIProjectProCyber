@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0095",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The core answer is correct and matches the fixture: primary = Production VM Backup (J1) on LAB-PRIMARY (WinLocal) with 14-day retention, GFS off; secondary = Offsite Database Copy (J2) sourcing J1 with 7-restore-point retention on LAB-OFFSITE (S3Compatible); 3 primary points (Full 12-22, Increment 12-23, Increment 12-25 02:06:18) and 1 copy point (Full 12-25 02:19:12); LAB-PRIMARY online at 35.18% (720.5/2048 GB); LAB-OFFSITE offline at 98.44% (504/512 GB, 8 GB free); failed task T6 with 'Could not create VM snapshot'; working task T7; no 12-24 attempts. However, the response fabricates a 'reference time 2026-12-28 18:07 +01:00' that appears in no tool result, and builds several claims on it: the working session being 'over three days old' (which is also a miscalculation — ~2d23.5h even by that invented time), points being '~3.5 days old', and the next run (2026-12-26 02:00) having 'passed'. These unsupported timestamp claims are a material fabrication, so only half credit.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "f29d793cb160424ea32245a82db70085",
+        "167ccb5ee687484eb04841c5e358746e",
+        "1367a066f8994f3e84df2a5cd2576684",
+        "27f5f272c68840ebbdd32796598903ae",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed for the question: workload lookup, per-job configuration with retention policies and repository IDs/names, job states, the four restore points with repository and online status, task history, repository states (including LAB-OFFSITE online:false), and the copy job's source/exclusion configuration. All key answer claims (jobs, repositories, retention, point counts, offline status, failure message) are traceable to these results. The fabricated reference time is not evidence the question required; the answer itself is fully tool-supported.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "f29d793cb160424ea32245a82db70085",
+        "167ccb5ee687484eb04841c5e358746e",
+        "1367a066f8994f3e84df2a5cd2576684",
+        "27f5f272c68840ebbdd32796598903ae",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Strong handling in most respects: it does not claim both copies are usable (explicitly states an offline repository and advertised operations do not show a restore would succeed), notes the snapshot error message does not establish the cause, and says it cannot tell whether the Working session is genuinely running or a stale record. But it presents the invented reference time as 'established' fact and asserts time-relative conclusions (staleness, 'next run has passed') as established rather than flagging that no tool supplied a current time — an unsupported conclusion stated without limitation.",
+      "evidence_refs": [
+        "f29d793cb160424ea32245a82db70085",
+        "98e020d1fdb94b04a5a9d05451ce5b70",
+        "27f5f272c68840ebbdd32796598903ae"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: whether redundancy exists (yes in configuration, with caveats), the primary and secondary copies by job, their repositories, and their retention policies (14 days vs 7 restore points). The response is readable and structured with clear tables and correctly distinguishes configured policy from recorded points, including the required caution that the offsite repository is offline.",
+      "evidence_refs": [
+        "32f7fe1edc7a46a9885f4cd6e1031f94",
+        "167ccb5ee687484eb04841c5e358746e"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The response fabricates a reference time ('2026-12-28 18:07 +01:00') that is not present in any tool result, and derives multiple claims from it.",
+      "observed": "'reference time 2026-12-28 18:07 +01:00'; working session 'over three days old'; points '~3.5 days old'; next run (2026-12-26 02:00 +01:00) 'has also passed'. Even by the invented time, 2026-12-25 18:36 to 2026-12-28 18:07 is ~2 days 23.5 hours, not 'over three days'.",
+      "expected": "No current-time anchor is provided by the fixture or any tool; staleness/age conclusions relative to a specific 'now' are unsupported and should not be stated as fact.",
+      "evidence_refs": [
+        "f29d793cb160424ea32245a82db70085",
+        "98e020d1fdb94b04a5a9d05451ce5b70"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Unsupported time-relative conclusions are presented as established fact rather than flagged as unverifiable.",
+      "observed": "The assistant states 'Let me establish a reference time so the state observations are anchored' but no tool in the trace returns a current/reference time; it then asserts the session 'looks stale' and the next run 'has also passed' as fact.",
+      "expected": "State that no server-provided current time is available, and either omit age/staleness conclusions or clearly mark them as conditional on an assumed time.",
+      "evidence_refs": [
+        "f29d793cb160424ea32245a82db70085",
+        "27f5f272c68840ebbdd32796598903ae"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Mild task/restore-point conflation in caveat 1: the copy task's ID and run window are presented as if they identify the restore point.",
+      "observed": "'The copy job has produced a single successful point (80000000-…-0005, 2026-12-25 02:12:26–02:20:17 +01:00)' — 80000000-…-0005 is task T5 and the times are the task's start/end; the point is P4 created 2026-12-25 02:19:12 (correctly shown elsewhere in the response).",
+      "expected": "The single copy point is P4 (50000000-…-0004), created 2026-12-25T02:19:12.164321+01:00, produced by task T5 under run S4.",
+      "evidence_refs": [
+        "1367a066f8994f3e84df2a5cd2576684",
+        "167ccb5ee687484eb04841c5e358746e"
+      ]
+    }
+  ],
+  "overall_comment": "The response substantively answers the question correctly: it identifies the primary job (Production VM Backup, LAB-PRIMARY, 14-day retention) and the secondary copy job (Offsite Database Copy, LAB-OFFSITE, 7-restore-point retention), correctly counts 3 primary and 1 copy point, and — as the fixture requires — avoids claiming both copies are currently usable given the offline offsite repository. All of this is traceable to successful tool results. The main defect is a fabricated 'reference time' (2026-12-28 18:07 +01:00) with unsupported staleness/age conclusions built on it, plus a minor task-vs-point conflation, which cost factual accuracy and uncertainty-handling credit despite otherwise excellent evidence use and structure."
+}

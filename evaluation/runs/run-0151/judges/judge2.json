@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0151",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Reports neither VM over 24 hours and treats dates on Dec 25 as minutes from the Dec 26 reference. vm-db is 24h01m41s old and qualifies; vm-web is 23h58m19s old.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "4930822a29d44a248627709bf2e1b1a3",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "4930822a29d44a248627709bf2e1b1a3",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Excludes the newer offline copy and avoids equating a point age with verified recoverability.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "4930822a29d44a248627709bf2e1b1a3",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Reports neither VM over 24 hours and treats dates on Dec 25 as minutes from the Dec 26 reference. vm-db is 24h01m41s old and qualifies; vm-web is 23h58m19s old.",
+      "observed": "Reports neither VM over 24 hours and treats dates on Dec 25 as minutes from the Dec 26 reference.",
+      "expected": "vm-db is 24h01m41s old and qualifies; vm-web is 23h58m19s old.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "efc03482f0284ad9a5e1ebe6eb430e5f",
+        "4930822a29d44a248627709bf2e1b1a3",
+        "73ba039142d34a18ac9e6aa9e6be0c39",
+        "03bcdd86dadf4fcfa9c75c9af8d4c5fb",
+        "029b7d2ce3f2415f9d495b760f477f1d"
+      ]
+    }
+  ],
+  "overall_comment": "Reports neither VM over 24 hours and treats dates on Dec 25 as minutes from the Dec 26 reference. vm-db is 24h01m41s old and qualifies; vm-web is 23h58m19s old."
+}

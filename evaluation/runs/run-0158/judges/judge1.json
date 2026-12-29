@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0158",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture. vm-db's newest online-repository point is P3 (2026-12-25T02:06:18.865441+01:00) on LAB-PRIMARY (online=true), which is 24h 1m 41.13s old at the 2026-12-26 02:08:00 +01:00 reference, i.e., over the 24-hour threshold; the answer key's 'about 1 min 42 sec' is the same ~101-second margin with coarser rounding, and the classification was done on full timestamps before rounding, as required. vm-web's newest online point P5 (2026-12-25T02:09:40.794018+01:00) is correctly computed as 23h 58m 19s old (under 24h). The newer P4 copy (2026-12-25T02:19:12.164321+01:00) on LAB-OFFSITE is correctly excluded because the snapshot marks that repository offline. vm-batch is correctly reported as having no restore points (empty lookup result). Point IDs, types (Increment/Full), job names, and repository states all match the fixture.",
+      "evidence_refs": [
+        "18a613c72a5b426faff7a10408131ec0",
+        "fa2ae399e177454a9413ba472d4ae54b",
+        "be65e2439797419895baf98e6eed375d",
+        "e133dbd08890444397cd423cfa88b1db"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: search_workloads returned the three known VMs, list_repositories returned repository online states (LAB-PRIMARY online, LAB-OFFSITE offline), and get_workload_restore_points was called for each of the three workloads. The qualifying timestamp for vm-db, the offline-copy exclusion, vm-web's newest point, and vm-batch's empty result are all directly traceable to these tool results.",
+      "evidence_refs": [
+        "b1c312b6292944c1b7b9813cfb807e2d",
+        "18a613c72a5b426faff7a10408131ec0",
+        "fa2ae399e177454a9413ba472d4ae54b",
+        "be65e2439797419895baf98e6eed375d",
+        "e133dbd08890444397cd423cfa88b1db"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response does not invent a root cause for vm-batch's missing restore points; it states only that the lookup returned no recorded points, consistent with the fixture guidance. It also correctly limits conclusions about the advertised restore operations, noting that repository state and allowed operations do not prove a restore will succeed. The offline copy is excluded based on the snapshot's repository state rather than any assumption about usability. No unsupported claims or fabricated failure reasons.",
+      "evidence_refs": [
+        "e133dbd08890444397cd423cfa88b1db",
+        "18a613c72a5b426faff7a10408131ec0",
+        "fa2ae399e177454a9413ba472d4ae54b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the qualifying VM (vm-db) is identified with its newest online-repository point, timestamp, repository state, age, and source in a readable table; the reference time and more-than-24-hours cutoff are stated; vm-batch (no point) is listed separately from the qualifying VMs as requested; vm-web's non-qualification is explained; and the offline copy exclusion is explicitly justified. The report is well structured without unnecessary length.",
+      "evidence_refs": [
+        "fa2ae399e177454a9413ba472d4ae54b",
+        "be65e2439797419895baf98e6eed375d",
+        "e133dbd08890444397cd423cfa88b1db"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is correct and fully evidenced. It identifies vm-db as the only VM whose newest restore point on an online repository (LAB-PRIMARY, P3 at 2026-12-25T02:06:18.865441+01:00) exceeds 24 hours at the reference time, correctly excludes vm-web (under 24h by ~1 min 41s) and the newer offline LAB-OFFSITE copy, and lists vm-batch separately as having no restore point. The only divergence from the answer key is a sub-second rounding difference in the over-threshold margin (24h 1m 41s vs 'about 1 min 42 sec'), with the assistant's figure matching the fixture timestamps precisely and the classification performed before rounding as required."
+}

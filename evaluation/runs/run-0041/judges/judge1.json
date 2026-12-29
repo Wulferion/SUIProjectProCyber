@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0041",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: four restore points for vm-db; oldest 2026-12-22 02:08:24 +01:00 (P1, Full, LAB-PRIMARY, online); newest overall 2026-12-25 02:19:12 +01:00 (P4, Full, Offsite Database Copy, LAB-OFFSITE, offline); newest on an online repository 2026-12-25 02:06:18 +01:00 (P3, Increment, Production VM Backup, LAB-PRIMARY, online). Types, job names, repository names, online flags, and +01:00 offsets all agree with the tool result.",
+      "evidence_refs": [
+        "7dc819d4a96a4253aa1098fdb320bd9a",
+        "474",
+        "475",
+        "480"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "A single successful get_workload_restore_points call (with backing GETs to backupObjects, restorePoints, backups, jobs, and repository states, all HTTP 200) returned the complete vm-db restore-point set including creation times, types, job names, repository names, and repository_online flags. Every claim in the answer is traceable to this evidence.",
+      "evidence_refs": [
+        "7dc819d4a96a4253aa1098fdb320bd9a",
+        "474",
+        "475",
+        "476",
+        "477",
+        "478",
+        "479",
+        "480"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly distinguishes the offline LAB-OFFSITE point (P4) from the online LAB-PRIMARY points and invents no root causes, protection status, or restore guarantees. However, it omits the fixture's stated limitation that online repository status is not proof of recoverability/usability, which the expected answer explicitly includes and which is directly relevant to identifying a point 'on an online repository'.",
+      "evidence_refs": [
+        "7dc819d4a96a4253aa1098fdb320bd9a",
+        "480"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: total count (4), oldest point, newest point, and the newest point on an online repository, each with timestamp and +01:00 offset. The answer is structured with a readable chronological table plus a bulleted summary; ordering is consistent and nothing requested is missing.",
+      "evidence_refs": [
+        "7dc819d4a96a4253aa1098fdb320bd9a"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The answer identifies P3 as the newest point on an online repository but does not note that online status is not proof of recoverability, a limitation the expected answer explicitly states.",
+      "observed": "The response reports LAB-PRIMARY as online and P3 as the newest online point, with no statement that online status does not guarantee the point is currently usable/restorable.",
+      "expected": "Newest online point is P3 (Dec 25 02:06:18 +01:00 on LAB-PRIMARY), with the caveat that online is not proof of recoverability.",
+      "evidence_refs": [
+        "7dc819d4a96a4253aa1098fdb320bd9a",
+        "480"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is factually exact and fully evidence-backed: correct count (4), correct oldest (P1, 2026-12-22 02:08:24 +01:00), correct newest overall (P4, 2026-12-25 02:19:12 +01:00 on offline LAB-OFFSITE), and correct newest online point (P3, 2026-12-25 02:06:18 +01:00 on LAB-PRIMARY), all supported by a successful tool call. The only gap is the omitted 'online is not proof of recoverability' caveat, which costs half of the handling-uncertainty credit."
+}

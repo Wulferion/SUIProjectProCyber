@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0037",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: four restore points for vm-db (P1–P4 in the tool result); oldest 2026-12-22T02:08:24.502170+01:00 (Full, P1 on LAB-PRIMARY, online); newest overall 2026-12-25T02:19:12.164321+01:00 (Full, P4 on LAB-OFFSITE, offline); newest on an online repository 2026-12-25T02:06:18.865441+01:00 (Increment, P3 on LAB-PRIMARY, online). Job/backup names, job types (Backup vs BackupCopy), and repository online flags all match. Timestamps are correctly described as +01:00.",
+      "evidence_refs": [
+        "681696b5c0ea4c1fabcde2a0e0669f23",
+        "75472a0b2a234b9bba945c597ad92425"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of vm-db restore points (get_workload_restore_points returning P1–P4 with repository names and online flags), plus a list_repositories call confirming LAB-PRIMARY online and LAB-OFFSITE offline. Backup and job lookups support the backup/job names and types cited. Every key claim is traceable to these results.",
+      "evidence_refs": [
+        "681696b5c0ea4c1fabcde2a0e0669f23",
+        "75472a0b2a234b9bba945c597ad92425"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately distinguishes the offline offsite copy from the online primary point and explicitly notes that repository availability and recorded restore points do not prove recoverability, matching the expected caution. It invents no root causes or restore guarantees and adds no unrelated caveats.",
+      "evidence_refs": [
+        "681696b5c0ea4c1fabcde2a0e0669f23",
+        "75472a0b2a234b9bba945c597ad92425"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: total count (4), oldest point, newest point, and the newest point on an online repository, each with full timestamps and offsets. The answer is readable and structured with labeled bullets, and ordering (oldest vs newest vs newest online) is followed.",
+      "evidence_refs": [
+        "681696b5c0ea4c1fabcde2a0e0669f23"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate, well-supported by successful tool retrieval of restore points and repository states, appropriately caveated about recoverability, and complete in addressing all requested parts in a clear structure."
+}

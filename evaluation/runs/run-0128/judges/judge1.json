@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0128",
+  "question_id": "Q09",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The assistant correctly reports that no matching backup object was found for `s-nonexistent1` and that neither a protection status nor a last-backup time can be established from the server. This matches the expected result exactly: the fixture contains only vm-db, vm-web, and vm-batch, and the search returned no match. The assistant does not claim the server does not exist or is unprotected everywhere.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c",
+        "2740",
+        "2741"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful `search_workloads` call for `s-nonexistent1` that paginated through all backup objects via GET /api/v1/backupObjects (requests 2740 skip=0 and 2741 skip=3, both HTTP 200) and returned an empty result (success: true). The central claim of no matching backup object is directly traceable to this retrieved evidence rather than being an unsupported guess.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c",
+        "2740",
+        "2741"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The assistant clearly separates the missing evidence (empty workload search) from conclusions, stating it cannot confirm protection status or a last-backup timestamp and that the negative result does not prove the workload is absent everywhere. It does not invent a protection status, failure cause, or restore guarantee, and no unrelated caveats are required.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: protection status (cannot be confirmed; no matching backup object) and last-backup time (cannot be determined). The response is concise, readable, and correctly follows the question's structure without unnecessary decoration.",
+      "evidence_refs": [
+        "dc5d436a43354a99999f0f854917fe1c"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response matches the expected result: the successful workload search returned no matching backup object, the assistant declined to assert protection status or a last-backup time, and it correctly scoped the negative finding without claiming the server does not exist or is unprotected everywhere. All categories earn full credit."
+}

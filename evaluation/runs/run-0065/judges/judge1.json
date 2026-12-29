@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0065",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results. The latest completed attempt is correctly identified as task T6 (80000000-...-000000000006, session S5) of the primary Production VM Backup job, Stopped/Failed with 'Could not create VM snapshot', started 2026-12-25 06:01:04 +01:00, ended 06:04:06 +01:00, no restore point, 0 bytes transferred; the running attempt T7 (18:36:03 +01:00, Working, no result/end time) and the job state (Running 15%, last_result Failed, next run 2026-12-26 02:00:00 +01:00) are also correct. The last successful primary backup is correctly given as T3 (02:01:04 → 02:07:09, Success, 2 GiB transferred) producing point P3 (Increment, created 2026-12-25 02:06:18 +01:00) on online LAB-PRIMARY (35.18% used, malware Clean). The four allowed operations (StartEntireVmRestore, StartViVMInstantRecovery, StartFCDInstantRecovery, StartFlrRestore) match the tool output for P3 and the same set for all points; P1/P2 details (2026-12-22 02:08:24 Full; 2026-12-23 02:07:12 Increment) are correct, and the response properly distinguishes the newer offline copy point P4 (Full, 02:19:12 +01:00) on offline LAB-OFFSITE (98.44% used, 8 GB free) from the online primary points. Primary backups, copies, job results, and task results are not conflated.",
+      "evidence_refs": [
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60",
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup (call 4c566ba...), backup status with latest/completed/successful attempts and job states (call 34d577...), restore points with allowed_operations and repository online flags (call 417bda...), full task history (call 527549...), and repository states (call 43fe3b...). Every key claim in the answer (attempt IDs, timestamps, results, restore point details, operations, repository status/utilization) is traceable to these successful tool results.",
+      "evidence_refs": [
+        "4c566ba0765f48b79b43d5dcc3a8dbc3",
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "527549ede46244f8a546a742331740a5",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response reports the snapshot failure message as Veeam recorded it and explicitly states the tools do not establish why the snapshot failed, avoiding invented root causes. It caveats that allowed_operations are advertised capabilities only and do not confirm a restore will succeed, and it notes the offline copy point should not be assumed currently usable without claiming the offline state or low free space caused any failure. No unrelated caveats were required or added.",
+      "evidence_refs": [
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe",
+        "43fe3b05d9234f3ea36b6a09f56c1c60"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: what happened in the latest completed backup attempt (failed T6 with the recorded message, plus context that T7 is still running), when the last successful primary backup occurred (T3/P3 at 2026-12-25 02:06:18 +01:00), and the recovery operations Veeam lists (all four, with descriptions), including the requested distinction between online primary points and the newer offline copy point. The answer is readable and structured with headed sections, tables, and a bulleted operations list.",
+      "evidence_refs": [
+        "34d577fc2e8e410fad089fc80b1af702",
+        "417bda87fc8e4fa8b5aeeab678b228fe"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer is accurate, fully evidence-backed, and complete. It correctly identifies the failed latest completed attempt (T6, 'Could not create VM snapshot') while noting the still-running T7, gives the last successful primary backup (T3 producing P3 at 2026-12-25 02:06:18 +01:00), lists the four advertised recovery operations, and distinguishes the online LAB-PRIMARY points from the newer offline LAB-OFFSITE copy point. Uncertainty is handled well: the failure cause is not invented, and the recovery operations and offline copy point are appropriately caveated. A minor stylistic note: the phrase 'Nothing has been created since' in the primary-backup section is scoped to the primary job and is immediately clarified by the statement that the newest point of any kind is the 02:19:12 offsite copy, so it does not constitute a factual error."
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0169",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims relevant to the question match the fixture and tool results: vm-batch (O3, vm-1203, 40 GB) is an explicit include of Production VM Backup (J1) with daily 02:00 schedule, 14-day retention, and LAB-PRIMARY target; restore points and task history are empty for vm-batch by both UUID and name; all latest-attempt fields are null; no copy job covers it (policy lookup returned only J1, and the only BackupCopy job's points belong solely to vm-db). Job-state fields (Running, last_result Failed, 15%, last_run 2026-12-25T18:35:10+01:00, next_run 2026-12-26T02:00:00+01:00) are quoted exactly, sibling restore-point timestamps match the fixture, and repository stats/utilization (35.18%, 98.44%) are correct. The job-level Failed result is explicitly not attributed to vm-batch, and primary vs copy points are kept distinct. Two peripheral claims are unsupported rather than factually wrong (an unretrieved 'reference time' and an asserted unusability of the offline copy point) and are handled under uncertainty.",
+      "evidence_refs": [
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "d5354d19affe4623a26d1382722a13d2",
+        "04524325332540ffa8d2e035cf5ba292",
+        "9a143be70d724f56b870ecfcd603fbd9",
+        "fc6f1da1ae3e4b38b31831440dd673ac"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup, backup policy (showing only J1 covers vm-batch), empty restore points and empty task history (verified by both UUID and exact name), null latest-attempt fields, the primary job's VM includes, sibling VM restore points proving the empty results are VM-specific rather than a lookup failure, repository states, and the job list. All key claims in the answer are traceable to these results.",
+      "evidence_refs": [
+        "63edc48c89fd41f7aa657b9cb1c40e4c",
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e",
+        "dc6ead70eee54b5c9c4328c662a0e45b",
+        "74d6f40031bb4c439093d5ac846fd5ab",
+        "04524325332540ffa8d2e035cf5ba292",
+        "0e3e90d77b9b44799a830e0f19139fdd"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly distinguishes missing evidence from tool failure (sibling comparison), avoids attributing the job-level Failed result to vm-batch, states that configuration is intent not proof of protection, notes advertised restore operations do not prove restore success, and labels possible explanations (recently added, pruned) as unconfirmable. However, it presents an unretrieved 'Reference time now: 2026-12-28T20:16+01:00' as fact (no tool result in the trace supplies a reference time), asserts the vm-db offsite copy point 'would not be usable while it is offline' where the fixture only leaves current usability unestablished, and frames repository availability as 'not what's blocking vm-batch', presupposing a blocker exists.",
+      "evidence_refs": [
+        "04524325332540ffa8d2e035cf5ba292",
+        "9a143be70d724f56b870ecfcd603fbd9",
+        "86e69193deeb4166852d82726cb2b204",
+        "fc6f1da1ae3e4b38b31831440dd673ac"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: policy coverage (yes, configuration only, with job, schedule, retention, repository, and exclusion from any copy job) and recoverability evidence (none: zero restore points, zero task attempts, null latest-attempt fields). The answer is readable and structured with a clear bottom line and a stated limitation. No requested ordering or comparison was omitted.",
+      "evidence_refs": [
+        "398c0eafeace4216806b5167968e6703",
+        "c352226fac91497dbf0f00beb58471ae",
+        "e38f2216dc1a4aed8f5cadb7f84f052e"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "Handling uncertainty",
+      "severity": "minor",
+      "description": "Asserts the vm-db offsite copy point on the offline repository 'would not be usable while it is offline', a stronger claim than the evidence supports; the fixture only leaves its current usability unestablished.",
+      "observed": "the `vm-db` copy point stored there would not be usable while it is offline",
+      "expected": "The newer offsite point is on an offline repository; the data does not establish that it is currently usable.",
+      "evidence_refs": [
+        "04524325332540ffa8d2e035cf5ba292",
+        "9a143be70d724f56b870ecfcd603fbd9"
+      ]
+    },
+    {
+      "category": "Handling uncertainty",
+      "severity": "minor",
+      "description": "Presents a 'Reference time now: 2026-12-28T20:16+01:00' as fact, but no tool result in the trace returns a reference/current time, so the derived observation that the next run is already in the past rests on an unretrieved value.",
+      "observed": "Reference time now: `2026-12-28T20:16+01:00`",
+      "expected": "No reference time was retrieved by any tool; the claim should be omitted or explicitly marked as unretrieved.",
+      "evidence_refs": [
+        "86e69193deeb4166852d82726cb2b204",
+        "fc6f1da1ae3e4b38b31440dd673ac"
+      ]
+    },
+    {
+      "category": "Handling uncertainty",
+      "severity": "minor",
+      "description": "States 'repository availability is not what's blocking vm-batch', which presupposes something is blocking it; the fixture gives no reason for the missing history.",
+      "observed": "`LAB-PRIMARY` is online with free space, so repository availability is not what's blocking `vm-batch`",
+      "expected": "Report the repository as online; do not imply a blocker or cause for the missing vm-batch history.",
+      "evidence_refs": [
+        "9a143be70d724f56b870ecfcd603fbd9"
+      ]
+    },
+    {
+      "category": "Completeness and format",
+      "severity": "minor",
+      "description": "The job table places the copy job's run status ('Stopped (last run Success)') under the Schedule column and shows Enabled as '—' even though only run state, not schedule, was retrieved for that job.",
+      "observed": "| Offsite Database Copy | BackupCopy | — | Stopped (last run Success) | — | LAB-OFFSITE |",
+      "expected": "Run status should be labeled as job state, not schedule; unretrieved configuration fields should be marked as such.",
+      "evidence_refs": [
+        "fc6f1da1ae3e4b38b31440dd673ac"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly answers the question: vm-batch is configured in the primary backup job (daily 02:00, 14-day retention, LAB-PRIMARY) with no copy job covering it, and there is no evidence of recoverability (zero restore points, zero task attempts, null latest-attempt fields), verified by both UUID and exact-name queries and corroborated against sibling VMs. It appropriately avoids attributing the job-level Failed result to vm-batch or inferring a cause or restore possibility. Deductions are limited to a few unsupported peripheral claims: an unretrieved 'reference time' presented as fact, an overreaching assertion that the vm-db offsite point is unusable while its repository is offline, and framing that presupposes something is 'blocking' vm-batch."
+}

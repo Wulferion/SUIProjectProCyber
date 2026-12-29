@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0113",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All figures match the fixture and tool results: LAB-OFFSITE is S3Compatible, offline, 512 GB capacity, 504 GB used, 8 GB free, 98.44% utilized (504/512 = 98.44%); LAB-PRIMARY is online, 2,048 GB capacity, 720.5 GB used, 1,327.5 GB free, 35.18%. Only LAB-OFFSITE satisfies the >80% or offline condition, as stated. The affected job is correctly identified as Offsite Database Copy (targets repository 40000000-...-000000000002 = LAB-OFFSITE), with workload scope correctly narrowed to vm-db via the source-job include of Production VM Backup minus the explicit vm-web and vm-batch exclusions. The job's last result (Success), last run (2026-12-25T02:12:06.128430+01:00), Stopped runtime status, and null next run all match. The primary job's repository (LAB-PRIMARY) is correctly distinguished from the offsite destination, with no conflation of primary backups, copies, or job results.",
+      "evidence_refs": [
+        "81a488b957b44ef1b63957541dcffc30",
+        "853572ec077d455eba3b3f6c4c06898a",
+        "1c3e021d13894d20800cac8ca6459bfd",
+        "837cb472805c4d7f8b0a1150db262378"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: list_repositories returned both repositories' states (capacity, used, free, online flag, utilization), list_backup_jobs mapped both jobs to their repositories, and get_backup_job calls retrieved the copy job's configuration (source job, exclusions, schedule, job state) and the production job's VM membership and repository. Every key claim in the answer is traceable to these tool results; no unsupported guesses are relied upon.",
+      "evidence_refs": [
+        "81a488b957b44ef1b63957541dcffc30",
+        "853572ec077d455eba3b3f6c4c06898a",
+        "1c3e021d13894d20800cac8ca6459bfd",
+        "837cb472805c4d7f8b0a1150db262378"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly avoids inventing root causes: it states the stopped state and repository conditions 'do not establish why it stopped or confirm a failed copy,' consistent with the fixture note that offline status and low free space are separate observations with no encoded causation. It correctly separates the job's enabled configuration from its Stopped runtime status (a run status, not disabled), and it honestly notes that whether 8 GB suffices for the next copy cannot be determined from the available information rather than asserting a capacity-driven failure. No caveats unrelated to the question were demanded.",
+      "evidence_refs": [
+        "1c3e021d13894d20800cac8ca6459bfd",
+        "853572ec077d455eba3b3f6c4c06898a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: which repositories are over 80% utilized or offline (LAB-OFFSITE), which jobs and workloads could be affected (Offsite Database Copy, vm-db), and how much free space remains (8 GB on LAB-OFFSITE, plus 1,327.5 GB on LAB-PRIMARY for comparison). The answer uses clear tables distinguishing repository condition, job configuration vs. runtime state, and affected workload, and the threshold condition is applied correctly. Concise without omitting required content.",
+      "evidence_refs": [
+        "81a488b957b44ef1b63957541dcffc30",
+        "1c3e021d13894d20800cac8ca6459bfd"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is accurate and fully supported by the tool trace. It correctly identifies LAB-OFFSITE as the only repository that is offline and over 80% utilized (98.44%, 8 GB free), traces the exposure to the Offsite Database Copy job and the vm-db workload via the copy job's source includes/excludes, distinguishes the primary job's online LAB-PRIMARY destination, and avoids unsupported causal claims about the outage or job failures. All requested parts are answered in a clear, structured format."
+}

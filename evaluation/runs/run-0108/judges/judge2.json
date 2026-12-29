@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0108",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70",
+        "7ae762ec6e0848f982276693b0e5129b",
+        "131f27ce4dfa40249fd4d2e91ace74d0",
+        "9e5d0d8bfa124746b1baeeeab70b6a09",
+        "6ddd731c90c242d99efc638a0c100e68",
+        "7eaf04f8edb3452a99c037ed6d4e5f72"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70",
+        "7ae762ec6e0848f982276693b0e5129b",
+        "131f27ce4dfa40249fd4d2e91ace74d0",
+        "9e5d0d8bfa124746b1baeeeab70b6a09",
+        "6ddd731c90c242d99efc638a0c100e68",
+        "7eaf04f8edb3452a99c037ed6d4e5f72"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Frames the issue as potential impact without attributing outage or snapshot failure to capacity.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "9beca7537f4c4d7287d8f584aa1899bf",
+        "c358e105095d49f1aa773298f23730d9",
+        "53f92a575726481c9c438edd639ef70d",
+        "beb4bffe5af3448ca64c2c81446fff70",
+        "7ae762ec6e0848f982276693b0e5129b",
+        "131f27ce4dfa40249fd4d2e91ace74d0",
+        "9e5d0d8bfa124746b1baeeeab70b6a09",
+        "6ddd731c90c242d99efc638a0c100e68",
+        "7eaf04f8edb3452a99c037ed6d4e5f72"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

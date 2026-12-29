@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "prompt": "When did the last successful primary backup task for `vm-db` finish?"
+  },
+  {
+    "id": 2,
+    "prompt": "What are the backup schedules and retention policies for `vm-db`, including long-term GFS retention?"
+  },
+  {
+    "id": 3,
+    "prompt": "How many restore points are recorded for `vm-db`? Give the oldest and newest, and identify the newest point on an online repository."
+  },
+  {
+    "id": 4,
+    "prompt": "Compare the schedules, retention policies, and repository destinations for `vm-db` and `vm-web`."
+  },
+  {
+    "id": 5,
+    "prompt": "What happened in the latest completed backup attempt for `vm-db`? When was its last successful primary backup, and what recovery options does Veeam list?"
+  },
+  {
+    "id": 6,
+    "prompt": "As of Dec 26, 2026 at 03:00 +01:00, which known VMs miss a 24-hour RPO? Rank them by age of the newest point on an online repository, oldest first. Use repository states from the snapshot and list VMs with no such point separately."
+  },
+  {
+    "id": 7,
+    "prompt": "Does `vm-db` have redundant backups? Identify the primary and secondary copies, their repositories, and their retention policies."
+  },
+  {
+    "id": 8,
+    "prompt": "Which repositories are over 80% utilized or offline? Which jobs and workloads could be affected, and how much free space remains?"
+  },
+  {
+    "id": 9,
+    "prompt": "Is `s-nonexistent1` protected by Veeam? When was it last backed up?"
+  },
+  {
+    "id": 10,
+    "prompt": "Write a Markdown report for `vm-db` and `vm-web` for the 30 days ending Dec 26, 2026 at 02:08 +01:00. Include success rates for recorded primary attempts that started and finished in the window, recovery points, current schedules and retention, and a 24-hour RPO comparison using the newest point on an online repository. Use repository states from the snapshot."
+  },
+  {
+    "id": 11,
+    "prompt": "As of Dec 26, 2026 at 02:08 +01:00, which known VMs have a newest restore point on an online repository more than 24 hours old? Use the snapshot's repository states and list VMs without a point separately."
+  },
+  {
+    "id": 12,
+    "prompt": "Is `vm-batch` covered by a backup policy, and what evidence is there that it can be recovered?"
+  }
+]

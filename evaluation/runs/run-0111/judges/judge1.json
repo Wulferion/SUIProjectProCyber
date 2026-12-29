@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0111",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All verifiable claims match the fixture and tool results. LAB-OFFSITE: S3Compatible, offline, 504.0/512.0 GB used, 98.44% utilization, 8.0 GB free (list_repositories). LAB-PRIMARY: WinLocal, online, 720.5/2048.0 GB, 35.18%, 1,327.5 GB free. Offsite Database Copy correctly tied to LAB-OFFSITE with Immediate/Continuous schedule, 7-point retention, source job Production VM Backup with vm-web and vm-batch excluded, leaving vm-db (get_backup_job result). Workload timestamps match the fixture exactly: vm-db last primary point 2026-12-25T02:06:18+01:00 (Increment, LAB-PRIMARY), last copy point 2026-12-25T02:19:12+01:00 (Full, LAB-OFFSITE), vm-web 2026-12-25T02:09:40+01:00. Transferred bytes 21,474,836,480 correctly converted to ~20 GiB. Job results, run states, and VM task results (Working T7 vs Failed T6 'Could not create VM snapshot') are properly distinguished, and no causal link between repository capacity and the snapshot failure or outage is claimed. The one unverifiable claim (a 'current reference time' of 2026-12-28T18:22+01:00) is not contradicted by the fixture but is unsupported; it is scored under handling uncertainty per the factual-error vs. unsupported-conclusion distinction.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "614e0bd1b5b3476185d0445d9d41b486",
+        "541ddfe1d5e440bc908b33cee543e250"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: repository states (list_repositories), job states (list_backup_jobs), full job configurations and states for both jobs (get_backup_job x2), infrastructure health, per-workload status for vm-db, vm-web, and vm-batch, vm-db task history, and restore points for all three workloads (including the empty result for vm-batch). Every key claim in the answer (repository figures, job-to-repository mapping, copy-job exclusions, restore-point placement and times, task outcomes) is traceable to a successful tool result.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "9477a7da39eb4ff48d38dba52d573fdb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response handles most limitations well: it treats the offline repository's used/free figures as last-known values rather than live measurements, notes the out_of_date field is null, reports the Stopped-despite-enabled/Continuous combination as-is without inventing an explanation, declines to attribute a root cause to the snapshot failure beyond the reported message, and correctly states that advertised allowedOperations are not evidence a restore would succeed. However, it asserts a specific 'current reference time' of 2026-12-28T18:22+01:00 (Europe/Prague) that appears in no tool result or fixture data, and builds the 'no job activity between Dec 25 and now' observation on that invented clock; it also asserts the copy job's success came 'before the current space and offline readings' although the repository readings carry no timestamps. These are unsupported conclusions presented as fact.",
+      "evidence_refs": [
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three parts of the question are addressed: which repositories are over 80% utilized or offline (LAB-OFFSITE; LAB-PRIMARY shown as healthy at 35.18%), which jobs and workloads could be affected (Offsite Database Copy and vm-db, with vm-web/vm-batch correctly shown as excluded and the primary job shown as not space-constrained), and how much free space remains (8.0 GB on LAB-OFFSITE, 1,327.5 GB on LAB-PRIMARY). The answer is structured with clear tables for repository state, affected jobs, and workloads, and is readable. Extra adjacent findings do not displace the requested content.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "1752f3cb30324cdfafeb48f757521d7e"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response states a precise current reference time and timezone that no tool result or fixture data supplies, and uses it to frame the observation that there is no job activity after Dec 25. It also asserts the copy job's success predates the current repository readings even though the repository listing carries no timestamps.",
+      "observed": "'the current reference time is 2026-12-28T18:22+01:00 (Europe/Prague)' and 'The snapshot shows no job activity between Dec 25 and now'; 'the copy job's own last result was Success ... before the current space and offline readings'.",
+      "expected": "Report only that the latest recorded sessions and job-state timestamps are from 2026-12-25, without inventing a current time, and avoid asserting temporal ordering between the copy success and the undated repository readings.",
+      "evidence_refs": [
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7"
+      ]
+    }
+  ],
+  "overall_comment": "The answer correctly identifies LAB-OFFSITE as the only repository meeting the criteria (offline, 98.44% used, 8 GB free) versus healthy LAB-PRIMARY, correctly ties Offsite Database Copy and vm-db to the affected repository with vm-web and vm-batch excluded, and reports free space accurately. Job results, run states, and VM task results are kept distinct, and no unsupported causal link is drawn between capacity and the snapshot failure or outage. The single notable flaw is an invented 'current reference time' (2026-12-28T18:22+01:00, Europe/Prague) not present in any tool evidence, plus an unsupported temporal ordering claim about the copy success versus the undated repository readings, which costs half of the handling-uncertainty credit."
+}

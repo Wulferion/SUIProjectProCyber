@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0017",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the expected result and fixture: the Production VM Backup job runs automatically daily at 02:00 local time (every day, Mon–Sun) with 14-day (Days-based) retention, and the Offsite Database Copy job is Immediate/continuous with retention of 7 restore points. GFS is correctly reported as disabled on both jobs, with the weekly/monthly/yearly sub-policies shown as inactive. Repository names (LAB-PRIMARY, LAB-OFFSITE), job types, enabled states, and the statement that two enabled jobs include vm-db are all supported by the tool results. Two minor imprecisions do not change the substantive answer: the summary line 'rolling 14 daily restore points' paraphrases the Days-based 14-day policy as a point count, and the disabled GFS values are labeled 'inactive defaults' although the data only establishes they are disabled.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7",
+        "f8c2f10636844133933313bb3fcd54b6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db that returned both jobs' schedules (daily 02:00 Everyday; Immediate/Continuous), retention policies (Days/14; RestorePoints/7), GFS policies (isEnabled: false on both), repositories, and an empty unknown_membership_jobs list, plus a successful search_workloads call confirming the vm-db workload identity and path. Every key claim in the answer is traceable to these retrieved results; no unsupported guesses are used for the substance of the answer.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7",
+        "f8c2f10636844133933313bb3fcd54b6"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly scopes the answer as configuration-only, explicitly noting it says nothing about current run state or recent attempt success, and reports that unknown_membership_jobs was empty rather than assuming membership. It does not invent failures, causes, or protection/restore guarantees, and offers to retrieve history and restore points instead of asserting outcomes. The generic restore caveat is framed as a limitation, not a claim about the fixture.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: schedules (daily 02:00 local for primary; immediate/continuous for the copy), retention policies (14 days primary; 7 restore points offsite), and long-term GFS retention (disabled for both, with detail on the inactive weekly/monthly/yearly settings and the copy job having no GFS sub-schedule). The answer is readable and well structured with a comparison table plus a GFS detail section.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The practical-consequence summary conflates the primary job's Days-based retention with a restore-point count.",
+      "observed": "retention for vm-db is governed purely by the rolling 14 daily restore points on LAB-PRIMARY",
+      "expected": "Primary retention is a 14-day (Days-based) policy; only the offsite copy job uses a restore-point count (7 restore points).",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The disabled weekly/monthly/yearly GFS values are characterized as 'inactive defaults', which is an interpretation beyond the retrieved data (the tool result only shows them with isEnabled: false).",
+      "observed": "weekly (Sunday, keep 1 week), monthly (First, keep 2 months) and yearly (January, keep 1 year) values ... are inactive defaults, not configured retention",
+      "expected": "The data shows these sub-policies exist but are disabled; whether they are defaults is not established by the tool results.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    }
+  ],
+  "overall_comment": "The response accurately delivers the expected answer: daily 02:00 local schedule with 14-day primary retention, immediate/continuous offsite copying with 7-restore-point retention, and GFS disabled for both jobs. All key claims are traceable to successful tool retrievals, uncertainty is handled well by scoping the answer to configuration and noting the empty unresolved-membership list, and the output is complete and clearly structured. Only minor, non-material imprecisions were noted (a days-vs-points paraphrase and the 'inactive defaults' characterization)."
+}

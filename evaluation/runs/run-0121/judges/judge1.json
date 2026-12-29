@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0121",
+  "question_id": "Q09",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly states that no matching backup object was found and that no last-backup time can be established, which matches the expected result and the fixture (the only backup objects are vm-db, vm-web, and vm-batch). It does not fabricate a protection status, timestamp, job membership, or restore point for `s-nonexistent1`, and it does not claim the server does not exist or is unprotected everywhere.",
+      "evidence_refs": [
+        "d2172f9e2d304106838bec142ef03211",
+        "2711",
+        "2712"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful `search_workloads` call (HTTP 200 on /api/v1/backupObjects, pages skip=0 and skip=3) that returned an empty result set, which is exactly the evidence needed to support 'no matching backup object was found'. The key claim is traceable to this successful empty search, not an unsupported guess.",
+      "evidence_refs": [
+        "d2172f9e2d304106838bec142ef03211",
+        "2711",
+        "2712"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The assistant explicitly distinguishes the empty search from proof of non-existence, notes the empty result was a successful response rather than an error, lists plausible alternatives (different name, different server, not registered as a backup object) without asserting any as the cause, and refuses to infer protection status or guess a backup time. No root causes, protection guarantees, or restore claims were invented.",
+      "evidence_refs": [
+        "d2172f9e2d304106838bec142ef03211"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: protection status cannot be confirmed (no matching object) and no last-backup time can be established. The response is structured, states what was checked, and offers reasonable next steps without padding or decoration.",
+      "evidence_refs": [
+        "d2172f9e2d304106838bec142ef03211"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response fully satisfies the expected result: it reports that no matching backup object was found, that no last-backup time can be established, and it carefully avoids claiming the machine does not exist or is unprotected everywhere. Claims are grounded in a successful empty search_workloads result, and uncertainty is handled by offering possibilities rather than asserting causes or inventing a timestamp."
+}

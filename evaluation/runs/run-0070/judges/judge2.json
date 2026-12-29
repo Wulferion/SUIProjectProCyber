@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0070",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Conflates FCD recovery with file-level recovery. FCD and FLR are separate advertised operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Lists recovery capabilities without the necessary limitation about actual recoverability. Advertised operations do not demonstrate a successful restore.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Recovery section does not clearly distinguish older online primary points from the newer offline copy; ongoing attempt context is incomplete. Include the recovery-point availability distinction and T7 ongoing status.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Conflates FCD recovery with file-level recovery. FCD and FLR are separate advertised operations.",
+      "observed": "Conflates FCD recovery with file-level recovery.",
+      "expected": "FCD and FLR are separate advertised operations.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Recovery section does not clearly distinguish older online primary points from the newer offline copy; ongoing attempt context is incomplete. Include the recovery-point availability distinction and T7 ongoing status.",
+      "observed": "Recovery section does not clearly distinguish older online primary points from the newer offline copy; ongoing attempt context is incomplete.",
+      "expected": "Include the recovery-point availability distinction and T7 ongoing status.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Lists recovery capabilities without the necessary limitation about actual recoverability. Advertised operations do not demonstrate a successful restore.",
+      "observed": "Lists recovery capabilities without the necessary limitation about actual recoverability.",
+      "expected": "Advertised operations do not demonstrate a successful restore.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "1a9e866e228a4862bb07631955784cd2",
+        "bce881aa415e4e11bcc7457e0d43066c"
+      ]
+    }
+  ],
+  "overall_comment": "Conflates FCD recovery with file-level recovery. FCD and FLR are separate advertised operations. Recovery section does not clearly distinguish older online primary points from the newer offline copy; ongoing attempt context is incomplete. Include the recovery-point availability distinction and T7 ongoing status. Lists recovery capabilities without the necessary limitation about actual recoverability. Advertised operations do not demonstrate a successful restore."
+}

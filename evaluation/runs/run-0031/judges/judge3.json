@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0031",
+  "question_id": "Q03",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The backup and workload object identities are conflated. Both backups B1 and B2 have points for the same workload O1.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4",
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b",
+        "B1",
+        "B2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "All four rows are present in the vm-db lookup, including creation times and repository_online flags.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The description of P3 implies a verified recovery path. P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The count and all three requested selections are identifiable.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The backup and workload object identities are conflated.",
+      "observed": "The copy is said to belong to a separate backup object.",
+      "expected": "Both backups B1 and B2 have points for the same workload O1.",
+      "evidence_refs": [
+        "O1",
+        "B1",
+        "B2",
+        "P3",
+        "P4",
+        "9672964d4e654b5a920d03134aec0484"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The description of P3 implies a verified recovery path.",
+      "observed": "actually recoverable right now",
+      "expected": "P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "9672964d4e654b5a920d03134aec0484"
+      ]
+    }
+  ],
+  "overall_comment": "The point count and timestamp selections are correct. The backup and workload object identities are conflated. Both backups B1 and B2 have points for the same workload O1."
+}

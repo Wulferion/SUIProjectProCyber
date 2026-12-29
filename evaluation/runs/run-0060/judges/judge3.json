@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0060",
+  "question_id": "Q04",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Both VMs share the daily 02:00 job and 14-day policy on LAB-PRIMARY. Only vm-db has the immediate continuous copy to LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The two policy results share the same primary job ID. Only the database policy includes J2.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The physical separation is inferred from a destination name. The configuration names two repositories but provides no geographic or restore verification.",
+      "evidence_refs": [
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1",
+        "R1",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Schedules, retention units and destinations are compared for both workloads.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The physical separation is inferred from a destination name.",
+      "observed": "The response promises a geographically separate recovery option.",
+      "expected": "The configuration names two repositories but provides no geographic or restore verification.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "30ea0b4da6cc4f7fa49ef98a4235365b",
+        "1a3b66edf68646bd9b61ff1b3cc6e2c1"
+      ]
+    }
+  ],
+  "overall_comment": "The main job comparison is correct. The physical separation is inferred from a destination name. The configuration names two repositories but provides no geographic or restore verification."
+}

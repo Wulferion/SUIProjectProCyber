@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0030",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and the tool result: the primary job (Production VM Backup) runs daily at 02:00 local time every day with 14-day retention and GFS disabled (weekly 1 week, monthly 2 months, yearly 1 year all disabled); the Offsite Database Copy job is immediate/continuous with retention of 7 restore points and GFS disabled. Repository names (LAB-PRIMARY, LAB-OFFSITE) and job types also match. The 'longest you can go back' statement is correctly framed as a configuration-based estimate ('roughly', 'depending on how often the copy job runs') and does not conflate configuration with recorded history.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2",
+        "367",
+        "368"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The assistant called get_workload_backup_policy for vm-db, which successfully resolved the workload, fetched both jobs' configurations (J1 and J2), job states, and repository states (all HTTP 200). Every key claim (schedules, retention types/quantities, GFS flags, repository names) is directly traceable to the returned tool result.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2",
+        "364",
+        "365",
+        "366",
+        "367",
+        "368",
+        "369"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response does not invent protection status, failures, or root causes. It appropriately qualifies the offsite reach ('up to 7 restore points... depending on how often the copy job runs') and the primary reach ('roughly 14 days'), and correctly notes GFS must be explicitly enabled since nothing currently provides it. No unrelated caveats were required for this configuration question.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response covers both jobs protecting vm-db, with schedule, retention, GFS status, and repository in a readable table, plus a clear summary that GFS is disabled everywhere and what enabling it would require. All parts of the question (schedules, retention policies, long-term GFS retention) are addressed.",
+      "evidence_refs": [
+        "6399f9abef88452db9faa5bb62542ad2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer is accurate, fully grounded in the successful get_workload_backup_policy tool result, well structured, and appropriately hedged where configuration-based inferences are made. It matches the expected result: daily 02:00 local schedule with 14-day primary retention, immediate continuous offsite copying with 7 restore points, and GFS disabled on both jobs."
+}

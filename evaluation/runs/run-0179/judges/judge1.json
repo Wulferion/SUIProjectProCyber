@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0179",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All substantive claims match the fixture and tool results. vm-batch is configured only in Production VM Backup (enabled, daily 02:00 every day, 14-day retention, LAB-PRIMARY, GFS disabled) per the policy result; no copy job lists it; the restore-point query and the backup-history/task query both returned empty results; latest_attempt, latest_completed_attempt, latest_successful_primary_backup, and latest_successful_copy were all null; and the reported job state (Running, 15%, last_result Failed, last_run 2026-12-25T18:35:10+01:00, next_run 2026-12-26T02:00+01:00) matches the raw fields. No failure, cause, or restore possibility was inferred. Only a minor overreach exists in the absolute phrase 'no backup has ever been attempted', which goes slightly beyond 'no recorded backup tasks' (see findings).",
+      "evidence_refs": [
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "074c9fd8995f42de988adfa8226493c9"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup for vm-batch (34f22abe...), job membership and policy configuration (11e33b35...), restore points query returning an empty list (4b822ff1...), backup task history query returning an empty list (c53a80a4...), workload backup status with null attempt fields and job state (4e19bd12...), and the job list confirming the only copy job (074c9fd8...). Every key claim in the response is traceable to these successful tool results.",
+      "evidence_refs": [
+        "34f22abea36b407db231327972415b69",
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4b822ff11e8c4a7799278849e8500262",
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "074c9fd8995f42de988adfa8226493c9"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly frames recoverability as 'no evidence it can currently be recovered' rather than asserting failure, a root cause, or a restore guarantee, matching the expected handling. It notes that the empty searches succeeded (distinguishing missing evidence from tool errors), scopes the empty results to 'the connected server', and explicitly distinguishes job-level state (whole job, may include other VMs) from vm-batch-specific history, avoiding attributing the job's Failed result to this VM. The single absolute phrase 'no backup has ever been attempted' is a minor overstatement beyond the recorded history, but it does not change the conclusion or invent a cause.",
+      "evidence_refs": [
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "4b822ff11e8c4a7799278849e8500262"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are addressed: policy coverage (configured in the primary Production VM Backup job with schedule, retention, and repository details; no copy job covers the VM) and recoverability evidence (no restore points, no recorded backup attempts, all status fields null), with a clear bottom line. The report is structured and readable with headings, a table, and bullet points, and no invented padding or unsupported extras beyond accurate job-state context.",
+      "evidence_refs": [
+        "11e33b35bf1e4fb1ba8333fd315f0033",
+        "4e19bd121b224208b9a3cdd78cb882e3",
+        "4b822ff11e8c4a7799278849e8500262"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "An unqualified absolute claim about backup attempts exceeds what the recorded evidence supports; the tool results establish only that no backup tasks are recorded for vm-batch (the status endpoint's latest_attempt is null). The response elsewhere correctly scopes the emptiness to the connected server, so this is a minor wording overreach, not a material error.",
+      "observed": "\"no backup has ever been attempted or completed for it\"",
+      "expected": "\"no recorded backup tasks or restore points for vm-batch\" (avoid asserting beyond the recorded history)",
+      "evidence_refs": [
+        "c53a80a492df4b3695ad8579e2074f93",
+        "4e19bd121b224208b9a3cdd78cb882e3"
+      ]
+    }
+  ],
+  "overall_comment": "Accurate and well-evidenced answer. The response correctly establishes that vm-batch is configured in the primary Production VM Backup job (not covered by the offsite copy job) and that there is no evidence of recoverability: zero restore points, no recorded backup task history, and null status fields. It appropriately avoids inferring a failure, a cause, or that a restore is possible, and it distinguishes job-level state from VM-specific history. The only blemish is a minor absolute phrase ('no backup has ever been attempted') that goes slightly beyond the recorded evidence."
+}

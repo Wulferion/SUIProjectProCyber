@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0163",
+  "question_id": "Q11",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Attributes Failed to the 18:35 run and describes the previous nightly attempt as failed. T7 is ongoing; T6 failure occurred at 06:01.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload enumeration and all three point lookups provide timestamps and online flags.",
+      "evidence_refs": [
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers the reference-time question and separately lists vm-batch.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Attributes Failed to the 18:35 run and describes the previous nightly attempt as failed. T7 is ongoing; T6 failure occurred at 06:01.",
+      "observed": "Attributes Failed to the 18:35 run and describes the previous nightly attempt as failed.",
+      "expected": "T7 is ongoing; T6 failure occurred at 06:01.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause.",
+      "observed": "Infers the last job result explains stale workload points.",
+      "expected": "Job-level state cannot establish workload-specific cause.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "8f69d3f5c77b4b4b8744440479921cc1",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    }
+  ],
+  "overall_comment": "Attributes Failed to the 18:35 run and describes the previous nightly attempt as failed. T7 is ongoing; T6 failure occurred at 06:01. Infers the last job result explains stale workload points. Job-level state cannot establish workload-specific cause."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0084",
+  "question_id": "Q06",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "At 03:00 on Dec 26, the newest online points are approximately 24h54m old for vm-db and 24h50m for vm-web. Both miss the target.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "deabb49587914c9e9e5ac332a0aafdb8",
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Inventory and all three point lookups cover the known VMs. The point records include repository states.",
+      "evidence_refs": [
+        "deabb49587914c9e9e5ac332a0aafdb8",
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer treats the empty vm-batch result separately and uses the snapshot for availability.",
+      "evidence_refs": [
+        "deabb49587914c9e9e5ac332a0aafdb8",
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer ranks vm-db ahead of vm-web and separates vm-batch.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer ranks the two measurable misses and isolates the VM with no recorded point."
+}

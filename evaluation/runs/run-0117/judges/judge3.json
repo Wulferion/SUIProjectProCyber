@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0117",
+  "question_id": "Q08",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The repository state, 98.44% utilization, 8 GB remaining and destination job are correct. The missing VM is assessed under completeness.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "f94a2df53bdb45f584a81a47616f9a40",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "f94a2df53bdb45f584a81a47616f9a40",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46",
+        "J1",
+        "J2"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response gives unwarranted assurances and predictions. The primary destination is online and the secondary is offline. Neither fact guarantees a task outcome.",
+      "evidence_refs": [
+        "f94a2df53bdb45f584a81a47616f9a40",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46",
+        "J1",
+        "J2",
+        "R1",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The affected workload is left unnamed. Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "R2",
+        "J2",
+        "J1",
+        "O1",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "The job-to-workload mapping is incomplete.",
+      "observed": "The copy job exclusions are available but the source VM selection is absent.",
+      "expected": "Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response gives unwarranted assurances and predictions.",
+      "observed": "Primary backups are called safe and any further copy is said to fail.",
+      "expected": "The primary destination is online and the secondary is offline. Neither fact guarantees a task outcome.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "f94a2df53bdb45f584a81a47616f9a40",
+        "ace1d326011c4cb0b683894fba3671d6"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The affected workload is left unnamed.",
+      "observed": "The answer refers to job members without identifying vm-db.",
+      "expected": "Name vm-db as the only selected VM in this snapshot.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "ace1d326011c4cb0b683894fba3671d6",
+        "9f5d3521132e4950b36cebcb74834c46"
+      ]
+    }
+  ],
+  "overall_comment": "The affected repository and free space are correctly identified. The job-to-workload mapping is incomplete. Resolve J1 membership and apply J2 exclusions, or obtain workload policy evidence."
+}

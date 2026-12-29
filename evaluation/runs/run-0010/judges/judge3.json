@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0010",
+  "question_id": "Q01",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The answer gives 25 Dec 2026 at 02:07:09 +01:00 for the successful primary task.",
+      "evidence_refs": [
+        "T3",
+        "4fca0088b27947db9862e4b19b04e053"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task result identifies T3 as successful and supplies its end_time.",
+      "evidence_refs": [
+        "4fca0088b27947db9862e4b19b04e053"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The reported time belongs to a completed primary task. The later copy and open attempt do not supersede it.",
+      "evidence_refs": [
+        "4fca0088b27947db9862e4b19b04e053"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The VM, completion date, time and offset resolve the request.",
+      "evidence_refs": [
+        "T3"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer selects T3 and reports its finish time."
+}

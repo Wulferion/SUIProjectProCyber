@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0136",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Core deliverables match the fixture: vm-db 3 of 4 completed primary attempts (75%) and vm-web 1 of 1 (100%), with the copy task and the in-progress attempt correctly excluded; RPO ages computed at 2026-12-26 02:08:00 +01:00 are correct (24h01m41s over for vm-db from P3, 23h58m19s under for vm-web from P5), with the offline-repo copy point P4 properly excluded; restore point inventories, malware status, schedules (daily 02:00, Immediate/Continuous), retention (14 days, 7 restore points), job-state values, and repository snapshot (35.18%/98.44%, online/offline) are all accurate. However, the report fabricates a 'Data pulled: 2026-12-28 18:36 +01:00' timestamp that appears in no tool result, states that no attempt or restore point was recorded after the Dec 25 02:00 cycle except the in-progress attempt (contradicted by the failed attempt T6 at 06:01:04, the copy attempt T5 at 02:12:26, and point P4 at 02:19:12), and labels a 31-day span (2026-11-25 02:08 → 2026-12-26 02:08) as the 30-day window (30 days back is 2026-11-26 02:08). None of these errors changes the headline numbers, but they are factual inaccuracies, including an invented timestamp.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "cf7de9bea44a462f959859cda592bbee"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookups, repository states, window-filtered per-workload task-session history with parent sessions, restore points with repository online flags, backup policies, job configurations (membership, schedules, retention), and per-workload status summaries. Key claims (rates, point times, RPO inputs, repo states) are traceable to these results. The only unsupported item (the 'data pulled' time) is a fabrication rather than a retrieval failure.",
+      "evidence_refs": [
+        "628343ec0e3a4f84a0527ac7d7b7f58b",
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "adc968de2dc0481dac49939975fb980f",
+        "3f3e3b426ee04aa2bda53eef19f38001",
+        "a36b0ace236b43ad97e7dab4fe2508cc",
+        "57006e643d25486e950f7bc0e1064ce8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The report handles many limitations well: it does not count unrecorded scheduled runs as failures, notes the history gap cannot be read either way, excludes the offline-repository point from RPO, states advertised operations and Clean status are not restore guarantees, and declines to infer root causes for the snapshot failure. However, it invents a collection timestamp ('Data pulled: 2026-12-28 18:36 +01:00') and builds an unsupported 'snapshot is stale' conclusion on it, and characterizes the running job as 'stalled' without evidentiary support; it also asserts the copy success 'predates LAB-OFFSITE going offline', a timing the snapshot does not establish.",
+      "evidence_refs": [
+        "cf7de9bea44a462f959859cda592bbee",
+        "a36b0ace236b43ad97e7dab4fe2508cc",
+        "628343ec0e3a4f84a0527ac7d7b7f58b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: success rates for recorded primary attempts started and finished in the window (with copy and in-progress exclusions shown separately), recovery point summaries, current schedules and retention for both jobs, a 24-hour RPO comparison using the newest point on an online repository with repository states from the snapshot, and vm-db flagged just over / vm-web just under. The output is a readable, structured Markdown report.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "2406215305c9444ab3dd40fdffe16bae",
+        "628343ec0e3a4f84a0527ac7d7b7f58b"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "moderate",
+      "description": "The report fabricates a data-collection timestamp that no tool result supports, and then uses it to argue the snapshot is stale.",
+      "observed": "'Data pulled: 2026-12-28 18:36 +01:00' and 'The snapshot was pulled 2026-12-28 18:36 +01:00, but the job still shows Running at 15%...'",
+      "expected": "No collection time is present in the tool results; the report should not assert one. The in-progress task start 2026-12-25T18:36:03+01:00 appears to have been conflated with an invented pull date.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "cf7de9bea44a462f959859cda592bbee"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "False claim that nothing was recorded after the Dec 25 02:00 cycle except the in-progress attempt.",
+      "observed": "'no attempt or restore point for either workload is recorded after the 2026-12-25 02:00 cycle (except the in-progress vm-db attempt started 18:36:03)'",
+      "expected": "Recorded after that cycle: failed primary attempt T6 (06:01:04-06:04:06), successful copy attempt T5 (02:12:26-02:20:17) and copy restore point P4 (02:19:12); only the absence of new primary restore points after 02:06/02:09 should have been claimed.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "2406215305c9444ab3dd40fdffe16bae"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Window boundary miscomputed: the stated window is 31 days, not 30.",
+      "observed": "'Window: 2026-11-25 02:08 → 2026-12-26 02:08' (and created_after 2026-11-25T02:08:00+01:00 in the history queries)",
+      "expected": "30 days ending 2026-12-26 02:08 +01:00 starts at 2026-11-26 02:08 +01:00. No results change because nothing is recorded before 2026-12-22.",
+      "evidence_refs": [
+        "69304a32a4a54ad488fe956842580963",
+        "418e072e8c9c4a91b93c6df12376ba96"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Unsupported staleness/stall narrative built on an invented collection time.",
+      "observed": "'The snapshot is stale relative to the collection time...' and 'the stalled Running job state'",
+      "expected": "With no collection timestamp in the evidence, the report should simply report the job state as returned (Running, 15%, last_run 2026-12-25T18:35:10+01:00) without asserting staleness or a stall.",
+      "evidence_refs": [
+        "a36b0ace236b43ad97e7dab4fe2508cc",
+        "cf7de9bea44a462f959859cda592bbee"
+      ]
+    }
+  ],
+  "overall_comment": "A well-structured report whose core numbers all match the fixture: vm-db 3/4 (75%) and vm-web 1/1 (100%) with the copy and in-progress attempts excluded, correct restore-point inventories, policies, and repository snapshot, and a correct 24-hour RPO comparison flagging vm-db 1m41s over and vm-web 1m41s under using the newest online-repository points. Full factual credit is withheld because the report invents a 'data pulled 2026-12-28 18:36' timestamp and derives an unsupported staleness conclusion from it, makes a false statement that no attempts or points were recorded after the Dec 25 02:00 cycle, and misstates the 30-day window start as 2026-11-25 (a 31-day span)."
+}

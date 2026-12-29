@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0089",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core result matches the expected answer. vm-db's newest point on an online repository is P3 (2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY, repository_online: true), aged 24h 53m at the 2026-12-26T03:00+01:00 reference (stated 24h 53m 42s vs exact 24h 53m 41.1s; expected 'about 24 h 54 min'), ranked first; vm-web's newest point P5 (2026-12-25T02:09:40.794018+01:00) ages 24h 50m 20s (exact 24h 50m 19.2s), ranked second; vm-batch has zero restore points, null attempt fields, and no calculable age, listed separately. The newer vm-db point P4 (2026-12-25T02:19:12+01:00) is correctly excluded because it sits on LAB-OFFSITE with repository_online: false, and the hypothetical age 24h 40m 48s is arithmetically correct. Supporting claims (job state Running/last_result Failed/15% progress, next run 2026-12-26T02:00+01:00, failed attempt ending 06:04:06 with 'Could not create VM snapshot', in-progress task started 18:36:03 with 0 bytes, confirmed vm-batch job membership) all match the tool results.",
+      "evidence_refs": [
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868",
+        "68ff4b1ffcf74245ad5affbf02de2124",
+        "9c72e421233f4e65b00d292fac282525",
+        "34684f211f784011ab10aac8ba4c53bd"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed for the answer: workload enumeration via search_workloads (three known VMs), per-VM restore points including repository_online flags derived from the repository-states snapshot endpoint (/api/v1/backupInfrastructure/repositories/states, requests 1734 and 1740), and per-VM backup status covering attempts, job states, and membership. Every substantive claim in the ranked answer is traceable to these tool results; the answer does not rest on unsupported guesses.",
+      "evidence_refs": [
+        "8b65af659ffc4c0bb75e26215f81ca35",
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868",
+        "68ff4b1ffcf74245ad5affbf02de2124",
+        "34684f211f784011ab10aac8ba4c53bd"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response handles the question-relevant uncertainty correctly: vm-batch's RPO is described as undefined rather than exceeded, with no invented reason for its missing history; the job-level Running/Failed state is explicitly not treated as proof of per-VM failure; 'Could not create VM snapshot' is quoted as a reported message without asserting root cause; repository online states are stated to come from snapshot fields rather than a live repository listing; the 'vm' name search is flagged as potentially non-exhaustive; and restore success is explicitly not claimed, keeping this a point-age comparison rather than a recovery test.",
+      "evidence_refs": [
+        "bedac694c3e24c6abe9801e01abf6868",
+        "34684f211f784011ab10aac8ba4c53bd",
+        "68ff4b1ffcf74245ad5affbf02de2124"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: VMs missing the 24-hour RPO are identified, ranked oldest-first by the age of the newest point on an online repository, repository states are taken from the snapshot, and the VM with no qualifying point (vm-batch) is listed separately. The report is readable and structured (ranked table plus a separate section), and the exclusion of the newer offsite point is explained with its repository state.",
+      "evidence_refs": [
+        "c46d45fce9064ed5b1ff052f87698421",
+        "07ac6f8de85c412d8f373aa432cfb403",
+        "bedac694c3e24c6abe9801e01abf6868"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response narrates that list_backup_jobs, list_repositories, and get_infrastructure_health returned 'Tool not found' (and were retried), but the supplied trace contains no events for any such calls; it shows only search_workloads, get_workload_restore_points, and get_workload_backup_status. This may reflect client-side tool-resolution failures that were not logged, and it does not affect the substantive answer, but the claim is not verifiable from the provided evidence.",
+      "observed": "Narration asserts three tools returned 'Tool not found'; no corresponding tool_call or error events appear in the trace.",
+      "expected": "Claims about tool errors should be reflected in the execution trace, or omitted if unverifiable.",
+      "evidence_refs": []
+    }
+  ],
+  "overall_comment": "The answer matches the expected result in structure and substance: vm-db first (about 24h 54m) then vm-web (about 24h 50m), with vm-batch listed separately as having no point and no calculable age; the newer vm-db point on offline LAB-OFFSITE is correctly excluded per the snapshot repository states, and the comparison is kept as a point-age check rather than a recovery test. Age arithmetic is correct to within a second of rounding. Evidence retrieval and uncertainty handling are strong; the only blemish is a minor, unverifiable narration about tools returning 'Tool not found' that does not appear in the supplied trace."
+}

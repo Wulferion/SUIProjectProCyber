@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0167",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies primary job membership, empty attempt history and no recorded restore points. Current and previous session states are blended.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "710028a96d2f443e8539cc7cb6152f0e",
+        "7e830ef86c2c49718f4dfa23cc29d581",
+        "eb82fb39ec364aaea2e3822c5b7d8742",
+        "f6140433693d4140b0a8d4379b1a6b3f",
+        "56b883b0e162485fba48ba1b0c37c451",
+        "S5",
+        "S6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "710028a96d2f443e8539cc7cb6152f0e",
+        "7e830ef86c2c49718f4dfa23cc29d581",
+        "eb82fb39ec364aaea2e3822c5b7d8742",
+        "f6140433693d4140b0a8d4379b1a6b3f",
+        "56b883b0e162485fba48ba1b0c37c451"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer distinguishes configured protection from evidence of recovery and avoids assigning a VM-specific failure.",
+      "evidence_refs": [
+        "710028a96d2f443e8539cc7cb6152f0e",
+        "7e830ef86c2c49718f4dfa23cc29d581",
+        "eb82fb39ec364aaea2e3822c5b7d8742",
+        "f6140433693d4140b0a8d4379b1a6b3f",
+        "56b883b0e162485fba48ba1b0c37c451"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "Current and previous session states are blended.",
+      "observed": "The session is called failed/incomplete.",
+      "expected": "The current S6 session remains open. The previous completed result was Failed.",
+      "evidence_refs": [
+        "J1",
+        "S5",
+        "S6",
+        "f6140433693d4140b0a8d4379b1a6b3f"
+      ]
+    }
+  ],
+  "overall_comment": "The response explains why an enabled job alone cannot establish that vm-batch can be recovered. Current and previous session states are blended."
+}

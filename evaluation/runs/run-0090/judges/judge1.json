@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0090",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results. vm-db's newest point on an online repository is P3 (2026-12-25T02:06:18.865441+01:00, Increment, LAB-PRIMARY) with a computed age of 24 h 53 m 41 s at 2026-12-26 03:00 +01:00, matching the expected ~24 h 54 min; vm-web's is P5 (2026-12-25T02:09:40.794018+01:00, Full, LAB-PRIMARY) with 24 h 50 m 19 s, matching ~24 h 50 min. vm-batch has no restore point. The newer vm-db point P4 (02:19:12 on offline LAB-OFFSITE) is correctly excluded from the RPO calculation, and repository utilization figures (35.18%, 98.44%) match the trace. No conflation of primary points, copies, jobs, or tasks.",
+      "evidence_refs": [
+        "6fc0289b6e614086b7330bd2d016ca9e",
+        "5e5ff6ed5bea42339d7fb9d80c9080a0",
+        "f0ef7ce51c4d407bafd0299b23f45f50",
+        "b88dfa93c2fd431a8a2f85099977d116"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all needed evidence: repository states via list_repositories (online flags, capacity, utilization), the three known VMs via search_workloads, and per-VM restore points with repository_online flags via get_workload_restore_points for vm-db, vm-web, and vm-batch (empty result). Every key claim (point timestamps, types, job names, repository states, VM list) is traceable to these tool results.",
+      "evidence_refs": [
+        "b88dfa93c2fd431a8a2f85099977d116",
+        "653cc8121ff54d228a0efc56ae4952c6",
+        "6fc0289b6e614086b7330bd2d016ca9e",
+        "5e5ff6ed5bea42339d7fb9d80c9080a0",
+        "f0ef7ce51c4d407bafd0299b23f45f50"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly scopes limitations: the workload search result is presented as what the search found rather than proof no other workloads exist; advertised restore operations are noted as not proving restore success (consistent with the expected 'point-age comparison, not a recovery test'); the offline LAB-OFFSITE repository is excluded per the snapshot without inventing a root cause for its state; and no reason is fabricated for vm-batch's missing points.",
+      "evidence_refs": [
+        "b88dfa93c2fd431a8a2f85099977d116",
+        "6fc0289b6e614086b7330bd2d016ca9e",
+        "f0ef7ce51c4d407bafd0299b23f45f50"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: which VMs miss the 24-hour RPO (all three), ranking by age of the newest point on an online repository oldest first (vm-db, then vm-web), repository states taken from the snapshot, and VMs with no such point (vm-batch) listed separately with no calculable age. The report is structured with clear tables and states the reference time and eligibility rules.",
+      "evidence_refs": [
+        "6fc0289b6e614086b7330bd2d016ca9e",
+        "5e5ff6ed5bea42339d7fb9d80c9080a0",
+        "f0ef7ce51c4d407bafd0299b23f45f50"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response matches the expected result exactly: vm-db first (~24 h 54 min) and vm-web second (~24 h 50 min) ranked by newest online-repository point age, with vm-batch listed separately as having no point. All figures are correct, correctly exclude the newer vm-db copy point on the offline LAB-OFFSITE repository, and are fully supported by the tool trace. Uncertainty is handled appropriately without inventing causes or restore guarantees."
+}

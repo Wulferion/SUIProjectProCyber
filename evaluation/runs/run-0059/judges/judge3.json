@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0059",
+  "question_id": "Q04",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Both VMs share the daily 02:00 job and 14-day policy on LAB-PRIMARY. Only vm-db has the immediate continuous copy to LAB-OFFSITE with seven-point retention.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The two policy results share the same primary job ID. Only the database policy includes J2.",
+      "evidence_refs": [
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "A policy comparison turns into an unsupported inventory claim. The policy shows one job. A point lookup would establish how many points exist.",
+      "evidence_refs": [
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7",
+        "O2",
+        "J1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Schedules, retention units and destinations are compared for both workloads.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "A policy comparison turns into an unsupported inventory claim.",
+      "observed": "The answer asserts that vm-web has only one recovery point.",
+      "expected": "The policy shows one job. A point lookup would establish how many points exist.",
+      "evidence_refs": [
+        "O2",
+        "J1",
+        "ba9b7fe0685b4522ab8bda544dc18d8f"
+      ]
+    }
+  ],
+  "overall_comment": "The main job comparison is correct. A policy comparison turns into an unsupported inventory claim. The policy shows one job. A point lookup would establish how many points exist."
+}

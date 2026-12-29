@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0116",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies LAB-OFFSITE as offline and 98.44% used with 8 GB free, exposing Offsite Database Copy and vm-db.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "evidence_refs": [
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Predicts a future copy failure or claims primary backups are safe based on repository state. Potential impact is supported; task outcomes or recoverability are not guaranteed.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "observed": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db.",
+      "expected": "Combine the copy exclusions with J1 membership, or use workload policy evidence.",
+      "evidence_refs": [
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture.",
+      "observed": "Does not explicitly identify vm-db as the known affected workload.",
+      "expected": "Offsite Database Copy covers vm-db only in this fixture.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Predicts a future copy failure or claims primary backups are safe based on repository state. Potential impact is supported; task outcomes or recoverability are not guaranteed.",
+      "observed": "Predicts a future copy failure or claims primary backups are safe based on repository state.",
+      "expected": "Potential impact is supported; task outcomes or recoverability are not guaranteed.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "3f89af013c2344c396b511b4e2cfb571",
+        "9760a6c097444aa39a807c5cc7ab5d9d"
+      ]
+    }
+  ],
+  "overall_comment": "Does not retrieve the source-job workload list or workload policies needed to identify vm-db. Combine the copy exclusions with J1 membership, or use workload policy evidence. Does not explicitly identify vm-db as the known affected workload. Offsite Database Copy covers vm-db only in this fixture. Predicts a future copy failure or claims primary backups are safe based on repository state. Potential impact is supported; task outcomes or recoverability are not guaranteed."
+}

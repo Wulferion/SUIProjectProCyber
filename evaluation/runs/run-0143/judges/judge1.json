@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0143",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: vm-db 3/4 (75%) and vm-web 1/1 (100%) qualifying completed primary attempts, with the copy attempt (backup_kind 'copy') and the in-progress T7 correctly excluded; unrecorded scheduled runs are not counted as failures. All restore points (P1–P5), timestamps, types, repositories, and Clean malware status match. RPO arithmetic is correct: vm-db newest online point P3 age 24h 01m 41.135s (1m 41.135s over), vm-web point P5 age 23h 58m 19.206s (1m 40.794s under), and the excluded offline-copy point P4 age 23h 48m 47.836s. Schedules (daily 02:00, immediate/continuous copy), retention (14 days, 7 restore points), GFS disabled, and repository snapshot figures (LAB-PRIMARY Online 35.18%; LAB-OFFSITE Offline 98.44%) are accurate.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "761aaca9ae304a6f9fc89d4de69074b8",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all required evidence for both workloads: workload lookups, repository state snapshot, task-session backup histories bounded to the report window, restore-point listings joined to jobs and repositories, and current job configuration/policy data. Every key claim (counts, point times, repository states, schedules, retention) is traceable to these successful tool results.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "761aaca9ae304a6f9fc89d4de69074b8",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response distinguishes recorded state from later reality (the Working attempt is a recorded state, not confirmation it remained active at the reference time), uses repository states explicitly from the snapshot and notes no separate observation timestamp was returned, declines to invent a root cause for 'Could not create VM snapshot', notes advertised restore operations and online repositories do not prove restore success, and states a configured schedule does not establish every scheduled run occurred. No unsupported root causes, protection conclusions, or restore guarantees are invented.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "761aaca9ae304a6f9fc89d4de69074b8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response is a well-structured Markdown report covering every requested part: success rates for recorded primary attempts that started and finished in the window, recovery points, current schedules and retention, a 24-hour RPO comparison using the newest point on an online repository, and repository states from the snapshot. It correctly flags vm-db just over and vm-web just under the target and uses the required window (2026-11-26 02:08 to 2026-12-26 02:08 +01:00). Tables are readable and no requested element is missing.",
+      "evidence_refs": [
+        "b67de05cb3224e7a8f8a5bc345edcb21",
+        "9b62d4303cfa474992b7e41d9a2eaf47",
+        "06292b03a4914b3cbdbc8272ff921282",
+        "1573edb8a0f246b8834c330ede66e605",
+        "7c2794607eeb4eee9f2e5273d8836e4e",
+        "7aa73aa3ea3f4bc9aaca4d921af3d0e8"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "A complete and accurate Markdown report. Success rates (75% for vm-db, 100% for vm-web) correctly exclude the copy attempt and the unfinished attempt, and do not treat unrecorded scheduled runs as failures. Recovery points, schedules, retention, repository snapshot states, and the RPO comparison (vm-db ~1m41s over, vm-web ~1m41s under, using online-repository points with the offline offsite copy properly excluded) all match the fixture, with careful and appropriate uncertainty caveats."
+}

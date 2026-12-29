@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0115",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Describes LAB-OFFSITE as out of space. The repository reports 8 GB free.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Describes LAB-OFFSITE as out of space. The repository reports 8 GB free.",
+      "observed": "Describes LAB-OFFSITE as out of space.",
+      "expected": "The repository reports 8 GB free.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "observed": "Predicts failure from free space or previous transfer volume.",
+      "expected": "Transferred bytes and remaining capacity do not establish the next attempt outcome.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    }
+  ],
+  "overall_comment": "Describes LAB-OFFSITE as out of space. The repository reports 8 GB free. Predicts failure from free space or previous transfer volume. Transferred bytes and remaining capacity do not establish the next attempt outcome."
+}

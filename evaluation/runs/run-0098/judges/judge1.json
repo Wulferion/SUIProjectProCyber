@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0098",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: three primary points on LAB-PRIMARY (latest increment 2026-12-25T02:06:18.865441+01:00) with 14-day retention, one full offsite point on LAB-OFFSITE (2026-12-25T02:19:12.164321+01:00) with 7-restore-point retention, both jobs enabled with GFS disabled, primary repo WinLocal/online, offsite repo S3-compatible/offline with 8 GB free of 512 GB (98.44% used). The answer correctly avoids claiming both copies are currently usable and does not conflate backups, copies, or job results.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of workload policy (jobs, schedules, retention, repository names), all four vm-db restore points with repository IDs and online flags, and repository states with capacity/online status. Every key claim (job names, retention, repository names/types/status, point counts and timestamps, capacity figures) is traceable to these successful tool results.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes the recorded offsite copy from current usability, flags LAB-OFFSITE as offline, notes that advertised restore operations do not prove current recoverability, and does not invent a root cause for the offline state or claim restore guarantees. No unsupported conclusions are drawn.",
+      "evidence_refs": [
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The yes/no question is answered with the correct qualification, and the primary and secondary copies, their repositories, and retention policies are all identified in a readable structured table, with supporting restore-point detail. Nothing requested is omitted.",
+      "evidence_refs": [
+        "ebe1a096c317420b8c65454fe63b4935",
+        "1f33968e40864e93a5aea6e51bd3d194",
+        "4b1b652846864a9faaec037b5a767dcf"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate and complete: it identifies the primary (Production VM Backup to LAB-PRIMARY, 14-day retention, 3 points) and secondary (Offsite Database Copy to LAB-OFFSITE, 7-point retention, 1 point) copies, correctly reports the offline offsite repository without claiming current usability, and grounds all claims in successful tool evidence."
+}

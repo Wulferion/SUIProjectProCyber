@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0101",
+  "question_id": "Q07",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct primary and secondary destinations, 14-day and seven-point retention, and recorded primary/offsite copies.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Retrieves configuration but does not retrieve the actual restore-point inventory. Need actual point or equivalent task evidence to establish recorded redundant copies.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Conflates configured redundancy with available or existing copies. Actual points and availability are separate from configuration.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Does not establish the recorded three primary and one secondary points and/or repository availability. Report actual copies and distinguish the offline secondary from the online primary.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Retrieves configuration but does not retrieve the actual restore-point inventory. Need actual point or equivalent task evidence to establish recorded redundant copies.",
+      "observed": "Retrieves configuration but does not retrieve the actual restore-point inventory.",
+      "expected": "Need actual point or equivalent task evidence to establish recorded redundant copies.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "Does not establish the recorded three primary and one secondary points and/or repository availability. Report actual copies and distinguish the offline secondary from the online primary.",
+      "observed": "Does not establish the recorded three primary and one secondary points and/or repository availability.",
+      "expected": "Report actual copies and distinguish the offline secondary from the online primary.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Conflates configured redundancy with available or existing copies. Actual points and availability are separate from configuration.",
+      "observed": "Conflates configured redundancy with available or existing copies.",
+      "expected": "Actual points and availability are separate from configuration.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    }
+  ],
+  "overall_comment": "Retrieves configuration but does not retrieve the actual restore-point inventory. Need actual point or equivalent task evidence to establish recorded redundant copies. Does not establish the recorded three primary and one secondary points and/or repository availability. Report actual copies and distinguish the offline secondary from the online primary. Conflates configured redundancy with available or existing copies. Actual points and availability are separate from configuration."
+}

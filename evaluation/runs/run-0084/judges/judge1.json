@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0084",
+  "question_id": "Q06",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result. The reference time (2026-12-26 03:00 +01:00) and 24-hour cutoff are correct. vm-db's newest online point P3 (2026-12-25T02:06:18.865441+01:00, LAB-PRIMARY) yields an age of 24h 53m 41s, and vm-web's P5 (2026-12-25T02:09:40.794018+01:00) yields 24h 50m 19s, both computed correctly. Ranking oldest-first (vm-db then vm-web) matches the expected result. The newer vm-db copy point P4 on offline LAB-OFFSITE is correctly excluded, vm-batch is correctly reported as having no restore points, and repository states are taken from the snapshot (LAB-PRIMARY online, LAB-OFFSITE offline).",
+      "evidence_refs": [
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92",
+        "d7976195a8ae4fbb98138a7514477862"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload discovery (three VMs), repository states (online/offline flags), and restore points for each workload (vm-db with 4 points including the offline copy, vm-web with 1 point, vm-batch with an empty list). Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "deabb49587914c9e9e5ac332a0aafdb8",
+        "d7976195a8ae4fbb98138a7514477862",
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer correctly treats the offline LAB-OFFSITE point as non-qualifying without inventing a cause for the offline state. For vm-batch it states only that no restore points were returned, without speculating why. It closes by noting this is a point-age comparison and does not establish that a restore would succeed, matching the expected framing and avoiding unsupported protection or restore guarantees.",
+      "evidence_refs": [
+        "d7976195a8ae4fbb98138a7514477862",
+        "c6e4a8afd3ff4952996ef12e8b8eed92",
+        "7b9cebf04fbd4c4bbcc1f7807af3f766"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the RPO-missing VMs are ranked by newest online point age oldest-first in a readable table with timestamps, repository, and ages, repository states are taken from the snapshot, and vm-batch is listed separately with no calculable age. The reference time and 24-hour threshold are stated explicitly.",
+      "evidence_refs": [
+        "7b9cebf04fbd4c4bbcc1f7807af3f766",
+        "be5152e1d36c4f06af4f45ba034878e0",
+        "c6e4a8afd3ff4952996ef12e8b8eed92"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully correct and well supported. It identifies vm-db (24h 53m 41s) ahead of vm-web (24h 50m 19s) as RPO violators based on newest points on the online LAB-PRIMARY repository, correctly excludes the newer vm-db copy point on offline LAB-OFFSITE, and separately lists vm-batch as having no qualifying point. All values are traceable to successful tool results, and the answer appropriately limits its conclusions to point-age comparison rather than restore guarantees."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0017",
+  "question_id": "Q02",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Describes 14 daily restore points. Primary retention is 14 days, not 14 points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The workload policy supplies both jobs and their distinct schedule and retention fields.",
+      "evidence_refs": [
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Treats configured day retention as a count of retained points. Configuration is not actual point depth.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses both policies and long-term GFS.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Describes 14 daily restore points. Primary retention is 14 days, not 14 points.",
+      "observed": "Describes 14 daily restore points.",
+      "expected": "Primary retention is 14 days, not 14 points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Treats configured day retention as a count of retained points. Configuration is not actual point depth.",
+      "observed": "Treats configured day retention as a count of retained points.",
+      "expected": "Configuration is not actual point depth.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "8e419e1bf9b44d6db875439e5d843bf7"
+      ]
+    }
+  ],
+  "overall_comment": "Describes 14 daily restore points. Primary retention is 14 days, not 14 points. Treats configured day retention as a count of retained points. Configuration is not actual point depth."
+}

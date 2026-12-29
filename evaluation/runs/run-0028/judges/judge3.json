@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0028",
+  "question_id": "Q02",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gets the daily 02:00 schedule, 14 days, continuous immediate copy, seven points and both disabled GFS policies right.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-db policy contains both job configurations, their retention units and the GFS enable flags.",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer describes the settings without claiming a verified recovery window.",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs and the long-term policy are covered.",
+      "evidence_refs": [
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The comparison preserves the different retention units and correctly reports GFS."
+}

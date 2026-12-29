@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0097",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "f179e1c505434d68bb37e00396879cef",
+        "5774203fc0734cd68a5799619ae456df",
+        "3294439317bd473e820ef9a25d04ac8b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "f179e1c505434d68bb37e00396879cef",
+        "5774203fc0734cd68a5799619ae456df",
+        "3294439317bd473e820ef9a25d04ac8b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer recognizes that the offline destination limits reliance on the offsite copy.",
+      "evidence_refs": [
+        "f179e1c505434d68bb37e00396879cef",
+        "5774203fc0734cd68a5799619ae456df",
+        "3294439317bd473e820ef9a25d04ac8b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both copies, destinations, retention settings and the offline limitation are clear. A full point count was not expressly requested.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response identifies the two backup locations and flags the offline secondary."
+}

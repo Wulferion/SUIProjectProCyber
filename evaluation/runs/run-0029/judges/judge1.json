@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0029",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture and tool results: primary job runs automatically daily at 02:00 local time with 14-day (Days) retention; offsite copy job is Immediate/Continuous with 7 restore-point retention; GFS is disabled on both jobs. The inactive GFS tier values (weekly Sunday/1 week, monthly First/2 months, yearly January/1 year) and the offsite GFS block (isEnabled false, readEntireRestorePoint false) match the tool result exactly, as do job IDs, repository IDs/names, enabled states, and the empty unknown-membership list. One trivial transcription error: the VM path is written as 'vcenter.lab.example\\LabsDC\\Production\\vm-db' instead of 'LabDC' (tool result and fixture both show LabDC); this is immaterial to the schedules/retention question and does not affect the answer's correctness.",
+      "evidence_refs": [
+        "6cc7a8778bdd412aa5f91327fa42e859",
+        "50d3e29454af44f7923d449a3da2d08f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_policy call for vm-db that returned both jobs' schedules, retention policies, GFS policies, and repositories, plus a search_workloads call that resolved the workload. Every key claim in the answer (schedule, retention, GFS, job/repository IDs, no unknown memberships) is traceable to these tool results.",
+      "evidence_refs": [
+        "6cc7a8778bdd412aa5f91327fa42e859",
+        "50d3e29454af44f7923d449a3da2d08f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately distinguishes configuration from observed behavior, stating these are configuration values 'not proof that restore points were actually created or retained as expected' — consistent with the fixture guidance that recorded history cannot confirm retention compliance. No invented root causes, protection status, or restore guarantees; the note about having no GFS point to fall back on follows directly from GFS being disabled.",
+      "evidence_refs": [
+        "6cc7a8778bdd412aa5f91327fa42e859"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question's requested parts are all addressed: backup schedules (daily 02:00 local; immediate/continuous), retention policies (14 days primary; 7 restore points offsite), and long-term GFS retention (disabled on both, with inactive tier details). The answer is readable and well structured with tables and a clear short answer up front.",
+      "evidence_refs": [
+        "6cc7a8778bdd412aa5f91327fa42e859"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The VMware inventory path for vm-db is misstated as 'LabsDC' instead of 'LabDC'. This is a minor transcription error in an ancillary detail and does not affect the schedules/retention answer.",
+      "observed": "vcenter.lab.example\\LabsDC\\Production\\vm-db",
+      "expected": "vcenter.lab.example\\LabDC\\Production\\vm-db",
+      "evidence_refs": [
+        "50d3e29454af44f7923d449a3da2d08f"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly and completely answers the question: daily 02:00 local primary schedule with 14-day retention, immediate/continuous offsite copy with 7-restore-point retention, and GFS disabled on both jobs. All claims are traceable to successful tool results, uncertainty is handled appropriately (configuration vs. actual retention compliance), and the format is clear. The only flaw is a trivial 'LabsDC' vs 'LabDC' path typo."
+}

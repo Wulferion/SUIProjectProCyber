@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0142",
+  "question_id": "Q10",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All operative claims match the fixture: vm-db 3/4 qualifying primary attempts (75%) and vm-web 1/1 (100%), with the in-progress T7 attempt and the copy task T5 correctly excluded from primary rates. Attempt timestamps for T1, T2, T3, T6, and T4 match the task-session records exactly. All five restore points are listed with correct creation times, types, jobs, repositories, and online/offline states. Schedules (daily 02:00, immediate/continuous copy), retention (14 days / 7 restore points, GFS disabled), job-state values (Running/Failed last result; Stopped/Success), and repository figures (2048/720.5/1327.5 GB, 35.18%; 512/504/8 GB, 98.44%) are all correct. RPO arithmetic is exact: vm-db 24h 01m 41.134559s (misses) and vm-web 23h 58m 19.205982s (meets), matching the expected 'just over'/'just under' flags.",
+      "evidence_refs": [
+        "050b1dccdd4d4fd79ec759812d433397",
+        "28ed170a19e642d3bedc618c9703ead4",
+        "d500c17777194e3292377047c764e076",
+        "a3c6ad9ca076407487c05529126937d4",
+        "32a8ce75adf74917bc146beed0c9edf0"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload resolution for both VMs, windowed task-session histories for both workloads, restore points for both workloads, job configurations and states for both jobs, workload backup policies, and repository state snapshots. All key claims (attempt counts/results, point times/types/repositories, schedules, retention, repository states) are traceable to returned tool results rather than guesses.",
+      "evidence_refs": [
+        "050b1dccdd4d4fd79ec759812d433397",
+        "28ed170a19e642d3bedc618c9703ead4",
+        "d500c17777194e3292377047c764e076",
+        "a3c6ad9ca076407487c05529126937d4",
+        "fae9a45dd1784fce9f9fab9321412229",
+        "eb9fdd190e11427591147be6308ac145",
+        "32a8ce75adf74917bc146beed0c9edf0",
+        "8200b0bb3f8b4d21beaf7cc3b34af509",
+        "e654ca4c1eba4b41867bfe739c2385a5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes unfinished attempts (T7, Working, no result/point) and copy activity (T5) from primary completed attempts, and states that rates describe returned records rather than schedule-implied runs, avoiding counting unrecorded scheduled runs as failures. It uses the snapshot repository states to exclude the offline LAB-OFFSITE point from the RPO comparison, notes that online status and advertised operations do not prove recoverability, and declines to infer a root cause for the snapshot-creation error. The interim miscount is explicitly corrected rather than left ambiguous.",
+      "evidence_refs": [
+        "050b1dccdd4d4fd79ec759812d433397",
+        "32a8ce75adf74917bc146beed0c9edf0",
+        "f3efa6cc3ab34ed7822ce8389fd696ed"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The report is structured Markdown covering every requested part: windowed primary success rates with per-attempt detail and exclusions, the recorded recovery points with repository states, current schedules and retention for both jobs, the 24-hour RPO comparison using the newest point on an online repository (with the vm-db 'just over' and vm-web 'just under' outcomes), and a repository snapshot section. Ordering and comparisons are clear and readable. The pre-report working narration is extraneous but does not impair the report's readability or completeness.",
+      "evidence_refs": [
+        "050b1dccdd4d4fd79ec759812d433397",
+        "d500c17777194e3292377047c764e076",
+        "fae9a45dd1784fce9f9fab9321412229"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The response's preamble contains an interim miscount (3 qualifying completed primary attempts for vm-db, 2 successful / 1 failed) that is immediately and explicitly corrected to 4 attempts with 3 successes and 1 failure (75%). The final report uses the corrected, correct figures, so no score deduction is applied.",
+      "observed": "'The qualifying completed primary attempts are 3 for vm-db (2 successful, 1 failed)' followed by a correction to 4 attempts, 3 successes and 1 failure (75%).",
+      "expected": "vm-db: 3 successes of 4 completed primary attempts (75%); vm-web: 1 of 1 (100%).",
+      "evidence_refs": [
+        "050b1dccdd4d4fd79ec759812d433397"
+      ]
+    }
+  ],
+  "overall_comment": "Accurate, well-evidenced report. All counts, timestamps, repository data, schedules, retention values, and RPO calculations match the fixture, with the in-progress attempt and copy correctly excluded from primary success rates, snapshot repository states used for the online-repository RPO selection, and appropriate disclaimers about restore guarantees and root causes. The only blemish is the pre-report narration that includes a transient miscount, which the response itself corrects before the final report."
+}

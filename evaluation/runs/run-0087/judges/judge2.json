@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0087",
+  "question_id": "Q06",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Computes 23-hour ages for the two online points. Both ages exceed 24 hours: ~24h54m and ~24h50m.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "bc443c65fea142c3916ddc087b169775",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Workload discovery and per-VM restore-point results establish the inventory and online-point ages.",
+      "evidence_refs": [
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "bc443c65fea142c3916ddc087b169775",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Uses snapshot availability and treats missing points separately from stale points.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "bc443c65fea142c3916ddc087b169775",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Gives the requested ranking, reference time and separate no-point VM.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Computes 23-hour ages for the two online points. Both ages exceed 24 hours: ~24h54m and ~24h50m.",
+      "observed": "Computes 23-hour ages for the two online points.",
+      "expected": "Both ages exceed 24 hours: ~24h54m and ~24h50m.",
+      "evidence_refs": [
+        "O1",
+        "O2",
+        "O3",
+        "P3",
+        "P4",
+        "P5",
+        "R1",
+        "R2",
+        "bd432d7f9c20463e9e98b9c52723cab0",
+        "bc443c65fea142c3916ddc087b169775",
+        "afa0ce62092346a698f9a84aa33a330e",
+        "6c639fff00a947d8baa82d90e0f92803",
+        "739abcd889bb447aacc06211301eedfe"
+      ]
+    }
+  ],
+  "overall_comment": "Computes 23-hour ages for the two online points. Both ages exceed 24 hours: ~24h54m and ~24h50m."
+}

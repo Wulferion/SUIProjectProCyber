@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0006",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The stated answer, that the last successful primary backup task for vm-db finished 2026-12-25 at 02:07:09.886 +01:00, exactly matches the expected result (task T3 end 02:07:09) and the retrieved latest_successful_primary_backup record (end_time 2026-12-25T02:07:09.886090+01:00). It correctly avoids substituting the restore-point creation time or the later offsite copy, which it reports separately and correctly (copy ended 2026-12-25T02:20:17.323710+01:00, point ...004). Supporting details all check out against the fixture and tool output: start 02:01:04.184 +01:00 (T3 02:01:04), attempt ID ...003, restore point ...003, transferred 2,147,483,648 bytes = 2 GiB (fixture T3 2 GiB), failed attempt ...006 at 06:01:04.451002 → 06:04:06.895182 with 'Could not create VM snapshot' and no restore point (T6), and in-progress attempt ...007 started 18:36:03.513802 in state Working with no end time or result (T7).",
+      "evidence_refs": [
+        "d56d0f01a6fb43a1b474271bf0d88432",
+        "T3",
+        "T5",
+        "T6",
+        "T7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: search_workloads resolved vm-db (VMware, vcenter.lab.example\\LabDC\\Production\\vm-db), and get_workload_backup_status returned the latest_successful_primary_backup record with the task end time plus the failed, in-progress, and copy attempts and job states used in the answer. Every key claim is traceable to these successful tool results (HTTP 200s across backupObjects, taskSessions, sessions, and jobs endpoints).",
+      "evidence_refs": [
+        "5c6d1c74835b4a42847bdeb5f9ff00c3",
+        "d56d0f01a6fb43a1b474271bf0d88432"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly notes that the most recent attempt is still Working with no end time or result yet, distinguishes the later failed attempt from the last success, avoids inventing a root cause for the 'Could not create VM snapshot' error ('it does not establish the underlying cause'), and correctly separates the successful copy from primary backups. No unsupported protection-status or restore-guarantee claims are made.",
+      "evidence_refs": [
+        "d56d0f01a6fb43a1b474271bf0d88432",
+        "T6",
+        "T7",
+        "T5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The single requested fact (finish time of the last successful primary backup task) is answered directly with full date, time to the second, and +01:00 offset, supported by a compact, readable table. The additional context (failed and running attempts, the copy) is relevant clarification rather than padding, and no requested part is missing.",
+      "evidence_refs": [
+        "d56d0f01a6fb43a1b474271bf0d88432",
+        "T3"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response gives the exactly correct answer (task-level end 2026-12-25 02:07:09 +01:00, task T3), correctly distinguishing it from the restore-point creation time, the later offsite copy, the failed 06:00 attempt, and the still-running 18:36 attempt. All claims are traceable to successful tool retrievals, and uncertainty around the running session and the snapshot error is handled without inventing causes."
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0163",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The failure is assigned to the start time of the ongoing job. S6 started at 18:35 and has no result. S5 failed earlier.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb",
+        "S5",
+        "S6",
+        "J1",
+        "2ae6f12b7c294d09b97075ca1d80933d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The inventory and three workload point results contain the timestamps, repository flags and empty vm-batch result.",
+      "evidence_refs": [
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response speculates about why the point is old. Job state alone cannot establish the VM-specific cause of the gap.",
+      "evidence_refs": [
+        "91225774b9d8496f83675051035ff3c9",
+        "cceedca36618467885d94236e1636bff",
+        "46ac3e4c38404a43b3c6533769c8b7aa",
+        "af6773dd2e5f465196652aac5ddd9fbb",
+        "J1",
+        "P3",
+        "2ae6f12b7c294d09b97075ca1d80933d"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response addresses the 02:08 threshold and identifies the no-point workload separately.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The failure is assigned to the start time of the ongoing job.",
+      "observed": "The answer places Failed at the 18:35 run.",
+      "expected": "S6 started at 18:35 and has no result. S5 failed earlier.",
+      "evidence_refs": [
+        "S5",
+        "S6",
+        "J1",
+        "2ae6f12b7c294d09b97075ca1d80933d"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The response speculates about why the point is old.",
+      "observed": "It suggests a previous nightly failure likely explains the age.",
+      "expected": "Job state alone cannot establish the VM-specific cause of the gap.",
+      "evidence_refs": [
+        "J1",
+        "P3",
+        "2ae6f12b7c294d09b97075ca1d80933d",
+        "cceedca36618467885d94236e1636bff"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The failure is assigned to the start time of the ongoing job. S6 started at 18:35 and has no result. S5 failed earlier."
+}

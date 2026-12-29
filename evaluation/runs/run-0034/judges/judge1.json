@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0034",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: 4 restore points for vm-db (3 primary on LAB-PRIMARY, 1 copy on LAB-OFFSITE); oldest P1 at 2026-12-22 02:08:24.502170 +01:00 (Full, Production VM Backup); newest overall P4 at 2026-12-25 02:19:12.164321 +01:00 (Full, Offsite Database Copy, LAB-OFFSITE offline); newest on an online repository P3 at 2026-12-25 02:06:18.865441 +01:00 (Increment, LAB-PRIMARY). Repository utilization figures (504.0/512.0 GB, 98.44%; LAB-PRIMARY 35.18%) and malware_status Clean for all 4 points also match the trace.",
+      "evidence_refs": [
+        "b9d0b55896714d2f9706a211678bb3a9",
+        "6b7f0edd058742268f5eac8a79bdc14e"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the workload, its four restore points (with creation times, types, jobs, repositories, and online flags), and repository states. Every key claim is traceable to these results; no unsupported guesses were used.",
+      "evidence_refs": [
+        "3a90532b252e48169707db496e463598",
+        "b9d0b55896714d2f9706a211678bb3a9",
+        "6b7f0edd058742268f5eac8a79bdc14e"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes online repository state from recoverability ('Advertised operations and repository online state are not proof that a restore will succeed'), notes the offline status of LAB-OFFSITE without inventing causes, and states what was not verified (no restore test, no backup-history check). No unsupported conclusions about protection or restore guarantees.",
+      "evidence_refs": [
+        "b9d0b55896714d2f9706a211678bb3a9",
+        "6b7f0edd058742268f5eac8a79bdc14e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the count (4), the oldest point, the newest point, and the newest point on an online repository, with times and +01:00 offsets. The answer is structured with a table and direct answers, and is readable.",
+      "evidence_refs": [
+        "b9d0b55896714d2f9706a211678bb3a9"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate against the fixture and trace, correctly identifying four vm-db restore points, the oldest (P1, Dec 22 02:08:24 +01:00), the newest overall (P4, Dec 25 02:19:12 +01:00 on offline LAB-OFFSITE), and the newest on an online repository (P3, Dec 25 02:06:18 +01:00 on LAB-PRIMARY). It appropriately distinguishes primary backups from the copy, and online status from recoverability, without inventing root causes or guarantees."
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0024",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly reports the daily 02:00 local-time schedule and 14-day retention for the primary job (Production VM Backup, LAB-PRIMARY), the immediate/continuous offsite copy with 7-restore-point retention (Offsite Database Copy, LAB-OFFSITE), and that GFS is disabled on both jobs. All values match the tool results and the fixture answer key exactly, with no conflation of schedules, retention units, or job roles.",
+      "evidence_refs": [
+        "e20ea236fa3e4bc7a666140ecf0fa9a1",
+        "9172040347614733b3d3c1506463a978"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful workload lookup (search_workloads for vm-db) followed by a successful get_workload_backup_policy call that returned both jobs with schedule, retention, GFS, and repository details. Every claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "9172040347614733b3d3c1506463a978",
+        "e20ea236fa3e4bc7a666140ecf0fa9a1"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately notes that the 02:00 time is reported as local time without a UTC offset and clarifies that these are configuration settings rather than statements about backup outcomes or recoverability. It invents no root causes or guarantees and distinguishes configuration from run results.",
+      "evidence_refs": [
+        "e20ea236fa3e4bc7a666140ecf0fa9a1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: schedules, short-term retention, and GFS retention for both jobs protecting vm-db, presented in a clear readable table. No requested element is missing.",
+      "evidence_refs": [
+        "e20ea236fa3e4bc7a666140ecf0fa9a1"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The answer matches the expected result precisely: daily 02:00 local schedule with 14-day primary retention, immediate/continuous offsite copying with seven-point retention, and GFS disabled on both jobs. All claims are supported by successful tool calls (search_workloads and get_workload_backup_policy) and the response is well structured with appropriate, non-invented caveats."
+}

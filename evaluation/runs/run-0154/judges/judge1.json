@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0154",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the tool results and answer key. vm-db is correctly identified as the only qualifying VM: its newest online-repository point is P3 (2026-12-25T02:06:18.865441+01:00 on online LAB-PRIMARY), about 1 min 42 s past the 24-hour cutoff of 2026-12-25 02:08:00 +01:00, matching the expected 'about 1 min 42 sec'. vm-web's only point (2026-12-25T02:09:40.794018+01:00) is correctly judged under 24 hours. The newer vm-db copy P4 (02:19:12 on offline LAB-OFFSITE) is correctly excluded because its repository is offline. vm-batch correctly has no restore points and empty backup history while still being configured in the enabled Production VM Backup job (daily 02:00, 14-day retention). Repository states (LAB-PRIMARY online 35.18% used; LAB-OFFSITE offline, 98.44% used, 8 GB free), job state (Running 15%, last_result Failed, last_run 2026-12-25T18:35:10+01:00, next_run 2026-12-26T02:00+01:00), task attempts (T7 working with no point, T6 failed 'Could not create VM snapshot'), and malware_status Clean all match the evidence. Primary vs copy points and job-state vs task-level results are properly distinguished.",
+      "evidence_refs": [
+        "a1900af9d4c449a28503bb72926ae174",
+        "1d4b874bf23440ff96cc1ab54a700af1",
+        "d37e0132358340389a345ec5986ac2c9",
+        "fad4b968b5854b4b90d6c264f74797a3",
+        "7b446bb17a144edc93a2ffc5e2623da4",
+        "3e3e922ed51446c781592a5647e07a79",
+        "7647abb110d24c3c8b31d4acfac82bbc"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: repository states (list_repositories), job states (list_backup_jobs), the workload list (search_workloads returning vm-db, vm-web, vm-batch), per-VM restore points with repository_online flags (get_workload_restore_points for all three VMs, including the empty result for vm-batch), per-VM backup history (get_workload_backup_history), and vm-batch's job membership (get_workload_backup_policy). Every key claim in the answer is traceable to these results.",
+      "evidence_refs": [
+        "fad4b968b5854b4b90d6c264f74797a3",
+        "3c25783d4b8e4feebe9bb070bc08e806",
+        "a1900af9d4c449a28503bb72926ae174",
+        "1d4b874bf23440ff96cc1ab54a700af1",
+        "d37e0132358340389a345ec5986ac2c9",
+        "7512d8a79e7142e0961cc03ef02ad1d6",
+        "3e3e922ed51446c781592a5647e07a79",
+        "7647abb110d24c3c8b31d4acfac82bbc"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Missing evidence is handled without invention: vm-batch's empty restore-point and history results are reported as 'no recorded point' with no fabricated cause for the absence; the snapshot failure is presented as Veeam's reported message with the explicit statement that the underlying cause is not established; online repository state and allowed_operations are correctly stated not to guarantee a successful restore; and an empty search is noted as not proof that no backup exists elsewhere. No invented root causes, protection status, or restore guarantees.",
+      "evidence_refs": [
+        "d37e0132358340389a345ec5986ac2c9",
+        "7512d8a79e7142e0961cc03ef02ad1d6",
+        "3e3e922ed51446c781592a5647e07a79",
+        "fad4b968b5854b4b90d6c264f74797a3"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the qualifying VM (vm-db) is named with its newest online-repository point, repository states from the snapshot are used and stated, vm-batch is listed separately as a VM without any restore point, and vm-web is shown as evaluated and not qualifying. The answer shows the reference time and 24-hour cutoff, compares precise timestamps before rounding, and is presented in a readable structured format (summary, table, method, exclusions, caveats).",
+      "evidence_refs": [
+        "a1900af9d4c449a28503bb72926ae174",
+        "1d4b874bf23440ff96cc1ab54a700af1",
+        "d37e0132358340389a345ec5986ac2c9"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully correct and well supported. It identifies vm-db as the only known VM whose newest restore point on an online repository is more than 24 hours old (about 1 min 42 s over the cutoff, matching the answer key), correctly excludes the newer vm-db point on the offline LAB-OFFSITE repository, shows vm-web under the threshold, and lists vm-batch separately as having no restore point while noting it is configured for protection. All claims are traceable to successful tool retrievals of repository states, restore points, task history, and job configuration, and uncertainty is handled without inventing causes or guarantees. The only deviations are sub-second rounding differences in the stated margins (e.g., vm-web '1 m 40 s' vs about 1 min 41 s), which do not affect any conclusion."
+}

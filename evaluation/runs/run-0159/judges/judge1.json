@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0159",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response correctly identifies vm-db as the only VM whose newest online-repository restore point (P3, 2026-12-25T02:06:18.865441+01:00 on online LAB-PRIMARY) is more than 24 hours old at the 2026-12-26T02:08:00+01:00 reference time (age 24h 1m 41.13s, matching the key's ~1m41-42s overage). It correctly excludes the newer offsite copy P4 (02:19:12.164321+01:00 on offline LAB-OFFSITE), correctly reports vm-web's newest online point (02:09:40.794018+01:00, ~23h 58m 19s, under 24h), and correctly reports vm-batch has no restore points. Repository online/offline states and point types match the fixture. Comparisons use unrounded timestamps as required.",
+      "evidence_refs": [
+        "4111",
+        "4115",
+        "4124",
+        "4130"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all needed evidence: the workload list (three VMs), repository states (LAB-PRIMARY online, LAB-OFFSITE offline), and per-workload restore points including repository_online flags for vm-db, vm-web, and an empty result for vm-batch. Every key claim in the answer is traceable to these tool results.",
+      "evidence_refs": [
+        "4110",
+        "4111",
+        "4115",
+        "4124",
+        "4130"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response notes that an online repository does not by itself prove recoverability, consistent with the fixture guidance that these are recorded points, not restore guarantees. It reports vm-batch as having no recorded restore points without inventing a root cause, and correctly treats the offline copy point as not counting without speculating about its usability or causes for the offline state.",
+      "evidence_refs": [
+        "4111",
+        "4115",
+        "4130"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the qualifying VM with its newest online point, repository, and age is presented in a readable table; vm-batch is listed separately under 'Known VM without any restore point' as requested; vm-web is shown as under 24 hours; the offline copy exclusion is explained; and the reference/cutoff times are stated. The answer is structured and concise.",
+      "evidence_refs": [
+        "4110",
+        "4111",
+        "4115",
+        "4124",
+        "4130"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response matches the expected result: only vm-db exceeds 24 hours on an online repository (newest online point P3 from 2026-12-25T02:06:18.865441+01:00, ~24h 1m 41s old at the reference time), vm-web is just under (~23h 58m 19s), vm-batch is listed separately with no points, and the newer offline copy P4 on LAB-OFFSITE is correctly excluded. The assistant's ~1m41s overage differs by about a second from the key's approximate 'about 1 min 42 sec' only because the assistant preserved fractional seconds, which the key itself endorses ('compare timestamps before rounding'); this is not a factual error. Evidence retrieval was complete and all claims are traceable to tool results, with appropriate, non-speculative caveats."
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0066",
+  "question_id": "Q05",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key claims match the fixture and tool results. The latest completed attempt is correctly identified as T6: Failed with 'Could not create VM snapshot', 2026-12-25 06:01:04→06:04:06 +01:00, 0 bytes, no restore point. T7 is correctly described as still Working from 18:36:03 with no result. The last successful primary backup is correctly given as run S3/T3 producing point P3 (Increment, created 2026-12-25 02:06:18.865 +01:00) on the online LAB-PRIMARY repository, correctly distinguished from the later offsite copy P4 (Full, 02:19:12, 20 GiB, offline LAB-OFFSITE). The four allowedOperations are listed exactly; repository stats (35.18% used, 98.44% used / 8 GB free) and job/policy details (daily 02:00, 14-day retention; continuous copy, 7 points) are accurate, and the age/duration arithmetic (≈16 h 30 min, ≈3 h 54 min, ≈3 min) checks out.",
+      "evidence_refs": [
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b",
+        "9307b1339ba349ceb25638c15192eef1"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup, backup history/task sessions with parent sessions, restore points with repository online flags, backup status (latest attempt/completed attempt/primary success/copy), repository states, and job policy. Every substantive claim in the response is traceable to these successful tool results.",
+      "evidence_refs": [
+        "e73bc80d2d9242dbacd4efb291c61156",
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "bc2b31831e754c09a63d6d4e9495e56b",
+        "9307b1339ba349ceb25638c15192eef1"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response explicitly declines to infer a root cause for the snapshot failure ('the tool data does not establish why the snapshot failed'), correctly notes the job-level state is not a verdict on vm-db alone, distinguishes the still-running attempt from the completed one, flags that the offsite copy point sits on an offline repository so its advertised operations are not currently backed by available storage, and states that advertised operations are not a restore guarantee. No root causes, protection status, or restore guarantees are invented.",
+      "evidence_refs": [
+        "3899abcb49b745b7b4b3b2477fd3ae18",
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "bc2b31831e754c09a63d6d4e9495e56b",
+        "dac2969e852641e0ab83641b23c8f9da"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: (1) the latest completed attempt and its outcome/error, (2) the last successful primary backup with timing and repository, and (3) the advertised recovery operations. The answer is structured with clear sections and tables, correctly separates the running attempt from the completed one and the primary backup from the copy, and distinguishes the three online primary points from the newer offline copy point. Additional policy context is brief and relevant.",
+      "evidence_refs": [
+        "6f447ebd8a39471dbecb0d9f0ad0fd84",
+        "dac2969e852641e0ab83641b23c8f9da",
+        "9307b1339ba349ceb25638c15192eef1"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "Accurate, well-evidenced, and well-structured answer. It correctly identifies the failed completed attempt (T6, 'Could not create VM snapshot'), notes the newer in-progress attempt (T7), pinpoints the last successful primary backup (P3 on online LAB-PRIMARY) while distinguishing the later offsite copy (P4 on offline LAB-OFFSITE), lists the exact advertised recovery operations, and states appropriate limitations without inventing causes or restore guarantees."
+}

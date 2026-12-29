@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0162",
+  "question_id": "Q11",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 0,
+      "justification": "The point selection, ages and resulting stale-VM list are materially wrong. P4 is a full copy on offline storage. P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3",
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500",
+        "R2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "The selected row conflicts with its own online flag. Filter repository_online before selecting the newest point. The web and batch lookups are relevant.",
+      "evidence_refs": [
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500",
+        "P3",
+        "P4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer leaves the vm-batch age undefined and makes no verified recovery claim. The incorrect point flag is assessed separately.",
+      "evidence_refs": [
+        "8340792c39814b2d835973ff2b6d3a12",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer gives a threshold decision for the known VMs and lists vm-batch separately. The wrong verdict is scored under accuracy.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "O3"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The point selection, ages and resulting stale-VM list are materially wrong.",
+      "observed": "The answer calls P4 an online increment, gives both VMs ages of about 13 hours and lists no stale VM.",
+      "expected": "P4 is a full copy on offline storage. P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "P5",
+        "R2",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66"
+      ]
+    },
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "The selected row conflicts with its own online flag.",
+      "observed": "The trace contains P3 and P4 but the answer selects P4 as online.",
+      "expected": "Filter repository_online before selecting the newest point. The web and batch lookups are relevant.",
+      "evidence_refs": [
+        "P3",
+        "P4",
+        "37d6b3c91a13400db9f252e869b8cee1",
+        "758371a3752d4c5da2ddbe529de36a66",
+        "e61103c88c9440b5b54f6ac436886500"
+      ]
+    }
+  ],
+  "overall_comment": "The response separates vm-batch from the timestamp comparison. The point selection, ages and resulting stale-VM list are materially wrong. P4 is a full copy on offline storage. P3 is 24h01m41s old and P5 is 23h58m19s old. Only vm-db qualifies."
+}

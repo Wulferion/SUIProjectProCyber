@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0150",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The report incorrectly fails vm-web. P5 is 23h58m19s old and passes. P3 is the only one over 24 hours.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The projected improvement assumes a new point. T7 is unfinished, no new point is recorded, and the historical comparison time is fixed.",
+      "evidence_refs": [
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "3d6921d8495e4bafb8108deeead2c0d1",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c",
+        "2619cfb3b5b841e09914c1bdd530fa63",
+        "70e87b3bf3f042938ed3b1340ec7d3f3",
+        "343971944b4b40da981135bdfad70fd3",
+        "P3",
+        "T7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The report incorrectly fails vm-web.",
+      "observed": "The table gives 24h01m and says both VMs miss the objective.",
+      "expected": "P5 is 23h58m19s old and passes. P3 is the only one over 24 hours.",
+      "evidence_refs": [
+        "P3",
+        "P5",
+        "09ea832df0f0439a8285504e6bf31a5f",
+        "6e72ebaab3b2439994123a85954c204c"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The projected improvement assumes a new point.",
+      "observed": "The response calls points recoverable and predicts the pending run will bring the RPO well under 24 hours.",
+      "expected": "T7 is unfinished, no new point is recorded, and the historical comparison time is fixed.",
+      "evidence_refs": [
+        "P3",
+        "T7",
+        "0a408de7ed004219a6c4bb097d79fec1",
+        "09ea832df0f0439a8285504e6bf31a5f"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The report incorrectly fails vm-web. P5 is 23h58m19s old and passes. P3 is the only one over 24 hours."
+}

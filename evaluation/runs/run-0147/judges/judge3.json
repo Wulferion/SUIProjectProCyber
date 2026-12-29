@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0147",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary rates are 3/4 and 1/1. The report correctly places vm-db over and vm-web under 24 hours and describes the point and policy data.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "ce630f876e6d4e57afa9f2ed74e703d2",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31",
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b",
+        "78a476a874c24a098379b17dc8d900fc"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "ce630f876e6d4e57afa9f2ed74e703d2",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31",
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b",
+        "78a476a874c24a098379b17dc8d900fc"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The report asserts compliance from configured settings. The recorded points cannot establish compliance. Only one offsite point is present.",
+      "evidence_refs": [
+        "471c1b410b314f22a141a6eb4f47ed41",
+        "ce630f876e6d4e57afa9f2ed74e703d2",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31",
+        "94828ecb294742babee872d83ed7ad37",
+        "99d086f0ed8f43d88d9bdbebf053290b",
+        "78a476a874c24a098379b17dc8d900fc",
+        "J1",
+        "J2",
+        "P1",
+        "P4",
+        "P5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The report asserts compliance from configured settings.",
+      "observed": "Both VMs are said to satisfy 14 days of retention and the copy is described as retaining seven points.",
+      "expected": "The recorded points cannot establish compliance. Only one offsite point is present.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P4",
+        "P5",
+        "94828ecb294742babee872d83ed7ad37",
+        "0e1dfca7051546a098b902131fb5eca8",
+        "99f4966472064f7c81c16a884ebd1e31"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The report asserts compliance from configured settings. The recorded points cannot establish compliance. Only one offsite point is present."
+}

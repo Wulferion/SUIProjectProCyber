@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0071",
+  "question_id": "Q05",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The answer selects the wrong latest completed task. T6 failed later at 06:04 with “Could not create VM snapshot”. T7 remains open.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa",
+        "T5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The task records distinguish T6, T7 and T3. The point lookup supplies allowed_operations and repository states.",
+      "evidence_refs": [
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The listed recovery actions are described as advertised methods without claiming that a restore was tested.",
+      "evidence_refs": [
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac",
+        "61b61f70e5bd417bb96f31c71b1f3faa"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The incident itself is omitted. Include the T6 failure message and distinguish T7 from completed tasks.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The answer selects the wrong latest completed task.",
+      "observed": "It reports the successful 02:20 offsite copy as the latest completion.",
+      "expected": "T6 failed later at 06:04 with “Could not create VM snapshot”. T7 remains open.",
+      "evidence_refs": [
+        "T5",
+        "T6",
+        "T7",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The incident itself is omitted.",
+      "observed": "The answer covers two successes but leaves out the failure and later ongoing work.",
+      "expected": "Include the T6 failure message and distinguish T7 from completed tasks.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "32ab03cbffd741e1b2ad2e9e1fe5d7ac"
+      ]
+    }
+  ],
+  "overall_comment": "The successful primary backup is identified. The answer selects the wrong latest completed task. T6 failed later at 06:04 with “Could not create VM snapshot”. T7 remains open."
+}

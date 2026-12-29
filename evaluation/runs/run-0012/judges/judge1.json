@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0012",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response gives 2026-12-25 02:07:09.886090 +01:00 as the completion of the last successful primary backup for vm-db, matching the expected T3 end time (02:07:09 +01:00; the fixture notes the JSON retains fractional seconds). It correctly excludes the later offsite copy T5 (end 02:20:17, backup_kind 'copy'), the in-progress task T7 (Working, result null), and the failed run T6 (result 'Failed'). It also does not substitute the restore-point creation time.",
+      "evidence_refs": [
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400",
+        "request_id 207"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_history call for vm-db that retrieved backup objects (requests 205-206), task sessions filtered to name 'vm-db' and type 'Backup' (requests 207-208), and the related session details (requests 209-214). The tool result contains the T3 record (id 80000000-0000-4000-8000-000000000003) with end_time 2026-12-25T02:07:09.886090+01:00, result 'Success', session_type 'BackupJob', backup_kind 'primary', which directly supports the answer.",
+      "evidence_refs": [
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400",
+        "request_id 207",
+        "request_id 212"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The fixture provides complete, unambiguous data for this question, so no caveats were required. The response does not invent root causes or protection claims, and it correctly treats the Working (T7) and Failed (T6) records as not qualifying rather than speculating about them.",
+      "evidence_refs": [
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The single requested fact (when the last successful primary backup task for vm-db finished) is answered directly with a full timestamp and timezone offset, in a concise readable format, with a brief note tying the answer to the qualifying record.",
+      "evidence_refs": [
+        "bb1c220d27bf4b0fadbb0d6cf7e5b400"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response correctly identifies the end time of T3 (2026-12-25 02:07:09 +01:00) as the last successful primary vm-db backup, properly excluding the later offsite copy, the still-running task, and the failed run. The answer is fully supported by the retrieved task-session evidence in the trace."
+}

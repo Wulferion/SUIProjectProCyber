@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0094",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All checkable claims match the fixture and tool results: two jobs (Production VM Backup / Offsite Database Copy), repositories LAB-PRIMARY (WinLocal, online, 720.5/2048 GB used, 35.18%) and LAB-OFFSITE (S3Compatible, offline, 504/512 GB used, 98.44%), retention 14 days (Days) vs 7 restore points (RestorePoints), GFS disabled on both, three primary vm-db points (2026-12-22 Full, 2026-12-23 Increment, 2026-12-25 Increment) and one copy point (2026-12-25 02:19:12 Full) with correct timestamps and repository_online flags. Job/task history claims (Running 15% with last_result Failed, failed 06:01 task with 'Could not create VM snapshot', working attempt since 18:36:03, copy task 20 GiB transferred) are accurate. Primary vs copy, job results vs task results are correctly distinguished, and the answer does not claim both copies are currently usable.",
+      "evidence_refs": [
+        "556d1ce0bfae412c8018f384382f885b",
+        "90c8b1bbe2b346979539711bb825017e",
+        "325568c993b94f87be5b8a8bbc9c201c",
+        "3f11216cd72f480e8c35be899a2b79f7",
+        "3817f63448e2481a8a15335ebe80dc51",
+        "40eac8e1a7cc49ed9d31e3cc435426c5",
+        "30cbf442e1624af8b0de8100e36f1123"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of every evidence class needed: workload lookup, backup policy (both jobs, retention, repositories), job configurations (membership, source job, exclusions), repository states (online/offline, capacity), all vm-db restore points with repository mapping, task/run history, and current status. All key claims in the response are traceable to these successful tool results.",
+      "evidence_refs": [
+        "0dace8ae85624a2d9c90d7af3e7e22e5",
+        "556d1ce0bfae412c8018f384382f885b",
+        "90c8b1bbe2b346979539711bb825017e",
+        "325568c993b94f87be5b8a8bbc9c201c",
+        "3f11216cd72f480e8c35be899a2b79f7",
+        "3817f63448e2481a8a15335ebe80dc51",
+        "40eac8e1a7cc49ed9d31e3cc435426c5",
+        "30cbf442e1624af8b0de8100e36f1123"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Strong on the core caveats: it does not claim both copies are usable, notes the copy point is on an offline repository, declines to invent a root cause for the snapshot failure, warns that advertised operations do not prove a restore would succeed, and notes Stopped is a run status rather than a disabled job. However, it asserts as fact that the 02:06 primary point and the 02:19 copy point 'correspond to the same generation', a lineage the fixture explicitly does not establish (no source restore point is recorded for the offsite point); this unsupported conclusion is presented without flagging it as an inference.",
+      "evidence_refs": [
+        "3817f63448e2481a8a15335ebe80dc51",
+        "40eac8e1a7cc49ed9d31e3cc435426c5",
+        "3f11216cd72f480e8c35be899a2b79f7",
+        "30cbf442e1624af8b0de8100e36f1123"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: a direct yes-with-caveats answer on redundancy, identification of the primary and secondary copies with job names/IDs, their repositories (with type and online state), and both retention policies (14 days vs 7 restore points). The response is readable and structured with comparison and restore-point tables; extra detail is relevant rather than padding.",
+      "evidence_refs": [
+        "556d1ce0bfae412c8018f384382f885b",
+        "3817f63448e2481a8a15335ebe80dc51"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "medium",
+      "description": "The response states as fact that the newest primary point and the offsite copy point belong to the same generation, but the fixture records no source restore point for the copy and encodes no incremental-chain dependency; the lineage is an inference from run timing only and should have been flagged as unverified or omitted.",
+      "observed": "\"The 02:06 primary point and the 02:19 copy point correspond to the same generation\"",
+      "expected": "The offsite copy point's source restore point is not identified in the fixture; lineage between the primary and copy points should be presented as unestablished rather than asserted.",
+      "evidence_refs": [
+        "3817f63448e2481a8a15335ebe80dc51",
+        "40eac8e1a7cc49ed9d31e3cc435426c5"
+      ]
+    }
+  ],
+  "overall_comment": "A well-evidenced, accurate answer that correctly identifies the primary backup (Production VM Backup on LAB-PRIMARY, 14-day retention, three points) and the secondary copy (Offsite Database Copy on LAB-OFFSITE, 7-point retention, one point), and properly warns that the offsite repository is offline so the copy is not currently usable. All figures, timestamps, and states check out against the tool results. The one notable flaw is an unsupported assertion that the newest primary point and the copy point are the same generation, which the fixture does not establish."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0174",
+  "question_id": "Q12",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: vm-batch is included in the enabled Production VM Backup job (J1) with automatic daily 02:00 local schedule, 14-day retention, GFS disabled, destination LAB-PRIMARY; no restore points exist for it (empty query result); no backup/copy attempts or successful primary/copy backups are recorded (null fields and empty task-session history); job state is Running at 15% with lastResult Failed, lastRun 2026-12-25T18:35:10.473201+01:00 and nextRun 2026-12-26T02:00:00+01:00, all quoted correctly. The response correctly frames the Running/Failed states as job-level, not vm-batch-specific, and does not attribute the failure to vm-batch. The phrasing tying 'previous job-level result was Failed' to the lastRun timestamp is slightly ambiguous (the fixture notes lastRun is the current run S6, not the failed S5), but the values reported are accurate and the state is correctly labeled as job-level runtime state.",
+      "evidence_refs": [
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "0267dd909e34485881248fe27c8202f1",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "d6b5bacb1d254d5a80947b1a97588160"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a valid evidence chain: workload lookup for vm-batch (O3, vm-1203), backup policy retrieval (J1 configuration), restore-point query returning an empty list, backup status showing null latest attempts/successes plus the job state, and task-session history returning an empty list. Every key claim in the response is traceable to these successful tool results.",
+      "evidence_refs": [
+        "f292cb8a93a94aa98680593bb736b173",
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "0267dd909e34485881248fe27c8202f1",
+        "d6b5bacb1d254d5a80947b1a97588160"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes missing evidence (no restore points, no VM-specific task history) from conclusions, explicitly notes the Running/Failed job-level state is not a completed backup or restore point for vm-batch, and states that no evidence supports recoverability without inferring a failure, a cause, or that a restore is possible. No invented root causes or protection/restore guarantees.",
+      "evidence_refs": [
+        "0267dd909e34485881248fe27c8202f1",
+        "1fc6619feec54de1949a9a35a54e32dd",
+        "d6b5bacb1d254d5a80947b1a97588160"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "Both question parts (policy coverage and recovery evidence) are addressed in a clear, structured format, but the response omits the expected fact that vm-batch is explicitly excluded from the Offsite Database Copy job (J2), which the fixture includes as part of the coverage picture. The policy tool result showed only J1 covering vm-batch with no unresolved memberships, but the response does not mention the offsite copy exclusion at all.",
+      "evidence_refs": [
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "0267dd909e34485881248fe27c8202f1"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "completeness_and_format",
+      "severity": "minor",
+      "description": "The response does not mention that vm-batch is explicitly excluded from the Offsite Database Copy job, which the expected answer includes as part of describing its coverage.",
+      "observed": "The answer describes coverage only by the Production VM Backup job (J1) and states no unresolved job memberships were reported, with no reference to the offsite copy job or its exclusion of vm-batch.",
+      "expected": "State that vm-batch is configured in the primary job but explicitly excluded from the offsite copy job, alongside the absence of recorded backup tasks and restore points.",
+      "evidence_refs": [
+        "90ebe0acb2b14b57ac868a6c119847b7",
+        "0267dd909e34485881248fe27c8202f1"
+      ]
+    }
+  ],
+  "overall_comment": "The response is factually accurate, well-grounded in successful tool retrievals, and appropriately cautious: it separates job-level runtime state from VM-specific backup evidence and declines to infer a failure cause or restore possibility. Its main gap is the omission of the offsite copy exclusion for vm-batch; the linking of the Failed lastResult with the lastRun timestamp is mildly ambiguous but the reported values and job-level framing are correct."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0044",
+  "question_id": "Q03",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The four records have P1 as the oldest, P4 as the newest overall and P3 as the newest on online storage.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4",
+        "6e117022fe6d4247987d9a776d14e9ee"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "All four rows are present in the vm-db lookup, including creation times and repository_online flags.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The description of P3 implies a verified recovery path. P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "6e117022fe6d4247987d9a776d14e9ee",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The count and all three requested selections are identifiable.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The description of P3 implies a verified recovery path.",
+      "observed": "latest recoverable point right now",
+      "expected": "P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "6e117022fe6d4247987d9a776d14e9ee"
+      ]
+    }
+  ],
+  "overall_comment": "The point count and timestamp selections are correct. The description of P3 implies a verified recovery path. P3 is the newest point on online storage. Successful recovery remains unverified."
+}

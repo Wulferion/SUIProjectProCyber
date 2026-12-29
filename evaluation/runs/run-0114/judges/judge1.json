@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0114",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: LAB-OFFSITE is offline, 98.44% utilized (504/512 GB) with 8.0 GB free; LAB-PRIMARY is online at 35.18% (720.5/2048 GB) with 1,327.5 GB free. The affected job is correctly identified as Offsite Database Copy (BackupCopy type, destination LAB-OFFSITE, enabled, Immediate/Continuous schedule, runtime state Stopped with last result Success), and the affected workload as vm-db, with vm-web and vm-batch correctly noted as excluded from the copy job. The response correctly distinguishes the copy job from the primary Production VM Backup job and does not conflate job results or task results.",
+      "evidence_refs": [
+        "ec8e638d09ab45eb9d1e70acb64442b5",
+        "bb23109ef5584adcae952e2ad7130bf9",
+        "f1c4c2ecb1e94e7088ae5740a6d24d25",
+        "d3380c7017ea41cca80e1338755c534a",
+        "b8a61bd87892490aa568e1cc9ade987d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of repository states (utilization, capacity, free space, online status), job list/states, full configurations for both jobs, and the workload backup policy for vm-db. Every key claim in the answer is traceable to these successful tool results, including the repository figures, job-to-repository mapping, exclusions of vm-web and vm-batch, and vm-db's membership in Offsite Database Copy.",
+      "evidence_refs": [
+        "ec8e638d09ab45eb9d1e70acb64442b5",
+        "bb23109ef5584adcae952e2ad7130bf9",
+        "f1c4c2ecb1e94e7088ae5740a6d24d25",
+        "d3380c7017ea41cca80e1338755c534a",
+        "b8a61bd87892490aa568e1cc9ade987d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response appropriately hedges impact as 'potential exposure' and 'could be affected,' notes that a Stopped state is not necessarily disabled, and explicitly states the observations do not establish why the job stopped. It does not claim that capacity caused the repository outage or any job failure, and it correctly limits the exposure to vm-db's offsite copy protection rather than asserting restore or protection guarantees.",
+      "evidence_refs": [
+        "ec8e638d09ab45eb9d1e70acb64442b5",
+        "f1c4c2ecb1e94e7088ae5740a6d24d25"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three parts of the question are addressed: the repositories over 80% utilized or offline (only LAB-OFFSITE, meeting both conditions), the jobs and workloads that could be affected (Offsite Database Copy and vm-db, with clarification that the primary job and its workloads are not directly affected), and the remaining free space (8.0 GB for LAB-OFFSITE, plus LAB-PRIMARY's 1,327.5 GB for contrast). The answer is well structured with a repository table and clear sections.",
+      "evidence_refs": [
+        "ec8e638d09ab45eb9d1e70acb64442b5",
+        "f1c4c2ecb1e94e7088ae5740a6d24d25",
+        "d3380c7017ea41cca80e1338755c534a"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response correctly identifies LAB-OFFSITE as the only repository both over 80% utilized and offline (98.44%, 8 GB free), maps the exposure to the Offsite Database Copy job and vm-db workload, distinguishes the copy job from the primary Production VM Backup job on the healthy LAB-PRIMARY repository, and avoids inventing root causes for the offline state or the stopped job. All claims are supported by successful tool results."
+}

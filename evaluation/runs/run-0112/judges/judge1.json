@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0112",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All key claims match the fixture and tool results: LAB-OFFSITE is S3Compatible, offline, 504/512 GB used (98.44%), with 8 GB (1.56%) free; LAB-PRIMARY is online at 35.18% with 1,327.5 GB free of 2,048 GB. The affected job is correctly identified as Offsite Database Copy (enabled, continuous/immediate schedule, runtime state Stopped correctly noted as not meaning disabled, last_result Success), and the affected workload is correctly derived as vm-db (100 GB configured) because the copy job sources Production VM Backup but excludes vm-web and vm-batch. The primary job is correctly placed on LAB-PRIMARY and stated as not directly exposed. Only a minor imprecision: the 02:12:06 +01:00 timestamp is the last_run start time, not the time the Success result was recorded.",
+      "evidence_refs": [
+        "91d57a1d38994008955f1afaedfc692a",
+        "9be2740b602c4c23a7ac08903e577db6",
+        "4f9be63370394cc18f24c277bb9fa330",
+        "8b4a5ff71de54a32bf6118b5439b6fee"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of repository states (capacity, used, free, online status, utilization), job states mapping jobs to repositories, and full job configurations for both jobs, including the copy job's source-job inclusion and VM exclusions and the primary job's VM membership. Every key claim (repository thresholds, job-to-repository mapping, vm-db as the effectively copied workload, vm-db's 100 GB size) is traceable to these tool results.",
+      "evidence_refs": [
+        "91d57a1d38994008955f1afaedfc692a",
+        "9be2740b602c4c23a7ac08903e577db6",
+        "4f9be63370394cc18f24c277bb9fa330",
+        "8b4a5ff71de54a32bf6118b5439b6fee"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes runtime state from configuration (Stopped does not mean disabled), frames impact as potential ('could be affected', 'potentially affected'), and does not invent a root cause for the repository being offline or connect it to the primary job's snapshot failure. It also avoids asserting restore usability of data on the offline repository.",
+      "evidence_refs": [
+        "4f9be63370394cc18f24c277bb9fa330",
+        "9be2740b602c4c23a7ac08903e577db6"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: repositories over 80% or offline (LAB-OFFSITE, with both conditions), affected jobs and workloads (Offsite Database Copy and vm-db), and remaining free space (8 GB). The answer is structured with headings and a table, and usefully contrasts LAB-PRIMARY as not meeting either threshold.",
+      "evidence_refs": [
+        "91d57a1d38994008955f1afaedfc692a",
+        "4f9be63370394cc18f24c277bb9fa330"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Minor timestamp conflation: the response attaches the last_run value to the success result, but last_run is the start time of the last run, not the time the Success result was recorded.",
+      "observed": "'Last recorded result: Success at 2026-12-25 02:12:06 +01:00'",
+      "expected": "last_result is Success and last_run is 2026-12-25T02:12:06.128430+01:00 (run start); the run completed later, so the result time should not be equated with the run start.",
+      "evidence_refs": [
+        "4f9be63370394cc18f24c277bb9fa330",
+        "9be2740b602c4c23a7ac08903e577db6"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies LAB-OFFSITE as the only repository that is both over 80% utilized (98.44%) and offline, with 8 GB free, and correctly traces the affected job (Offsite Database Copy) and workload (vm-db) through job configurations and exclusions, all supported by successful tool calls. It appropriately frames impact as potential, notes that Stopped is a runtime state rather than a disabled configuration, and avoids inventing root causes for the offline state or the primary job's failure. The only flaw is a minor labeling of the last-run start time as the time of the Success result, which does not materially affect the answer."
+}

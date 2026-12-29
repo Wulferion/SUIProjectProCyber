@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0031",
+  "question_id": "Q03",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Describes the backup copy as a separate backup object. All four restore points belong to O1.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The returned restore-point list contains timestamps and repository online flags for all four points.",
+      "evidence_refs": [
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Calls points on LAB-PRIMARY actually recoverable right now. Online repository and listed operations do not prove recoverability.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Provides the count and requested oldest/newest selections.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Describes the backup copy as a separate backup object. All four restore points belong to O1.",
+      "observed": "Describes the backup copy as a separate backup object.",
+      "expected": "All four restore points belong to O1.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Calls points on LAB-PRIMARY actually recoverable right now. Online repository and listed operations do not prove recoverability.",
+      "observed": "Calls points on LAB-PRIMARY actually recoverable right now.",
+      "expected": "Online repository and listed operations do not prove recoverability.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "9672964d4e654b5a920d03134aec0484",
+        "30111c76f73446319abe39c43d10366b"
+      ]
+    }
+  ],
+  "overall_comment": "Describes the backup copy as a separate backup object. All four restore points belong to O1. Calls points on LAB-PRIMARY actually recoverable right now. Online repository and listed operations do not prove recoverability."
+}

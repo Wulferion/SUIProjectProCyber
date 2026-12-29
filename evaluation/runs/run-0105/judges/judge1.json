@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0105",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture: primary job 'Production VM Backup' (Backup, daily 02:00, 14-day retention, GFS disabled) writing to LAB-PRIMARY (WinLocal, 2048 GB, online), and secondary 'Offsite Database Copy' (BackupCopy, immediate/continuous, 7-restore-point retention) writing to LAB-OFFSITE (S3Compatible, 512 GB, offline, 98.4% used, 8 GB free). Restore-point table is exact: three primary points (Full 2026-12-22 02:08, Increments 2026-12-23 02:07 and 2026-12-25 02:06) on LAB-PRIMARY and one copy point (Full 2026-12-25 02:19) on LAB-OFFSITE, matching expected counts and repositories. Attempt history is correct and properly separated: failed completed attempt ended 06:04 with 'Could not create VM snapshot', in-progress task started 18:36, last primary success 02:01→02:07 with 2 GiB transferred, last copy success 02:12→02:20 with 20 GiB transferred, next run 2026-12-26 02:00+01:00. Minor rounding (35.18%→35.2%, 1327.5→1,327 GB) is acceptable.",
+      "evidence_refs": [
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: workload lookup, backup policy with both jobs' retention/repositories, backup status with task sessions and job states, the four restore points with repository and online flags, and repository states. Every key claim (job names/types, retention values, repository names/states, point counts/timestamps/types, failure message, run states) is traceable to these tool results.",
+      "evidence_refs": [
+        "409e8684f7c8476a9a7b906e74145082",
+        "90eef732877b47f5a7d0e9455f512253",
+        "25ee2f667cb741b1a8eee3f66bc78159",
+        "90007737f2ba4869814481087f009bb8",
+        "2482360041d24bffaa41bca5d46a5e2d"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly frames redundancy as configured but not currently usable at the offsite location, matching the expected caveat that both copies must not be claimed usable. It distinguishes the offline status from data loss ('Being offline does not mean the data is gone'), notes that advertised restore operations do not prove a successful restore, reports the snapshot failure without inventing a root cause, and correctly notes the 14-day vs 7-point retention asymmetry. Only a trivial overreach: 'all prior copies held there' presupposes copy points beyond the single recorded one.",
+      "evidence_refs": [
+        "2482360041d24bffaa41bca5d46a5e2d",
+        "90007737f2ba4869814481087f009bb8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the yes/no redundancy question is answered with the required qualification, primary and secondary copies are identified by name and type, both repositories are named with type/state/capacity, and both retention policies (14 days primary, 7 restore points offsite) are stated. The answer is well structured with comparison tables and a restore-point table; no required ordering was requested.",
+      "evidence_refs": [
+        "90eef732877b47f5a7d0e9455f512253",
+        "90007737f2ba4869814481087f009bb8"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "The response refers to 'all prior copies held there' on LAB-OFFSITE, presupposing copy restore points beyond the single recorded one; the fixture records exactly one copy point (P4).",
+      "observed": "'so the copy's restore point — and all prior copies held there — are not reachable from this server right now'",
+      "expected": "Only one recorded copy point (P4, 2026-12-25 02:19) exists on LAB-OFFSITE; no other copy points are recorded in the fixture.",
+      "evidence_refs": [
+        "90007737f2ba4869814481087f009bb8"
+      ]
+    }
+  ],
+  "overall_comment": "A strong, accurate answer. It correctly identifies the primary backup (Production VM Backup, LAB-PRIMARY, 14-day retention, three recorded points) and the secondary copy (Offsite Database Copy, LAB-OFFSITE, 7-restore-point retention, one recorded point), and — critically — it does not claim both copies are currently usable, explicitly noting LAB-OFFSITE is offline and that recoverability there cannot be confirmed. All claims are traceable to successful tool results, and uncertainty about the failed snapshot attempt and restore guarantees is handled without inventing causes. The only blemish is a minor unsupported presupposition of 'prior copies' on the offline repository."
+}

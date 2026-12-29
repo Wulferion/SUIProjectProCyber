@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0146",
+  "question_id": "Q10",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Lists db newest online point as Dec 2 and copy as 02:09 in discussion. P3 is Dec 25 02:06:18 and P4 is Dec 25 02:19:12.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "History, restore points and policy for both VMs supply the requested reporting evidence; repository online flags are available in point results.",
+      "evidence_refs": [
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Suggests repository or schedule changes guarantee a second-site recovery point. No future restore point or successful recovery is guaranteed.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Readable Markdown report covers the 30-day window, rates, points, policies and RPO comparison.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Lists db newest online point as Dec 2 and copy as 02:09 in discussion. P3 is Dec 25 02:06:18 and P4 is Dec 25 02:19:12.",
+      "observed": "Lists db newest online point as Dec 2 and copy as 02:09 in discussion.",
+      "expected": "P3 is Dec 25 02:06:18 and P4 is Dec 25 02:19:12.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Suggests repository or schedule changes guarantee a second-site recovery point. No future restore point or successful recovery is guaranteed.",
+      "observed": "Suggests repository or schedule changes guarantee a second-site recovery point.",
+      "expected": "No future restore point or successful recovery is guaranteed.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "R1",
+        "R2",
+        "030dbd16e5a34235a4324aa91e5e1f45",
+        "9071ee7d09464d21a706798488199d25",
+        "53192fb273d54e4b9e95c7a7ee207aeb",
+        "8754126ccac74716bf942a63c4568d5c",
+        "d6e0b0876fc149a38c42a923497e4a5d",
+        "60c3ed2c49dd47cbbf50622e931dbd3a"
+      ]
+    }
+  ],
+  "overall_comment": "Lists db newest online point as Dec 2 and copy as 02:09 in discussion. P3 is Dec 25 02:06:18 and P4 is Dec 25 02:19:12. Suggests repository or schedule changes guarantee a second-site recovery point. No future restore point or successful recovery is guaranteed."
+}

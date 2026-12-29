@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0073",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Attributes 15% progress to the individual task. 15% is job-level progress, not the VM task progress.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Attributes 15% progress to the individual task. 15% is job-level progress, not the VM task progress.",
+      "observed": "Attributes 15% progress to the individual task.",
+      "expected": "15% is job-level progress, not the VM task progress.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established.",
+      "observed": "Claims a reliable/recoverable point or specific incremental dependency without verification.",
+      "expected": "Only point records, repository states and advertised methods are established.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "33a4752041ed4048b7cc4a16fde7ad89",
+        "1bfb94aedec7454a863d78848d582afc",
+        "ad70173a977f46778d12375734f17eba"
+      ]
+    }
+  ],
+  "overall_comment": "Attributes 15% progress to the individual task. 15% is job-level progress, not the VM task progress. Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established."
+}

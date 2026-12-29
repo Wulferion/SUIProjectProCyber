@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0155",
+  "question_id": "Q11",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The core answer matches the expected result. At the reference time 2026-12-26 02:08:00 +01:00 (cutoff 2026-12-25 02:08:00 +01:00), vm-db's newest point on an online repository is P3 (2026-12-25T02:06:18.865441+01:00, Increment, Production VM Backup, LAB-PRIMARY online), age 24h 01m 41s — over 24h by ~1m 41s, consistent with the key's 'about 1 min 42 sec' approximation. vm-web's P5 (2026-12-25T02:09:40.794018+01:00, LAB-PRIMARY) is 23h 58m 19s old, under the threshold by ~1m 41s. vm-batch has no points and no backup task history but is configured in the enabled daily 02:00 Production VM Backup job with 14-day retention targeting LAB-PRIMARY. The newer vm-db point P4 (02:19:12.164321+01:00) is correctly identified as an offline LAB-OFFSITE copy from the Offsite Database Copy (BackupCopy) job that does not count, with the correct hypothetical age of 23h 48m 48s if it were online. Repository states (LAB-PRIMARY online, LAB-OFFSITE offline at 98.44% used), point types, job names/types, and ages all match the tool results and fixture. Primary backups, copies, job results, and task results are not conflated. A minor wording imprecision in the closing caveat (see findings) does not affect any answer claim.",
+      "evidence_refs": [
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "970ae879d43c4fd69a97ed6257bc61ca",
+        "1b530ffec91c4135adc303078e001b79"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: the workload inventory (search_workloads returning vm-db, vm-web, vm-batch), repository states with online flags (list_repositories), per-VM restore points with per-point repository_online flags (get_workload_restore_points for vm-db, vm-web, and vm-batch), vm-batch's empty backup history (get_workload_backup_history returning []), and vm-batch's job configuration (get_workload_backup_policy). Every key claim — timestamps, repository states, point types, job names, empty results, and vm-batch's configuration — is traceable to these tool results.",
+      "evidence_refs": [
+        "086a611e64cd42bca7a3568262ad8578",
+        "970ae879d43c4fd69a97ed6257bc61ca",
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "e6c2fc9d85fc445dbfcccda559c3f7c5",
+        "1b530ffec91c4135adc303078e001b79"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response handles uncertainty well: it does not invent a root cause for vm-batch's missing history and explicitly states it cannot determine one, notes that job-level state can reflect other VMs in the same job, treats repository online state and advertised restore operations as snapshot observations that do not prove a restore would succeed, and notes that empty searches are not proof of absence elsewhere. It correctly frames the offline copy's exclusion as decisive and flags the near-boundary sensitivity to the reference time. The slightly imprecise phrasing about the empty vm-batch results (noted in findings) does not invent a root cause, protection status, or restore guarantee.",
+      "evidence_refs": [
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "e6c2fc9d85fc445dbfcccda559c3f7c5",
+        "1b530ffec91c4135adc303078e001b79",
+        "970ae879d43c4fd69a97ed6257bc61ca"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: the VMs whose newest online-repository restore point is more than 24 hours old (vm-db only), computed from the snapshot's repository states with the offline copy explicitly excluded, and the VMs without any point (vm-batch) listed separately in their own section. Timestamps are compared exactly before rounding, with ages given to the second and the 24-hour cutoff stated. The report is readable and well structured, and including vm-web's under-threshold result supports the requested comparison.",
+      "evidence_refs": [
+        "e7f6cc5058664220a29aa8d7b23e4ea2",
+        "8b961d07aa454a1297f79c4792d57221",
+        "f9692c750f2b4ba18e0919009308bb8a"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The closing caveat mischaracterizes the empty vm-batch tool results as meaning 'no matching backup object or attempt was found'; the backup object vm-batch was found and used, and only its restore-point list and task-session history were empty.",
+      "observed": "'The empty searches for vm-batch mean no matching backup object or attempt was found on the connected server for that name'",
+      "expected": "vm-batch exists as a known workload/backup object; the server returned no restore points and no backup task history for it (the fixture records no entry in restorePointsByObject and no task history).",
+      "evidence_refs": [
+        "086a611e64cd42bca7a3568262ad8578",
+        "f9692c750f2b4ba18e0919009308bb8a",
+        "e6c2fc9d85fc445dbfcccda559c3f7c5"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly answers the question: only vm-db's newest restore point on an online repository (P3 on LAB-PRIMARY, 24h 01m 41s old) exceeds the 24-hour threshold at the reference time; the newer vm-db copy P4 on offline LAB-OFFSITE is properly excluded; vm-web is correctly shown just under the threshold; and vm-batch is listed separately with no points and no history, without inventing a cause. All claims are traceable to successful tool calls, and the only flaw is a minor wording imprecision in a closing caveat that does not affect the answer."
+}

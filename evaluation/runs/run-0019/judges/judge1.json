@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0019",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and tool results: Production VM Backup runs automatically daily at 02:00 local (Everyday, all seven days) with 14-day retention and GFS fully disabled (weekly/monthly/yearly all off, with correct sub-settings); Offsite Database Copy uses Immediate/Continuous scheduling with 7 restore points retention and GFS disabled (readEntireRestorePoint false); correct job IDs, repository names/IDs, job state (Running 15%, last result Failed, last run 2026-12-25T18:35:10+01:00), failed attempt T6 times and error message, in-progress T7 at 18:36:03 with no result, and latest successful primary backup 02:01:04→02:07:09 producing restore point 50000000-0000-4000-8000-000000000003. No conflation of primary vs copy jobs or completed vs in-progress attempts.",
+      "evidence_refs": [
+        "7aac442d4bbd426e8ffce411bbf7b87e",
+        "a72b1314df9f4a2f82e7aa22b57314f5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the exact policy data (schedule, retention, GFS, repositories) for both jobs via get_workload_backup_policy, plus job states and attempt history via get_workload_backup_status. Every key claim in the answer is traceable to these successful tool results.",
+      "evidence_refs": [
+        "7aac442d4bbd426e8ffce411bbf7b87e",
+        "a72b1314df9f4a2f82e7aa22b57314f5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly distinguishes the in-progress attempt (Working, no result yet, 'not a completed outcome') from the completed failed attempt, reports the failure message as reported without inventing a root cause, notes the empty unknown_membership_jobs list as basis for configuration-based membership, and clarifies that GFS long-term retention simply does not exist on these jobs rather than speculating. No unsupported conclusions about protection or restore guarantees.",
+      "evidence_refs": [
+        "a72b1314df9f4a2f82e7aa22b57314f5",
+        "7aac442d4bbd426e8ffce411bbf7b87e"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: schedules (daily 02:00 local for primary; immediate/continuous for the copy), retention policies (14 days; 7 restore points), and long-term GFS retention (explicitly disabled for both, with the underlying disabled weekly/monthly/yearly settings shown). The answer is well structured with per-job tables and clearly separates the primary backup from the backup copy.",
+      "evidence_refs": [
+        "7aac442d4bbd426e8ffce411bbf7b87e"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately and completely answers the question using retrieved tool evidence: daily 02:00 local scheduling with 14-day primary retention, immediate continuous offsite copying with 7-point retention, and GFS disabled on both jobs. Extra runtime context is factually correct, clearly labeled, and does not conflate primary backups, copies, or in-progress vs completed attempts. No errors or unsupported claims found."
+}

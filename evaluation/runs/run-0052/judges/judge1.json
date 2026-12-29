@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0052",
+  "question_id": "Q04",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core comparison claims match the tool results and fixture: both VMs share the Production VM Backup job with an automatic daily schedule at 02:00 local time, 14-day retention, and the LAB-PRIMARY repository; only vm-db additionally has the Offsite Database Copy with an Immediate/Continuous schedule, 7 restore-point retention, and LAB-OFFSITE. GFS disabled is correct for both jobs, and the time-based vs. point-based retention distinction is accurate. The only blemish is the phrase 'All three jobs are enabled' when only two distinct jobs exist (the third table row repeats the shared primary job for vm-web); this is a minor count/phrasing slip that does not affect the requested comparison of schedules, retention, and destinations.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows two successful get_workload_backup_policy calls (for vm-db and vm-web) backed by HTTP 200 responses that retrieved job schedules, retention policies, GFS settings, repository names, and unknown_membership_jobs. Every claim in the answer (daily 02:00 schedule, 14-day retention, LAB-PRIMARY, Immediate/Continuous copy, 7 restore points, LAB-OFFSITE, GFS disabled, no unresolved memberships) is traceable to these tool results.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response hedges appropriately, saying vm-web has 'only the confirmed primary backup job' and noting that no unresolved job memberships were reported, which matches the empty unknown_membership_jobs arrays in both tool results. It does not invent root causes, protection status, or restore guarantees, and it avoids overclaiming from the data.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested dimensions (schedules, retention policies, repository destinations) are compared for both workloads in a readable table, with the shared primary job and the vm-db-only offsite copy clearly distinguished and key differences summarized. Nothing requested is missing and the format is structured and concise.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "The response states 'All three jobs are enabled', but the fixture and tool results contain only two distinct jobs (Production VM Backup and Offsite Database Copy); the third table row repeats the shared primary job for vm-web rather than representing a third job.",
+      "observed": "'All three jobs are enabled, and GFS retention is disabled for both the shared primary job and the database copy job.'",
+      "expected": "There are two distinct jobs, both enabled; the answer's three table rows are job-workload assignments, not three separate jobs.",
+      "evidence_refs": [
+        "a3241058a4364f8db356ceb8562f8208",
+        "e071651e72cd414b95927a2b0c91422a"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly and completely compares the schedules, retention policies, and repository destinations: both VMs share the daily 02:00 Production VM Backup with 14-day retention on LAB-PRIMARY, and only vm-db has the Immediate/Continuous Offsite Database Copy with 7-restore-point retention on LAB-OFFSITE. All claims are supported by successful tool retrievals, with appropriate hedging and no invented causes or guarantees. The only issue is a minor miscount referring to 'three jobs' when only two distinct jobs exist."
+}

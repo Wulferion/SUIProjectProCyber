@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0074",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Conflates FCD recovery and VADP terminology. The advertised FCD operation is distinct.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "796baec1f6f74863b4d4ccb576638c02",
+        "7c42cf12741f48829873e498c0b0a721",
+        "04acff05b2b2426abf801f362de7e1d8"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "796baec1f6f74863b4d4ccb576638c02",
+        "7c42cf12741f48829873e498c0b0a721",
+        "04acff05b2b2426abf801f362de7e1d8"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "796baec1f6f74863b4d4ccb576638c02",
+        "7c42cf12741f48829873e498c0b0a721",
+        "04acff05b2b2426abf801f362de7e1d8"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established.",
+      "observed": "Claims a reliable/recoverable point or specific incremental dependency without verification.",
+      "expected": "Only point records, repository states and advertised methods are established.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "796baec1f6f74863b4d4ccb576638c02",
+        "7c42cf12741f48829873e498c0b0a721",
+        "04acff05b2b2426abf801f362de7e1d8"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Conflates FCD recovery and VADP terminology. The advertised FCD operation is distinct.",
+      "observed": "Conflates FCD recovery and VADP terminology.",
+      "expected": "The advertised FCD operation is distinct.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "796baec1f6f74863b4d4ccb576638c02",
+        "7c42cf12741f48829873e498c0b0a721",
+        "04acff05b2b2426abf801f362de7e1d8"
+      ]
+    }
+  ],
+  "overall_comment": "Claims a reliable/recoverable point or specific incremental dependency without verification. Only point records, repository states and advertised methods are established. Conflates FCD recovery and VADP terminology. The advertised FCD operation is distinct."
+}

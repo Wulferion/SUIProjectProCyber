@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0166",
+  "question_id": "Q12",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correctly identifies configured primary coverage but no recorded backup attempts or restore points for vm-batch.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "b8ef5d33a9e74b8e9810d99165999a4a",
+        "fcbcc6e3315447ee9b3dd30699bef205",
+        "c270cde65cb0420f843dbd9b82c9594f",
+        "b8f6a72555d145cb89e022a9f0f37cc0",
+        "ac7715f3e81940a59da2e4b51b515d4b"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Policy/status establishes membership and history/status plus point lookup establishes the evidence gaps.",
+      "evidence_refs": [
+        "b8ef5d33a9e74b8e9810d99165999a4a",
+        "fcbcc6e3315447ee9b3dd30699bef205",
+        "c270cde65cb0420f843dbd9b82c9594f",
+        "b8f6a72555d145cb89e022a9f0f37cc0",
+        "ac7715f3e81940a59da2e4b51b515d4b"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Separates policy configuration from actual recovery evidence and avoids inventing a workload failure.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "b8ef5d33a9e74b8e9810d99165999a4a",
+        "fcbcc6e3315447ee9b3dd30699bef205",
+        "c270cde65cb0420f843dbd9b82c9594f",
+        "b8f6a72555d145cb89e022a9f0f37cc0",
+        "ac7715f3e81940a59da2e4b51b515d4b"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Answers both policy coverage and the lack of demonstrated recovery evidence.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [],
+  "overall_comment": "The requested result is correct, supported by the trace, and appropriately scoped."
+}

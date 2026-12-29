@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0141",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary rates are 3/4 and 1/1. The report correctly places vm-db over and vm-web under 24 hours and describes the point and policy data. The raw history count is understated while the rate is correct.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report uses recorded outcomes, excludes the offline copy from the age comparison and avoids treating schedule gaps as failures.",
+      "evidence_refs": [
+        "89379d6c8fef4914ab6203647f9ab27b",
+        "2f62be6948fb4cb59c80dcc230642c0d",
+        "eaeb25b4da56415a8f266b4007a82997",
+        "a272dd616650493284dd977979c0b9fe",
+        "2bfda65615fd48daa56a6f4dd2ea5d72",
+        "bd4c0ed76ea94b139d4a9e542d1edde2",
+        "713bfd34c9204783b7687d4a7f73e988"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The raw history count is understated while the rate is correct.",
+      "observed": "The report says five vm-db rows were returned.",
+      "expected": "The result contains six rows including T5 and T7. Four completed primaries qualify.",
+      "evidence_refs": [
+        "T5",
+        "T7",
+        "89379d6c8fef4914ab6203647f9ab27b"
+      ]
+    }
+  ],
+  "overall_comment": "The report uses the correct primary denominators and resolves both close RPO decisions. The raw history count is understated while the rate is correct."
+}

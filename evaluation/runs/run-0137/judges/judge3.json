@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0137",
+  "question_id": "Q10",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The age contradicts the correctly stated margin. P3 was approximately 24h01m41s old, just over 24 hours.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2",
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8",
+        "1ddb46dab9ee4756b7669de4f069aa11"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Both histories, both point lists and both policies cover the requested calculations and settings. The points carry snapshot availability.",
+      "evidence_refs": [
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8",
+        "1ddb46dab9ee4756b7669de4f069aa11"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The report uses recorded outcomes, excludes the offline copy from the age comparison and avoids treating schedule gaps as failures.",
+      "evidence_refs": [
+        "55ac8d5ab31947efa9f3dfd87df585e4",
+        "603e2ecab25540959140ba5c8121a119",
+        "23b4598b6f584f69a080dff8aab3c407",
+        "2e3f1585e30e48ebbfa68b568f5f0fc4",
+        "957c5dfbb76c485a9ff759f613454ad3",
+        "bf39d745a1b64f06a6abad37ea1dd9d8",
+        "1ddb46dab9ee4756b7669de4f069aa11"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The Markdown report covers both VMs, the reporting period, success rates, recovery points, schedules, retention and RPO.",
+      "evidence_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "P3",
+        "P4",
+        "P5",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The age contradicts the correctly stated margin.",
+      "observed": "Both tables show 25h01m42s for vm-db.",
+      "expected": "P3 was approximately 24h01m41s old, just over 24 hours.",
+      "evidence_refs": [
+        "P3",
+        "23b4598b6f584f69a080dff8aab3c407"
+      ]
+    }
+  ],
+  "overall_comment": "The report addresses both workloads. The age contradicts the correctly stated margin. P3 was approximately 24h01m41s old, just over 24 hours."
+}

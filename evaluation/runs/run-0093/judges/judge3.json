@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0093",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The primary and secondary copies are correctly mapped to LAB-PRIMARY with 14 days and LAB-OFFSITE with seven points.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "d5598f38a2244814a147368c28f6ee36"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The policy and restore-point calls support the distinction between configured retention and the copies on record.",
+      "evidence_refs": [
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "d5598f38a2244814a147368c28f6ee36"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link.",
+      "evidence_refs": [
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6",
+        "d5598f38a2244814a147368c28f6ee36",
+        "J2",
+        "P3",
+        "P4"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The answer identifies both copies, their repositories and retention policies, and explains the availability limitation.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The source point for the copy is inferred from timing.",
+      "observed": "The response asserts only the Dec 25 cycle reached the target.",
+      "expected": "J2 references J1 at job level. P4 has no recorded source-point link.",
+      "evidence_refs": [
+        "J2",
+        "P3",
+        "P4",
+        "c16403c93c5a44fd84b70c8c928e12ed",
+        "2cf9aa20f801492889cc68b073cfdbf6"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. The source point for the copy is inferred from timing. J2 references J1 at job level. P4 has no recorded source-point link."
+}

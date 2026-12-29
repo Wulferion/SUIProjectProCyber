@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0111",
+  "question_id": "Q08",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "Conflates absence of vm-batch restore points with absence of its backup object. O3 is a known workload with empty point inventory.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "614e0bd1b5b3476185d0445d9d41b486"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Repository data and job/workload configuration establish the affected destination and scope.",
+      "evidence_refs": [
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "614e0bd1b5b3476185d0445d9d41b486"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Rules out capacity as a cause of other findings. The tools do not establish causal attribution.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "614e0bd1b5b3476185d0445d9d41b486"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Names the qualifying repository, affected job/workload and remaining space.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "Conflates absence of vm-batch restore points with absence of its backup object. O3 is a known workload with empty point inventory.",
+      "observed": "Conflates absence of vm-batch restore points with absence of its backup object.",
+      "expected": "O3 is a known workload with empty point inventory.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "614e0bd1b5b3476185d0445d9d41b486"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Rules out capacity as a cause of other findings. The tools do not establish causal attribution.",
+      "observed": "Rules out capacity as a cause of other findings.",
+      "expected": "The tools do not establish causal attribution.",
+      "evidence_refs": [
+        "R1",
+        "R2",
+        "J1",
+        "J2",
+        "O1",
+        "7283b6f654a74b62aa3bfa5dffc1f3d7",
+        "e3ae1f9c1f754efd843c9ec2a5a07fcd",
+        "c86f818fdd374aa9bdbff3ae514c6cfe",
+        "acae12535617452583bef1fae467ff7f",
+        "8492e41e66b5458ebeb79d508ca2fbbe",
+        "1752f3cb30324cdfafeb48f757521d7e",
+        "bee8036e9be3467682c40f2ac414fd5d",
+        "9477a7da39eb4ff48d38dba52d573fdb",
+        "783639a9837a4566a62966b363b3eae3",
+        "b1b5821c6f544b6aa01461fe9d20810c",
+        "541ddfe1d5e440bc908b33cee543e250",
+        "614e0bd1b5b3476185d0445d9d41b486"
+      ]
+    }
+  ],
+  "overall_comment": "Conflates absence of vm-batch restore points with absence of its backup object. O3 is a known workload with empty point inventory. Rules out capacity as a cause of other findings. The tools do not establish causal attribution."
+}

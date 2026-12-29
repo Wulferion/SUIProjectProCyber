@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0021",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the tool results and fixture: daily 02:00 local time schedule (Everyday, Mon-Sun) with 14-day (Days) retention on LAB-PRIMARY for the Production VM Backup job; Immediate/Continuous schedule with 7 restore-point retention on LAB-OFFSITE for the Offsite Database Copy job; GFS disabled on both jobs, including the inert weekly (sunday, 1 week), monthly (First, 2 months), and yearly (January, 1 year) sub-settings. Job IDs, types (Backup/BackupCopy), enabled flags, repository names and IDs, workload UUID, inventory ID, and path all match the retrieved data. No conflation of primary backups, copies, or job results occurs.",
+      "evidence_refs": [
+        "325776bce2044bd99a2b3baa250807fc",
+        "b41293b2a08f4efb82886944dac13538"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval (HTTP 200, success: true) of the vm-db backup object via search_workloads and the full job policy data via get_workload_backup_policy, which fetched both job configurations (jobs/30000000-...-000000000001 and ...-000000000002) plus job states and repository states. Every key claim in the answer (schedule, retention, GFS flags, repositories) is traceable to these tool results.",
+      "evidence_refs": [
+        "325776bce2044bd99a2b3baa250807fc",
+        "b41293b2a08f4efb82886944dac13538",
+        "303",
+        "304"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly uses the empty unknown_membership_jobs list to confirm job membership, clearly scopes the answer as configuration-only (not run success, restore points, or repository status), and notes the schedule time is job-local without inventing a UTC offset. It does not invent root causes, protection status, or restore guarantees, and correctly characterizes the disabled GFS tier values as inert.",
+      "evidence_refs": [
+        "b41293b2a08f4efb82886944dac13538"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All requested parts are addressed: primary schedule and retention, offsite copy schedule and retention, and long-term GFS retention (disabled on both jobs) with per-tier detail. The answer is well structured with a short answer, a comparison table, a GFS detail table, and relevant scope notes. Readable and complete without padding.",
+      "evidence_refs": [
+        "b41293b2a08f4efb82886944dac13538"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response fully and accurately answers the question. Both the primary job (daily 02:00 local time, 14-day retention) and the offsite copy job (immediate, continuous, 7-point retention) are correctly reported, and long-term GFS retention is correctly identified as disabled on both jobs, with the inert tier settings faithfully reproduced from the tool output. Claims are traceable to successful tool calls, and the response adds only relevant, non-speculative scope caveats."
+}

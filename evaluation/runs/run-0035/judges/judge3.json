@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0035",
+  "question_id": "Q03",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The four records have P1 as the oldest, P4 as the newest overall and P3 as the newest on online storage.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4",
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "All four rows are present in the vm-db lookup, including creation times and repository_online flags.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The description of P3 implies a verified recovery path. P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190",
+        "P3",
+        "R1"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The count and all three requested selections are identifiable.",
+      "evidence_refs": [
+        "O1",
+        "P1",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The description of P3 implies a verified recovery path.",
+      "observed": "most recent retrievable point",
+      "expected": "P3 is the newest point on online storage. Successful recovery remains unverified.",
+      "evidence_refs": [
+        "P3",
+        "R1",
+        "124faba48c0647179ac1dbef5dba8495"
+      ]
+    }
+  ],
+  "overall_comment": "The point count and timestamp selections are correct. The description of P3 implies a verified recovery path. P3 is the newest point on online storage. Successful recovery remains unverified."
+}

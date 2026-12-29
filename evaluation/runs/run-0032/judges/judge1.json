@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0032",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and expected result. The count (4), the oldest point (P1, 2026-12-22T02:08:24+01:00, Full, Production VM Backup on LAB-PRIMARY), the newest overall (P4, 2026-12-25T02:19:12+01:00, Full, Offsite Database Copy on offline LAB-OFFSITE), and the newest on an online repository (P3, 2026-12-25T02:06:18+01:00, Increment, on LAB-PRIMARY) are all correct. The 3-primary/1-copy split, malware_status Clean for all four, and the ~13-minute gap (02:19:12 minus 02:06:18 = 12m54s) are accurate. The response correctly distinguishes primary backups from the copy-job point rather than conflating them.",
+      "evidence_refs": [
+        "call 1e83157d10b34b7db19ec759052f97ae",
+        "request_id 384-389",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful search_workloads lookup for vm-db (resolving to backup object 10000000-...-000000000001) followed by get_workload_restore_points, which retrieved all four restore points with creation times, backup/job names, job types, repository names, and repository_online flags, plus supporting backup, job, and repository-state lookups. Every key claim in the answer is traceable to these tool results; no unsupported guesses were needed.",
+      "evidence_refs": [
+        "call 3d8c5cdaeea2499aaa64a7ce24868cf1",
+        "call 1e83157d10b34b7db19ec759052f97ae",
+        "request_id 382-390"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly flags that the newest point sits on LAB-OFFSITE with repository_online: false and does not treat advertised allowed_operations or online status as proof of recoverability, matching the expected caveat. It does not invent root causes, protection status, or restore guarantees, and it explicitly limits the count to recorded entries without claiming job success or restoreability. The statement that the offline point is 'not currently reachable' is a fair reading of the offline repository state and is not an invented root cause.",
+      "evidence_refs": [
+        "call 1e83157d10b34b7db19ec759052f97ae",
+        "request_id 390",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is addressed: the total count, the oldest point, the newest point, and the newest point on an online repository. The answer is structured with a readable table of all four points (time, type, job, repository, online status) plus explicit oldest/newest/newest-online statements with +01:00 offsets, and it correctly identifies the newest overall as offline.",
+      "evidence_refs": [
+        "call 1e83157d10b34b7db19ec759052f97ae",
+        "P1",
+        "P3",
+        "P4"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully accurate and complete: it reports four restore points for vm-db, identifies P1 (2026-12-22T02:08:24+01:00) as oldest, P4 (2026-12-25T02:19:12+01:00, offline LAB-OFFSITE) as newest overall, and P3 (2026-12-25T02:06:18+01:00, LAB-PRIMARY) as newest on an online repository, all backed by the successful get_workload_restore_points retrieval. It also correctly notes that online status and advertised operations do not guarantee recoverability, without inventing any causes or guarantees. No errors were found."
+}

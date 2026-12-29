@@ -1,0 +1,15 @@
+[project]
+name = "VeeamMCP"
+version = "0.1.0"
+description = "MCP Server for Veeam Backup and Replication"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.5",
+    "fastmcp>=4.2.11",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "pydantic>=2.14.4",
+    "requests>=2.34.2",
+    "rich>=15.0.0",
+]

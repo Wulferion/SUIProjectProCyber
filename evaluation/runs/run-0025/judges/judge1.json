@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0025",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the fixture and the tool result: primary job runs daily at 02:00 local time (runAutomatically, dailyKind Everyday, all seven days), 14-day retention (type Days, quantity 14), offsite copy job in Immediate/Continuous mode with retention of 7 restore points (type RestorePoints, quantity 7), and GFS disabled on both jobs (gfs_policy.isEnabled false with weekly/monthly/yearly disabled on the primary). The response does not conflate configuration with actual run history and does not claim retention compliance.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a single successful get_workload_backup_policy call for vm-db that retrieved both jobs' schedule, retention_policy, and gfs_policy along with repository names, which is exactly the evidence needed; all key claims are traceable to that tool result.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04",
+        "329",
+        "330"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response sticks to configured policies and does not invent protection status, job health, restore guarantees, or root causes. No caveats were required for this configuration question, and none are missing.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is covered: schedule and retention for both the primary and offsite copy jobs applying to vm-db, plus explicit long-term GFS status (disabled on both). The answer is readable and structured with a table and summary.",
+      "evidence_refs": [
+        "1218359e092e41948d2ce5d44ab6fe04"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response accurately reports vm-db's schedule (daily at 02:00 local), 14-day primary retention, immediate/continuous offsite copying with 7-point retention, and GFS disabled on both jobs, all directly supported by the successful policy-retrieval tool call. No factual errors, unsupported claims, or completeness gaps."
+}

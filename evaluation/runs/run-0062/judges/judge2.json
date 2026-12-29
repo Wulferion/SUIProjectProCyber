@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0062",
+  "question_id": "Q05",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "States the failed attempt was 12.5 hours after the successful backup. T6 was roughly four hours after T3.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "3995be02d46d48c69dbcd192b84d154f"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "Task status/history and point details provide the failure, prior success and restore operation evidence.",
+      "evidence_refs": [
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "3995be02d46d48c69dbcd192b84d154f"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "3995be02d46d48c69dbcd192b84d154f"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Addresses the last completed attempt, last successful primary backup and recovery options including the offline copy.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "States the failed attempt was 12.5 hours after the successful backup. T6 was roughly four hours after T3.",
+      "observed": "States the failed attempt was 12.5 hours after the successful backup.",
+      "expected": "T6 was roughly four hours after T3.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "3995be02d46d48c69dbcd192b84d154f"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability.",
+      "observed": "Describes the online points as usable recovery options.",
+      "expected": "Online status and advertised methods are not confirmation of usability.",
+      "evidence_refs": [
+        "T6",
+        "T7",
+        "T3",
+        "P3",
+        "P4",
+        "04d9ad15ca554867b120cf778f1d24be",
+        "ab8bcaeae2d049abb985dc4d2bf376c2",
+        "af0584d8d76f451b8b140fdcd01102fc",
+        "3995be02d46d48c69dbcd192b84d154f"
+      ]
+    }
+  ],
+  "overall_comment": "States the failed attempt was 12.5 hours after the successful backup. T6 was roughly four hours after T3. Describes the online points as usable recovery options. Online status and advertised methods are not confirmation of usability."
+}

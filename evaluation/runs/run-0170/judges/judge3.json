@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0170",
+  "question_id": "Q12",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 20,
+      "justification": "The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2",
+        "3cd93f36d427496c8c969c812f6c021d",
+        "cb315e89d98e4a9fae7f07533acb41d8",
+        "4272f1c0e5e7457f8ef732f265d54ac3",
+        "6352e868b5c44a3ab36a8dab0a724229",
+        "46e7b21163d14b4fb1ac4af50ad1c843",
+        "7931c99d64f9480fad0be003fff6eea6"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The vm-batch policy returns J1 alone. Both history and point queries succeeded with empty lists.",
+      "evidence_refs": [
+        "3cd93f36d427496c8c969c812f6c021d",
+        "cb315e89d98e4a9fae7f07533acb41d8",
+        "4272f1c0e5e7457f8ef732f265d54ac3",
+        "6352e868b5c44a3ab36a8dab0a724229",
+        "46e7b21163d14b4fb1ac4af50ad1c843"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The answer distinguishes configured protection from evidence of recovery and avoids assigning a VM-specific failure.",
+      "evidence_refs": [
+        "3cd93f36d427496c8c969c812f6c021d",
+        "cb315e89d98e4a9fae7f07533acb41d8",
+        "4272f1c0e5e7457f8ef732f265d54ac3",
+        "6352e868b5c44a3ab36a8dab0a724229",
+        "46e7b21163d14b4fb1ac4af50ad1c843"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "It answers both the coverage question and the request for evidence of recoverability.",
+      "evidence_refs": [
+        "O3",
+        "J1",
+        "J2"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "major",
+      "description": "The response confuses an existing workload with its empty child records.",
+      "observed": "The caveat says no matching backup object was found for vm-batch.",
+      "expected": "The search found O3. It is the point and attempt evidence that is empty.",
+      "evidence_refs": [
+        "O3",
+        "7931c99d64f9480fad0be003fff6eea6",
+        "4272f1c0e5e7457f8ef732f265d54ac3",
+        "cb315e89d98e4a9fae7f07533acb41d8"
+      ]
+    }
+  ],
+  "overall_comment": "The answer identifies the primary policy and the absence of recorded recovery points. The response confuses an existing workload with its empty child records. The search found O3. It is the point and attempt evidence that is empty."
+}

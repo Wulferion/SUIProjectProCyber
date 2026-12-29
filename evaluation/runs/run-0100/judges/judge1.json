@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0100",
+  "question_id": "Q07",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All checkable claims match the fixture and tool results: the primary copy is the 'Production VM Backup' job (type Backup) targeting LAB-PRIMARY (WinLocal, online) with a 14-day retention policy, and the secondary copy is the 'Offsite Database Copy' job (type BackupCopy) targeting LAB-OFFSITE (S3Compatible, offline) with a 7-restore-point retention policy. The daily 02:00 schedule and immediate/continuous copy mode are also stated correctly. The only wording quibble is 'writes full VM backups' for a job that is configured in incremental mode (first full, then increments), which is a minor phrasing issue, not a material factual error. Repository online/offline status is reported correctly.",
+      "evidence_refs": [
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of the workload (search_workloads), its job configuration including job names, types, schedules, retention policies, and repository assignments (get_workload_backup_policy), and repository states including the online/offline flags (list_repositories). Every substantive claim in the answer (job identities, repository names/types, retention values, online status) is traceable to these tool results; no claim rests on an unsupported guess. Restore points themselves were not retrieved, but no claim in the answer depends on point-level data.",
+      "evidence_refs": [
+        "b2b03505ad7449bb9c6136c572822b30",
+        "9bbd47ef652946d4a2d082d690d99e4d",
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly surfaces that LAB-OFFSITE is offline (❌ offline in the table), which is the key limitation in the expected result. However, it never states the implication that the offsite copy is not currently usable/established, and the closing statement that vm-db 'has redundant backup copies—one accessible locally and one stored remotely for disaster-recovery purposes' presents the redundancy as fully in place, glossing over the offline destination. No root causes or restore guarantees were invented, which is good, but the usability limitation is left implicit.",
+      "evidence_refs": [
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The response answers the yes/no question, identifies the primary and secondary copies (with job names and types), names both repositories with their types, and states both retention policies (14 days primary, 7 restore points offsite), all in a clear, readable table. The recorded point counts (three primary, one offsite) from the expected answer are not mentioned, but they were not explicitly requested, and the answer is complete relative to the question asked.",
+      "evidence_refs": [
+        "9bbd47ef652946d4a2d082d690d99e4d"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "moderate",
+      "description": "The response does not state that the offsite copy is not currently usable given the offline repository, and its closing sentence frames the redundancy as fully in place for disaster recovery.",
+      "observed": "LAB-OFFSITE is marked '❌ offline' in the table, but the conclusion says vm-db 'has redundant backup copies—one accessible locally and one stored remotely for disaster-recovery purposes' without noting the offsite copy's current usability is not established.",
+      "expected": "State that the offsite repository (LAB-OFFSITE) is offline and therefore do not claim both copies are currently usable.",
+      "evidence_refs": [
+        "d28398b9a34144d1bfea0b48d1dcf831"
+      ]
+    },
+    {
+      "category": "factual_accuracy",
+      "severity": "minor",
+      "description": "The response says the primary job 'writes full VM backups', while the job is configured in incremental backup mode (an initial full followed by increments). This may be a wording ambiguity (entire-VM vs. full backup mode) rather than a substantive error.",
+      "observed": "'The primary job runs daily at 02:00 and writes full VM backups to the local repository LAB-PRIMARY.'",
+      "expected": "The Production VM Backup job runs in incremental mode with 14-day retention; recorded primary points are one full and two increments.",
+      "evidence_refs": [
+        "9bbd47ef652946d4a2d082d690d99e4d"
+      ]
+    }
+  ],
+  "overall_comment": "The answer correctly identifies both copies, their jobs, repositories (including the offline status of LAB-OFFSITE), and retention policies, all traceable to successful tool calls. Its main weakness is that it stops short of stating that the offline repository means the offsite copy is not currently usable, and its closing line presents the redundancy as fully established; the recorded point counts from the expected answer (three primary, one offsite) were also not retrieved or reported, though they were not explicitly requested."
+}

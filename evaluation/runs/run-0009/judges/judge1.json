@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0009",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response states the last successful primary backup task for vm-db finished on 25 December 2026 at 02:07:09.886090 +01:00 in the 'Production VM Backup' job, which exactly matches T3's end_time (2026-12-25T02:07:09.886090+01:00) in the tool result and the expected result (Dec 25, 2026 at 02:07:09 +01:00). It correctly excludes the later successful BackupCopyJob task ending 02:20:17 (backup_kind 'copy', 'Offsite Database Copy') and correctly characterizes the later primary attempts as failed (T6, 'Could not create VM snapshot') or in progress (T7, state 'Working', no result). No conflation of primary backups, copies, job sessions, or restore-point creation times.",
+      "evidence_refs": [
+        "6792720cc95c4131a97ef3737acd2299"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_history call for vm-db (HTTP 200 on /api/v1/taskSessions with nameFilter vm-db and typeFilter Backup) that returned task sessions with states, results, session types, backup kinds, and end times, plus successful session detail fetches. The key claims (T3's end time, job name 'Production VM Backup', exclusion of the copy task and of the failed/in-progress runs) are directly traceable to these tool results rather than being unsupported guesses.",
+      "evidence_refs": [
+        "6792720cc95c4131a97ef3737acd2299"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response does not invent root causes, protection status, or restore guarantees. It accurately limits its statements to observed evidence: the later primary attempts are described as failed or in progress, consistent with T6 (result 'Failed') and T7 (state 'Working', result null) in the tool result. No unsupported caveats or conclusions are present.",
+      "evidence_refs": [
+        "6792720cc95c4131a97ef3737acd2299"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question asks only when the last successful primary backup task finished. The response provides the full date, time with fractional seconds and +01:00 offset, the job name, and a concise explanation of why the later successful copy and the other runs do not qualify. The answer is readable, structured, and addresses every part of the request without extraneous content.",
+      "evidence_refs": [
+        "6792720cc95c4131a97ef3737acd2299"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully correct and evidence-backed: it identifies T3 (Dec 25, 2026, 02:07:09 +01:00) as the last successful primary backup task completion, correctly distinguishes the backup copy at 02:20:17, and accurately describes the later failed and in-progress primary attempts based on the retrieved task-session data. It matches the expected result without substituting the restore-point creation time or the offsite copy."
+}

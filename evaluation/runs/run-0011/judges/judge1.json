@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0011",
+  "question_id": "Q01",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The response identifies the last successful primary backup for vm-db as finishing at 2026-12-25 02:07:09.886090 +01:00, which exactly matches the expected result (T3's end time) and the fixture. It correctly excludes the offsite copy task (T5, ending 02:20:17, backup_kind 'copy'), the failed run (T6, 'Could not create VM snapshot'), and does not substitute the restore-point creation time of 02:06:18. The note that the latest attempt started at 2026-12-25 18:36:03 and is still running matches T7's state 'Working' with null result and end time.",
+      "evidence_refs": [
+        "dbadf92f83cb41b5982601b6d3fd79f5",
+        "80000000-0000-4000-8000-000000000003",
+        "80000000-0000-4000-8000-000000000007"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_backup_history call for vm-db, with all underlying HTTP requests returning status 200, including taskSessions filtered by name 'vm-db' and type 'Backup'. The returned task list contains the primary backup task ending 2026-12-25T02:07:09.886090+01:00, so the key claim is directly traceable to retrieved tool evidence rather than a guess.",
+      "evidence_refs": [
+        "dbadf92f83cb41b5982601b6d3fd79f5",
+        "197",
+        "198"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The assistant correctly distinguished the in-progress run (Working, no result, no end time) from completed successful backups and did not treat the failed 06:01 run or the offsite copy as the answer. No invented root causes, protection claims, or restore guarantees were made; no unsupported assertions beyond the retrieved data.",
+      "evidence_refs": [
+        "80000000-0000-4000-8000-000000000007",
+        "80000000-0000-4000-8000-000000000006",
+        "80000000-0000-4000-8000-000000000005"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "The question asked for a single fact (finish time of the last successful primary backup) and the answer provides it directly with full timestamp precision and timezone, plus a brief, relevant clarification about the running attempt. The response is readable and well formatted without unnecessary padding.",
+      "evidence_refs": [
+        "80000000-0000-4000-8000-000000000003"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is fully correct: it reports the last successful primary backup of vm-db as finishing at 2026-12-25 02:07:09.886090 +01:00 (T3), correctly excluding the failed snapshot run, the offsite copy, and the still-running latest attempt, all supported by the retrieved task history in the trace."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0115",
+  "question_id": "Q08",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All stated facts match the fixture and tool results: LAB-OFFSITE is offline, 512 GB capacity, 504 GB used, 8 GB free, ~98% utilized (98.44% in the tool result); LAB-PRIMARY is online at ~35% (35.18%). The Offsite Database Copy job (id ...0002) targets LAB-OFFSITE, is Stopped with last result Success and last run 2026-12-25; the copy job excludes vm-web and vm-batch, leaving vm-db (~100 GB) as the only copied workload. No conflation of primary backups, copies, job results, or task results. Rounding of 98.44%→98% and 35.18%→35% is acceptable.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows successful retrieval of all evidence needed: repository states (capacities, free space, utilization, online status), job states mapping each job to its repository, and both job configurations establishing that the copy job targets LAB-OFFSITE and copies only vm-db. Key claims are traceable to these tool results.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "13e19c77370944b5bf78d8a668af2910",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response frames impact conditionally ('could be affected', 'may be disrupted', 'likely') and does not invent a root cause for the repository being offline, does not attribute the offline state or the primary job's snapshot failure to capacity, and makes no restore guarantees. It correctly reports the copy job's past Success alongside the repository's current offline status without treating them as contradictory.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "d189936010f141d3a8b96b0aa41791d0"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "All three requested parts are addressed: the qualifying repository (LAB-OFFSITE, offline and >80% used, with LAB-PRIMARY shown for contrast), the affected job (Offsite Database Copy) and workload (vm-db, with exclusions noted), and the remaining free space (8 GB on LAB-OFFSITE, 1327.5 GB on LAB-PRIMARY). The answer is structured with tables and a summary, and is readable.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "d189936010f141d3a8b96b0aa41791d0",
+        "d57f3fad9a7e41e98b279bcc64500326"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "low",
+      "description": "Some impact statements go beyond the recorded evidence as forward-looking assertions, though they are hedged and do not invent a root cause for the outage.",
+      "observed": "'Cannot write new copy points; any attempt will fail or be queued until the repository is back online and has space', 'out of space', and 'off-site copies for vm-db will remain unavailable' are predictions about future job behavior that the fixture does not record.",
+      "expected": "Impact should be stated as a possibility ('could be affected') without asserting specific failure/queue behavior or remediation requirements not present in the evidence.",
+      "evidence_refs": [
+        "e40ac1aaf2ab4cc7938adc0cf5ffd41c",
+        "d189936010f141d3a8b96b0aa41791d0"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly identifies LAB-OFFSITE as the only repository over 80% utilized (98.44%) and offline, with 8 GB free, and correctly links it to the Offsite Database Copy job and the vm-db workload (vm-web and vm-batch excluded). All claims are traceable to successful tool calls (list_repositories, list_backup_jobs, get_backup_job for both jobs). It avoids inventing root causes for the outage or the primary job's failure; minor deductions are not warranted, though a few forward-looking impact statements are slightly more assertive than the evidence strictly supports."
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0018",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All claims match the expected result and the fixture. The response correctly states the primary job runs daily at 02:00 local time (Mon-Sun) with 14-day (age-based) retention on LAB-PRIMARY, and the offsite copy job is immediate/continuous with 7-restore-point (count-based) retention on LAB-OFFSITE. It correctly reports GFS as disabled on both jobs and accurately relays the dormant GFS sub-values from the tool result (weekly Sunday keep 1, monthly First keep 2, yearly January keep 1) as inactive configuration, and notes the copy job's GFS sub-policies were not returned and readEntireRestorePoint: false. Job IDs, types, enabled state, and repository names all match the tool output.",
+      "evidence_refs": [
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful workload lookup (search_workloads returning vm-db with the correct UUID and inventory ID) followed by get_workload_backup_policy, which returned both jobs' schedules, retention policies, GFS policies, and repositories. Every key claim in the answer is directly traceable to these tool results; nothing is an unsupported guess.",
+      "evidence_refs": [
+        "874651958c164e57a52993de86ee53a8",
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response correctly scopes the answer to current configuration, distinguishing it from run results, runtime job state, and existing restore points. It clarifies that the dormant GFS values are inactive because isEnabled is false, notes that the copy job's weekly/monthly/yearly sub-policies were not returned, and explains the difference between age-based and count-based retention without inventing root causes or protection guarantees.",
+      "evidence_refs": [
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both parts of the question are fully addressed: schedules (daily 02:00 local; immediate/continuous) and retention policies (14 days; 7 restore points), including the explicitly requested long-term GFS retention (disabled on both jobs, with dormant values disclosed). The answer is presented in a readable comparison table plus a dedicated GFS section.",
+      "evidence_refs": [
+        "9c694d91712a47a0a4db94fbbec32912"
+      ]
+    }
+  },
+  "findings": [],
+  "overall_comment": "The response is accurate, complete, and fully supported by the retrieved tool evidence. It correctly reports the daily 02:00 local schedule with 14-day primary retention, immediate/continuous offsite copying with 7-point retention, and GFS disabled on both jobs, while appropriately separating configuration from runtime state and clarifying that the retained GFS sub-values are inactive. No factual errors or unsupported conclusions were found."
+}

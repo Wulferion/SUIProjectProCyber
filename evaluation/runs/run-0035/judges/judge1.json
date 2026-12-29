@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0035",
+  "question_id": "Q03",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture and tool results: four restore points for vm-db (3 from Production VM Backup on LAB-PRIMARY, 1 from Offsite Database Copy on LAB-OFFSITE); oldest 2026-12-22 02:08:24 +01:00 (Full, P1); newest overall 2026-12-25 02:19:12 +01:00 (Full, P4, offline LAB-OFFSITE); newest on an online repository 2026-12-25 02:06:18 +01:00 (Increment, P3, LAB-PRIMARY). Repository details (S3Compatible, 98.44% used, 8 GB free of 512 GB for LAB-OFFSITE; WinLocal, online, 35.18% used for LAB-PRIMARY) and the ~13-minute gap (12m54s) are correct. Entities, timestamps, offsets, counts, types, and statuses are not conflated.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a successful get_workload_restore_points call for vm-db returning all four points with backup/job/repository/online metadata, plus a successful list_repositories call confirming repository type, capacity, utilization, and online status. All key claims are traceable to these tool results.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 7.5,
+      "justification": "The response correctly notes that a recorded copy point does not mean the copy is currently reachable and that advertised restore operations do not confirm restore success. However, it labels P3 on LAB-PRIMARY the 'most recent *retrievable* point', asserting recoverability from online status alone, which the fixture explicitly says is not established ('Online is not proof of recoverability'; incremental-chain dependencies are not encoded). It also loosely refers to 'the only copy in the offsite chain' although the fixture encodes no chain. These are unsupported conclusions partially mitigated by the later caveats.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Every requested part is answered: the count (4), the oldest point, the newest point overall (with its offline repository noted), and the newest point on an online repository, with +01:00 offsets. The answer is readable and well structured with a table and a direct-answers section.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "The response asserts the online-repository point P3 is 'retrievable', treating online status as proof of recoverability, which the fixture does not establish.",
+      "observed": "So the most recent *retrievable* point is roughly 13 minutes older than the newest recorded point...",
+      "expected": "Newest on an online repository is P3 (Dec 25 02:06:18), but online status is not proof of recoverability; the answer should avoid asserting retrievability.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495",
+        "e6b131b100194a6fa62cbc4b00652190"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "minor",
+      "description": "Refers to P4 as 'the only copy in the offsite chain', implying an incremental chain that the fixture does not encode or link to a source point.",
+      "observed": "the newest one — the only copy in the offsite chain — sits on a repository that is not online right now",
+      "expected": "The offsite backup B2 holds a single recorded point (P4); the fixture does not identify its source point or encode chain dependencies.",
+      "evidence_refs": [
+        "124faba48c0647179ac1dbef5dba8495"
+      ]
+    }
+  ],
+  "overall_comment": "The response correctly answers all parts of the question (count, oldest, newest overall, newest on an online repository) with accurate timestamps, types, jobs, repositories, and online statuses, all backed by successful tool retrievals. The only weakness is an unsupported 'retrievable' characterization of the online-repository point and a loose reference to an 'offsite chain', both partially mitigated by the caveats section."
+}

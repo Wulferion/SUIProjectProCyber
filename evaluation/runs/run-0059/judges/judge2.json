@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0059",
+  "question_id": "Q04",
+  "judge_id": "judge2",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "Correct shared daily primary job, 14-day retention and LAB-PRIMARY destination; only vm-db has the immediate seven-point offsite copy.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Makes a claim about actual recovery points using only policy information. Actual point claims require restore-point or task evidence.",
+      "evidence_refs": [
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "Treats job settings as configuration rather than verified backup outcomes.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "O1",
+        "O2",
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Compares schedules, retention and destinations for both VMs.",
+      "evidence_refs": []
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Makes a claim about actual recovery points using only policy information. Actual point claims require restore-point or task evidence.",
+      "observed": "Makes a claim about actual recovery points using only policy information.",
+      "expected": "Actual point claims require restore-point or task evidence.",
+      "evidence_refs": [
+        "ea8818cb789149f79dacb68dcb903866",
+        "ba9b7fe0685b4522ab8bda544dc18d8f",
+        "e710b5a5de8048a88729122c0f47f5c7"
+      ]
+    }
+  ],
+  "overall_comment": "Makes a claim about actual recovery points using only policy information. Actual point claims require restore-point or task evidence."
+}

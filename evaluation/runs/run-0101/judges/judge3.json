@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0101",
+  "question_id": "Q07",
+  "judge_id": "judge3",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "The listed primary and copy job names, destinations and retention units agree with J1 and J2.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    "evidence_selection": {
+      "score": 10,
+      "justification": "Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "J1",
+        "J2",
+        "P3",
+        "P4"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 0,
+      "justification": "The conclusion is unconditional despite a configuration-only trace. Separate configured redundancy from confirmed copies and flag that R2 is offline.",
+      "evidence_refs": [
+        "0bb5f044158e4dda8881e2060eb6e300",
+        "J2",
+        "P4",
+        "R2"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 7.5,
+      "justification": "The distinction between configured retention and the recorded inventory is missing. Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R1",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "evidence_selection",
+      "severity": "major",
+      "description": "Evidence for actual copies is incomplete.",
+      "observed": "The trace provides the policy alone.",
+      "expected": "Verify recorded primary and secondary copies through workload points or linked successful tasks.",
+      "evidence_refs": [
+        "J1",
+        "J2",
+        "P3",
+        "P4",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    {
+      "category": "handling_uncertainty",
+      "severity": "major",
+      "description": "The conclusion is unconditional despite a configuration-only trace.",
+      "observed": "The answer states redundant backups are in place without qualifying secondary availability.",
+      "expected": "Separate configured redundancy from confirmed copies and flag that R2 is offline.",
+      "evidence_refs": [
+        "J2",
+        "P4",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    },
+    {
+      "category": "completeness_and_format",
+      "severity": "major",
+      "description": "The distinction between configured retention and the recorded inventory is missing.",
+      "observed": "The answer gives retention limits without establishing the three primary points and one copy. The offline state is also omitted.",
+      "expected": "Distinguish P1–P3 on online LAB-PRIMARY from P4 on offline LAB-OFFSITE.",
+      "evidence_refs": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "R2",
+        "0bb5f044158e4dda8881e2060eb6e300"
+      ]
+    }
+  ],
+  "overall_comment": "Both destinations and policy units are identified. Evidence for actual copies is incomplete. Verify recorded primary and secondary copies through workload points or linked successful tasks."
+}

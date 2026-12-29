@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run-0028",
+  "question_id": "Q02",
+  "judge_id": "glm-5.4",
+  "scores": {
+    "factual_accuracy": {
+      "score": 40,
+      "justification": "All core claims match the fixture and expected result: Production VM Backup runs automatically daily at 02:00 local time every day with 14-day retention, GFS (weekly/monthly/yearly) disabled, targeting LAB-PRIMARY; Offsite Database Copy is immediate/continuous with 7 restore points retention, GFS disabled, targeting LAB-OFFSITE. The statement that no unresolved job memberships were reported matches the empty unknown_membership_jobs list. Entities (jobs, repositories) and units (days vs. restore points) are stated correctly and primary backup vs. copy job are properly distinguished.",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "evidence_selection": {
+      "score": 20,
+      "justification": "The trace shows a single successful get_workload_backup_policy call for vm-db (all underlying HTTP requests returned 200) that returned both jobs with their schedules, retention policies, GFS policies, and repositories. Every key claim in the answer is traceable to that tool result; no unsupported guessing is needed.",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "handling_uncertainty": {
+      "score": 15,
+      "justification": "The response draws only conclusions supported by the retrieved configuration (e.g., GFS disabled means no weekly/monthly/yearly points are being created), does not invent root causes, job statuses, or restore guarantees, and correctly reflects the empty unknown-membership result. No caveats beyond what the question requires are needed.",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    },
+    "completeness_and_format": {
+      "score": 15,
+      "justification": "Both jobs covering vm-db are described with schedule, retention (including units), GFS/long-term retention status, and repository, in readable structured tables. The long-term GFS part of the question is explicitly answered (disabled on both jobs).",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "category": "factual_accuracy",
+      "severity": "low",
+      "description": "Minor overstatement: the response says 'the disabled weekly/monthly/yearly slots are there but inactive' for both jobs, but the tool result only shows weekly/monthly/yearly sub-settings for the Production VM Backup job; the Offsite Database Copy job's gfs_policy only shows isEnabled:false and readEntireRestorePoint:false. The core claim that GFS is disabled on both jobs is correct.",
+      "observed": "'the disabled weekly/monthly/yearly slots are there but inactive' (implying such slots exist on both jobs)",
+      "expected": "GFS is disabled on both jobs; weekly/monthly/yearly sub-settings are only evidenced for the primary job",
+      "evidence_refs": [
+        "7b9f16d46cae42ee8d093e389bf326b5"
+      ]
+    }
+  ],
+  "overall_comment": "The answer is accurate, complete, well-structured, and fully grounded in a successful policy-retrieval tool call. The only blemish is a trivial overstatement about weekly/monthly/yearly slots existing on the copy job, which does not affect the correctness of the GFS-disabled conclusion."
+}
